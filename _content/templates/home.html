@@ -62,7 +62,7 @@ h1{
   text-wrap:balance;
 }
 
-/* work: each case study is a landscape (2160x1350) and a portrait (1080x1350), rounded, in five arrangements */
+/* work: each case study is a landscape (3:2) and a portrait (3:4), rounded, in five arrangements */
 :root{--r:clamp(.375rem,.7vw,.625rem)}
 .work{display:flex;flex-direction:column;gap:clamp(5rem,11vw,10.625rem)}
 .work-item{
@@ -75,8 +75,8 @@ h1{
 .pair{display:contents}
 .ph{overflow:hidden;background:var(--block);border-radius:var(--r)}
 .ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
-.ph.l{aspect-ratio:2160/1350}
-.ph.p{aspect-ratio:1080/1350}
+.ph.l{aspect-ratio:3/2}
+.ph.p{aspect-ratio:3/4}
 .work-item:hover .ph img{transform:scale(1.03)}
 .cap{margin-top:1.25rem;max-width:28em}
 .cap .eyebrow{font-size:1.0625rem;font-weight:500;line-height:1.3}
@@ -152,7 +152,7 @@ h1{
   .cards.l{display:flex;gap:.75rem;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 calc(var(--gut) * -1);padding:0 var(--gut);scroll-padding:0 var(--gut)}
   .cards.l::-webkit-scrollbar{display:none}
   .lcard{flex:0 0 min(72vw,18.75rem);scroll-snap-align:start}
-  .lcard .cimg{aspect-ratio:4/5}
+  .lcard .cimg{aspect-ratio:3/4}
 }
 @media (max-width:560px){
   .lcard p{display:-webkit-box}

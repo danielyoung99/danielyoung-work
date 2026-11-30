@@ -269,7 +269,7 @@ def render_case(s, tpl, prev, nxt, section='work'):
         href, label, name = link[:3]
         img = PAGER_IMG.get(href)
         if img:
-            media = '<span class="pimg"><img src="%s" width="2160" height="1350" loading="lazy" alt=""></span>' % img
+            media = '<span class="pimg"><img src="%s" width="2160" height="1440" loading="lazy" alt=""></span>' % img
             title = '<b>%s</b>' % esc(name)
         else:  # no picture yet: the name set large on a tinted block
             media = '<span class="pimg tile"><span>%s</span></span>' % esc(name)
@@ -332,7 +332,7 @@ def render_card(s, index):
     order = 'lp' if pair[0][2] else 'pl'
     inner = ''
     for i, alt, land in pair:
-        w, h = (2160, 1350) if land else (1080, 1350)
+        w, h = (2160, 1440) if land else (1080, 1440)
         inner += '<div class="ph %s"><img src="%s" width="%d" height="%d" loading="lazy" alt="%s"></div>' % (
             'l' if land else 'p', i['src'], w, h, esc(alt, True))
     return ('    <a class="work-item %s rv" href="/work/%s/">\n'
@@ -350,7 +350,7 @@ def render_row(s, k):
         i = resolve(s, part.split(' | ')[0].strip())
         if is_land(i):
             land = i
-    img = ('<div class="thumb"><img src="%s" width="2160" height="1350" loading="lazy" alt=""></div>' % land['src']) if land else '<div class="thumb"></div>'
+    img = ('<div class="thumb"><img src="%s" width="2160" height="1440" loading="lazy" alt=""></div>' % land['src']) if land else '<div class="thumb"></div>'
     return ('    <li><a class="row" href="/work/%s/">\n'
             '      <span class="num">%02d</span><span class="name">%s</span><span class="what">%s</span>%s\n'
             '    </a></li>') % (s['slug'], k + 1, esc(s['name']), esc(what), img)

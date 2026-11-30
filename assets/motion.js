@@ -1,7 +1,7 @@
 /* Parallax: see motion.css. As a card travels up the screen, its picture lags slightly behind the frame. */
 (function () {
   var still = window.matchMedia('(prefers-reduced-motion:reduce)');
-  var TRAVEL = 5; // how far the picture slides each way, as a % of its own height (keep under 5.4)
+  var TRAVEL = 2.5; // how far the picture slides each way, as a % of its own height (keep under 2.8, to match the 106% height in motion.css)
   function start() {
     var frames = [].slice.call(document.querySelectorAll('.work .ph, .lcard .cimg, .pimg:not(.tile)'));
     if (!frames.length) return;
