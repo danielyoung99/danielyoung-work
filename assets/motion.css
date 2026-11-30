@@ -1,4 +1,4 @@
-/* Project cards: parallax pictures, a slow zoom on hover, and the other cards fading back.
+/* Project cards: parallax pictures and a slow zoom on hover.
    Used by the home page (work and Lab cards) and the Previous / Next cards. motion.js moves the pictures. */
 
 @media (prefers-reduced-motion:no-preference){
@@ -11,21 +11,4 @@
   }
   .work-item:hover .ph img,.lcard:hover .cimg img,.pc:hover .pimg img{transform:none;scale:1.06}
   .work-item:focus-visible .ph img,.lcard:focus-visible .cimg img,.pc:focus-visible .pimg img{scale:1.06}
-}
-
-/* the other cards fade back (mouse and trackpad only, so nothing sticks after a tap) */
-.work-item,.cards > .card,.pc,
-.js .work-item.rv.on,.js .cards > .card.rv.on{
-  transition:opacity .6s ease,filter .6s ease,transform .8s cubic-bezier(.2,.7,.2,1),background-color .2s;
-}
-@media (hover:hover) and (pointer:fine){
-  .work:has(.work-item:hover) .work-item:not(:hover),
-  .cards:has(> .card:hover) > .card:not(:hover),
-  .pager:has(.pc:hover) .pc:not(:hover){opacity:.35;filter:blur(4px)}
-}
-@media (prefers-reduced-motion:reduce){
-  .work-item,.cards > .card,.pc{transition:none}
-  .work:has(.work-item:hover) .work-item:not(:hover),
-  .cards:has(> .card:hover) > .card:not(:hover),
-  .pager:has(.pc:hover) .pc:not(:hover){filter:none}
 }
