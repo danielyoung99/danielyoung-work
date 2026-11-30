@@ -10,7 +10,7 @@ home: 02-portrait.jpg + 03-landscape.jpg
 ---
 
 images full:
-  01-tote.jpg | The Myrtlefield House logo, a tree mark above the name in capitals, on a brown tote bag.
+  05-tote.jpg | The Myrtlefield House logo, a tree mark above the name in capitals, on a brown tote bag.
 
 # Overview
 
@@ -31,7 +31,7 @@ We started with discovery work, then built the strategy into the guidelines: a v
 The design direction went through two rounds with the client. Between the first and second, the colour palette was revised, and we talked through logo variants, content hierarchy and navigation with the client.
 
 images v-d:
-  03-landscape.jpg | The Myrtlefield House newsletter on a phone, with the tree mark over a landscape painting.
+  04-phone.jpg | The Myrtlefield House newsletter on a phone, with the tree mark over a landscape painting.
   02-portrait.jpg | A Myrtlefield House content card for the topic The Holy Spirit, over a painted dove.
 
 # Solution
@@ -39,6 +39,13 @@ images v-d:
 The logo is a myrtle tree. Hidden in it are the Greek letters delta and gamma, the initials of David Gooding. The flared trunk is repeated in the letters of the wordmark, set in capitals in a modern serif.
 
 The palette is taken from the landscape and the page: Myrtle green, Mist blue, Brick, Slate, Paper and Gable. Headings are set in ABC Arizona Flare and text in ABC Arizona Sans. Painted landscapes and a soft, textured background give the screens warmth, and content cards sort the material into topics, Bible books, sermons and answers.
+
+images pp:
+  06-logo.jpg | The Myrtlefield House logo in white, a tree mark above the name in capitals, over a painted river landscape.
+  07-leviticus.jpg | A Myrtlefield House content card for the Bible book Leviticus, over a painting of the tabernacle.
+
+images full:
+  08-website.jpg | The Myrtlefield House website home page on a laptop, with a welcome heading above three painted cards for popular starting points.
 
 # Results
 
