@@ -5,27 +5,27 @@
 @media (max-width:760px){
   .nav-js .top > nav{display:none}
   .nav-js .menu-btn{
-    display:block;font:inherit;font-size:15px;color:var(--mute);background:none;border:0;
-    padding:10px 0 10px 24px;margin:-10px 0;cursor:pointer;transition:color .15s;
+    display:block;font:inherit;font-size:.9375rem;color:var(--mute);background:none;border:0;
+    padding:.625rem 0 .625rem 1.5rem;margin:-.625rem 0;cursor:pointer;transition:color .15s;
   }
   .nav-js .menu-btn:hover{color:var(--ink)}
   .nav-js .menu{
     display:flex;flex-direction:column;position:fixed;inset:0;z-index:100;overflow-y:auto;
-    background:var(--bg);color:var(--ink);padding:0 var(--gut,20px) 32px;
+    background:var(--bg);color:var(--ink);padding:0 var(--gut,1.25rem) 2rem;
     visibility:hidden;opacity:0;transition:opacity .2s ease,visibility 0s linear .2s;
   }
   .nav-js .menu[data-open]{visibility:visible;opacity:1;transition:opacity .2s ease}
-  .menu-bar{display:flex;justify-content:space-between;align-items:baseline;padding-top:28px;font-size:15px;color:var(--mute)}
+  .menu-bar{display:flex;justify-content:space-between;align-items:baseline;padding-top:1.75rem;font-size:.9375rem;color:var(--mute)}
   .menu-bar a{color:var(--mute)}
-  .menu-close{font:inherit;font-size:15px;color:var(--mute);background:none;border:0;padding:10px 0 10px 24px;margin:-10px 0;cursor:pointer}
+  .menu-close{font:inherit;font-size:.9375rem;color:var(--mute);background:none;border:0;padding:.625rem 0 .625rem 1.5rem;margin:-.625rem 0;cursor:pointer}
   .menu-close:hover{color:var(--ink)}
-  .menu-links{list-style:none;margin-top:clamp(40px,12vh,96px)}
+  .menu-links{list-style:none;margin-top:clamp(2.5rem,12vh,6rem)}
   .menu-links a{
-    display:block;padding:8px 0;font-weight:500;font-size:clamp(38px,11vw,52px);line-height:1.1;letter-spacing:-.025em;
+    display:block;padding:.5rem 0;font-weight:500;font-size:clamp(2.375rem,11vw,3.25rem);line-height:1.1;letter-spacing:-.025em;
     color:var(--mute);transition:color .15s;
   }
   .menu-links a:hover,.menu-links a[aria-current]{color:var(--ink)}
-  .menu-more{margin-top:auto;padding-top:48px;display:flex;flex-wrap:wrap;gap:10px 24px;color:var(--mute);font-size:15px}
+  .menu-more{margin-top:auto;padding-top:3rem;display:flex;flex-wrap:wrap;gap:.625rem 1.5rem;color:var(--mute);font-size:.9375rem}
   .menu-more a:first-child{flex-basis:100%}
   .menu-more a:hover{color:var(--ink)}
   html.menu-open{overflow:hidden}
