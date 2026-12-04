@@ -116,6 +116,18 @@ h1{
   .work-item .cap{grid-column:1;grid-row:2;margin-top:1.25rem;max-width:none}
 }
 
+/* grid: every image from every case study, shuffled on each visit; list: one numbered row per case study */
+.mosaic{columns:3;column-gap:clamp(.75rem,2vw,1.5rem)}
+.tile{position:relative;display:block;break-inside:avoid;margin:0 0 clamp(.75rem,2vw,1.5rem);overflow:hidden;border-radius:var(--r);background:var(--block)}
+.tile img{display:block;width:100%;height:auto;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.tile:hover img,.tile:focus-visible img{transform:scale(1.03)}
+.tile::after{content:attr(data-name);position:absolute;left:0;right:0;bottom:0;padding:2.5rem 1rem .875rem;color:#fff;font-size:.9375rem;font-weight:500;background:linear-gradient(transparent,rgba(0,0,0,.55));opacity:0;transition:opacity .25s;pointer-events:none}
+.tile:hover::after,.tile:focus-visible::after{opacity:1}
+@media (hover:none){.tile::after{display:none}}
+#work[data-view="list"] .mosaic{display:none}
+#work:not([data-view="list"]) .work{display:none}
+@media (max-width:900px){.mosaic{columns:2}}
+
 /* grid / list switch: grid is the layout above; list turns the same cards into numbered rows, like the Work page */
 .view{display:flex;justify-content:flex-end;align-items:baseline;gap:.875rem;margin-bottom:clamp(1.5rem,3vw,2.5rem);color:var(--mute);font-size:.9375rem}
 .view[hidden]{display:none}
@@ -249,6 +261,9 @@ h1{
       <button type="button" data-view="grid" aria-pressed="true">Grid</button>
       <button type="button" data-view="list" aria-pressed="false">List</button>
     </div>
+    <div class="mosaic" aria-label="Images from the case studies">
+{{MOSAIC}}
+    </div>
     <section class="work" aria-label="Selected work">
 {{WORK}}
     </section>
@@ -283,11 +298,17 @@ h1{
 <script>
 (function(){
   // Grid / List switch for the work section. Remembers the choice. Without JavaScript the switch stays hidden and the grid shows.
-  var bar=document.querySelector('.view'),work=document.querySelector('.work');
-  if(!bar||!work)return;
+  var bar=document.querySelector('.view'),work=document.querySelector('.work'),wrap=document.getElementById('work'),mo=document.querySelector('.mosaic');
+  if(!bar||!work||!wrap)return;
+  if(mo){ // shuffle the grid images (Fisher-Yates) so the order is different each visit
+    var t=[].slice.call(mo.children);
+    for(var k=t.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),x=t[k];t[k]=t[j];t[j]=x}
+    t.forEach(function(e){mo.appendChild(e)});
+  }
   var btns=bar.querySelectorAll('button'),KEY='dy-work-view';
   function set(v,save){
     work.classList.toggle('list',v==='list');
+    wrap.setAttribute('data-view',v);
     for(var i=0;i<btns.length;i++)btns[i].setAttribute('aria-pressed',btns[i].dataset.view===v?'true':'false');
     if(save){try{localStorage.setItem(KEY,v)}catch(e){}}
   }

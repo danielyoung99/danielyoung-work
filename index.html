@@ -116,6 +116,18 @@ h1{
   .work-item .cap{grid-column:1;grid-row:2;margin-top:1.25rem;max-width:none}
 }
 
+/* grid: every image from every case study, shuffled on each visit; list: one numbered row per case study */
+.mosaic{columns:3;column-gap:clamp(.75rem,2vw,1.5rem)}
+.tile{position:relative;display:block;break-inside:avoid;margin:0 0 clamp(.75rem,2vw,1.5rem);overflow:hidden;border-radius:var(--r);background:var(--block)}
+.tile img{display:block;width:100%;height:auto;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.tile:hover img,.tile:focus-visible img{transform:scale(1.03)}
+.tile::after{content:attr(data-name);position:absolute;left:0;right:0;bottom:0;padding:2.5rem 1rem .875rem;color:#fff;font-size:.9375rem;font-weight:500;background:linear-gradient(transparent,rgba(0,0,0,.55));opacity:0;transition:opacity .25s;pointer-events:none}
+.tile:hover::after,.tile:focus-visible::after{opacity:1}
+@media (hover:none){.tile::after{display:none}}
+#work[data-view="list"] .mosaic{display:none}
+#work:not([data-view="list"]) .work{display:none}
+@media (max-width:900px){.mosaic{columns:2}}
+
 /* grid / list switch: grid is the layout above; list turns the same cards into numbered rows, like the Work page */
 .view{display:flex;justify-content:flex-end;align-items:baseline;gap:.875rem;margin-bottom:clamp(1.5rem,3vw,2.5rem);color:var(--mute);font-size:.9375rem}
 .view[hidden]{display:none}
@@ -247,6 +259,37 @@ h1{
       <button type="button" data-view="grid" aria-pressed="true">Grid</button>
       <button type="button" data-view="list" aria-pressed="false">List</button>
     </div>
+    <div class="mosaic" aria-label="Images from the case studies">
+    <a class="tile rv" href="/work/myrtlefield-house/" data-name="Myrtlefield House"><img src="/assets/img/case-studies/myrtlefield-house/05-tote.jpg" width="2000" height="1333" loading="lazy" alt="The Myrtlefield House logo, a tree mark above the name in capitals, on a brown tote bag."></a>
+    <a class="tile rv" href="/work/myrtlefield-house/" data-name="Myrtlefield House"><img src="/assets/img/case-studies/myrtlefield-house/04-phone.jpg" width="2000" height="1333" loading="lazy" alt="The Myrtlefield House newsletter on a phone, with the tree mark over a landscape painting."></a>
+    <a class="tile rv" href="/work/myrtlefield-house/" data-name="Myrtlefield House"><img src="/assets/img/case-studies/myrtlefield-house/02-portrait.jpg" width="1080" height="1440" loading="lazy" alt="A Myrtlefield House content card for the topic The Holy Spirit, over a painted dove."></a>
+    <a class="tile rv" href="/work/myrtlefield-house/" data-name="Myrtlefield House"><img src="/assets/img/case-studies/myrtlefield-house/06-logo.jpg" width="1080" height="1440" loading="lazy" alt="The Myrtlefield House logo in white, a tree mark above the name in capitals, over a painted river landscape."></a>
+    <a class="tile rv" href="/work/myrtlefield-house/" data-name="Myrtlefield House"><img src="/assets/img/case-studies/myrtlefield-house/07-leviticus.jpg" width="1080" height="1440" loading="lazy" alt="A Myrtlefield House content card for the Bible book Leviticus, over a painting of the tabernacle."></a>
+    <a class="tile rv" href="/work/myrtlefield-house/" data-name="Myrtlefield House"><img src="/assets/img/case-studies/myrtlefield-house/08-website.jpg" width="2000" height="1333" loading="lazy" alt="The Myrtlefield House website home page on a laptop, with a welcome heading above three painted cards for popular starting points."></a>
+    <a class="tile rv" href="/work/ballymena-academy/" data-name="Ballymena Academy"><img src="/assets/img/case-studies/ballymena-academy/01-logo.jpg" width="2160" height="1440" loading="lazy" alt="Ballymena Academy logo."></a>
+    <a class="tile rv" href="/work/ballymena-academy/" data-name="Ballymena Academy"><img src="/assets/img/case-studies/ballymena-academy/02-logo-mark.jpg" width="1080" height="1440" loading="lazy" alt="Ballymena Academy logo mark."></a>
+    <a class="tile rv" href="/work/ballymena-academy/" data-name="Ballymena Academy"><img src="/assets/img/case-studies/ballymena-academy/03-colour-palette.jpg" width="1080" height="1440" loading="lazy" alt="Ballymena Academy colour palette."></a>
+    <a class="tile rv" href="/work/ballymena-academy/" data-name="Ballymena Academy"><img src="/assets/img/case-studies/ballymena-academy/04-landscape.jpg" width="2160" height="1440" loading="lazy" alt="Ballymena Academy brand identity in use, image 1."></a>
+    <a class="tile rv" href="/work/ballymena-academy/" data-name="Ballymena Academy"><img src="/assets/img/case-studies/ballymena-academy/05-portrait.jpg" width="1080" height="1440" loading="lazy" alt="Ballymena Academy brand identity in use, image 2."></a>
+    <a class="tile rv" href="/work/ballymena-academy/" data-name="Ballymena Academy"><img src="/assets/img/case-studies/ballymena-academy/06-landscape.jpg" width="2160" height="1440" loading="lazy" alt="Ballymena Academy brand identity in use, image 3."></a>
+    <a class="tile rv" href="/work/ballymena-academy/" data-name="Ballymena Academy"><img src="/assets/img/case-studies/ballymena-academy/07-portrait.jpg" width="1080" height="1440" loading="lazy" alt="Ballymena Academy brand identity in use, image 4."></a>
+    <a class="tile rv" href="/work/ballymena-academy/" data-name="Ballymena Academy"><img src="/assets/img/case-studies/ballymena-academy/08-landscape.jpg" width="2160" height="1440" loading="lazy" alt="Ballymena Academy brand identity in use, image 5."></a>
+    <a class="tile rv" href="/work/ballymena-academy/" data-name="Ballymena Academy"><img src="/assets/img/case-studies/ballymena-academy/09-portrait.jpg" width="1080" height="1440" loading="lazy" alt="Ballymena Academy brand identity in use, image 6."></a>
+    <a class="tile rv" href="/work/ballymena-academy/" data-name="Ballymena Academy"><img src="/assets/img/case-studies/ballymena-academy/10-landscape.jpg" width="2160" height="1440" loading="lazy" alt="Ballymena Academy brand identity in use, image 7."></a>
+    <a class="tile rv" href="/work/ballymena-academy/" data-name="Ballymena Academy"><img src="/assets/img/case-studies/ballymena-academy/11-portrait.jpg" width="1080" height="1440" loading="lazy" alt="Ballymena Academy brand identity in use, image 8."></a>
+    <a class="tile rv" href="/work/ballymena-academy/" data-name="Ballymena Academy"><img src="/assets/img/case-studies/ballymena-academy/12-landscape.jpg" width="2160" height="1440" loading="lazy" alt="Ballymena Academy brand identity in use, image 9."></a>
+    <a class="tile rv" href="/work/belfast-healthy-cities/" data-name="Belfast Healthy Cities"><img src="/assets/img/case-studies/belfast-healthy-cities/01-logo.jpg" width="2160" height="1440" loading="lazy" alt="Belfast Healthy Cities logo."></a>
+    <a class="tile rv" href="/work/belfast-healthy-cities/" data-name="Belfast Healthy Cities"><img src="/assets/img/case-studies/belfast-healthy-cities/02-logo-mark.jpg" width="1080" height="1440" loading="lazy" alt="Belfast Healthy Cities logo mark."></a>
+    <a class="tile rv" href="/work/belfast-healthy-cities/" data-name="Belfast Healthy Cities"><img src="/assets/img/case-studies/belfast-healthy-cities/03-colour-palette.jpg" width="1080" height="1440" loading="lazy" alt="Belfast Healthy Cities colour palette."></a>
+    <a class="tile rv" href="/work/belfast-healthy-cities/" data-name="Belfast Healthy Cities"><img src="/assets/img/case-studies/belfast-healthy-cities/04-landscape.jpg" width="2160" height="1440" loading="lazy" alt="Belfast Healthy Cities brand identity in use, image 1."></a>
+    <a class="tile rv" href="/work/belfast-healthy-cities/" data-name="Belfast Healthy Cities"><img src="/assets/img/case-studies/belfast-healthy-cities/05-portrait.jpg" width="1080" height="1440" loading="lazy" alt="Belfast Healthy Cities brand identity in use, image 2."></a>
+    <a class="tile rv" href="/work/belfast-healthy-cities/" data-name="Belfast Healthy Cities"><img src="/assets/img/case-studies/belfast-healthy-cities/06-landscape.jpg" width="2160" height="1440" loading="lazy" alt="Belfast Healthy Cities brand identity in use, image 3."></a>
+    <a class="tile rv" href="/work/belfast-healthy-cities/" data-name="Belfast Healthy Cities"><img src="/assets/img/case-studies/belfast-healthy-cities/07-portrait.jpg" width="1080" height="1440" loading="lazy" alt="Belfast Healthy Cities brand identity in use, image 4."></a>
+    <a class="tile rv" href="/work/belfast-healthy-cities/" data-name="Belfast Healthy Cities"><img src="/assets/img/case-studies/belfast-healthy-cities/08-landscape.jpg" width="2160" height="1440" loading="lazy" alt="Belfast Healthy Cities brand identity in use, image 5."></a>
+    <a class="tile rv" href="/work/belfast-healthy-cities/" data-name="Belfast Healthy Cities"><img src="/assets/img/case-studies/belfast-healthy-cities/09-portrait.jpg" width="1080" height="1440" loading="lazy" alt="Belfast Healthy Cities brand identity in use, image 6."></a>
+    <a class="tile rv" href="/work/belfast-healthy-cities/" data-name="Belfast Healthy Cities"><img src="/assets/img/case-studies/belfast-healthy-cities/10-landscape.jpg" width="2160" height="1440" loading="lazy" alt="Belfast Healthy Cities brand identity in use, image 7."></a>
+    <a class="tile rv" href="/work/belfast-healthy-cities/" data-name="Belfast Healthy Cities"><img src="/assets/img/case-studies/belfast-healthy-cities/11-portrait.jpg" width="1080" height="1440" loading="lazy" alt="Belfast Healthy Cities brand identity in use, image 8."></a>
+    </div>
     <section class="work" aria-label="Selected work">
     <a class="work-item v-a rv" href="/work/myrtlefield-house/">
       <div class="pair pl"><div class="ph p"><img src="/assets/img/case-studies/myrtlefield-house/02-portrait.jpg" width="1080" height="1440" loading="lazy" alt="Myrtlefield House, identity in use, portrait."></div><div class="ph l"><img src="/assets/img/case-studies/myrtlefield-house/03-landscape.jpg" width="2160" height="1440" loading="lazy" alt="Myrtlefield House, identity in use, landscape."></div></div>
@@ -292,11 +335,17 @@ h1{
 <script>
 (function(){
   // Grid / List switch for the work section. Remembers the choice. Without JavaScript the switch stays hidden and the grid shows.
-  var bar=document.querySelector('.view'),work=document.querySelector('.work');
-  if(!bar||!work)return;
+  var bar=document.querySelector('.view'),work=document.querySelector('.work'),wrap=document.getElementById('work'),mo=document.querySelector('.mosaic');
+  if(!bar||!work||!wrap)return;
+  if(mo){ // shuffle the grid images (Fisher-Yates) so the order is different each visit
+    var t=[].slice.call(mo.children);
+    for(var k=t.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),x=t[k];t[k]=t[j];t[j]=x}
+    t.forEach(function(e){mo.appendChild(e)});
+  }
   var btns=bar.querySelectorAll('button'),KEY='dy-work-view';
   function set(v,save){
     work.classList.toggle('list',v==='list');
+    wrap.setAttribute('data-view',v);
     for(var i=0;i<btns.length;i++)btns[i].setAttribute('aria-pressed',btns[i].dataset.view===v?'true':'false');
     if(save){try{localStorage.setItem(KEY,v)}catch(e){}}
   }

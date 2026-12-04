@@ -367,6 +367,25 @@ def render_card(s, index):
             '    </a>') % (v, s['slug'], order, inner, esc(s['name']), esc(s['card']))
 
 
+def render_mosaic(studies):
+    """Every image from every case study shown on the home page, as tiles that link to their case study.
+    The page shuffles them in the browser, so the order changes on each visit."""
+    out, seen = [], set()
+    for s in studies:
+        for block in s['blocks']:
+            if block['type'] != 'images':
+                continue
+            for line in block['items']:
+                i = parse_item(s, line)
+                if i['src'] in seen:
+                    continue
+                seen.add(i['src'])
+                alt = i['alt'] or plain(s['name'])
+                out.append('    <a class="tile rv" href="/work/%s/" data-name="%s"><img src="%s" width="%d" height="%d" loading="lazy" alt="%s"></a>' % (
+                    s['slug'], esc(plain(s['name']), True), i['src'], i['w'], i['h'], esc(alt, True)))
+    return '\n'.join(out)
+
+
 def render_row(s, k):
     facts = dict((a.lower(), c) for a, c in s['facts'])
     what = facts.get('services') or facts.get('work') or facts.get('for') or ''
@@ -779,6 +798,7 @@ def build():
     home = read_keys('home.txt', ('hero',))
     tpl = read_tpl('home.html')
     cards = '\n'.join(render_card(s, k) for k, s in enumerate(studies[:5]))
+    mosaic = render_mosaic(studies[:5])
     head = ''
     for ext in ('jpg', 'jpeg', 'png', 'webp'):
         hp = os.path.join(ROOT, 'assets', 'img', 'headshot.' + ext)
@@ -790,7 +810,7 @@ def build():
         head = '<div class="headshot rv" role="img" aria-label="Photo of Daniel to come"></div>'
     note_cards = '\n'.join(render_home_note(n) for n in load_notes()[:3])
     lab_cards = '\n'.join(render_home_lab(d) for d in parse_projects()[:4])
-    out = tpl.replace('{{HERO}}', esc(home['hero'])).replace('{{WORK}}', cards).replace('{{HEADSHOT}}', head).replace('{{WORKCOUNT}}', str(len(studies))).replace('{{NOTES}}', note_cards).replace('{{LABCARDS}}', lab_cards)
+    out = tpl.replace('{{HERO}}', esc(home['hero'])).replace('{{WORK}}', cards).replace('{{MOSAIC}}', mosaic).replace('{{HEADSHOT}}', head).replace('{{WORKCOUNT}}', str(len(studies))).replace('{{NOTES}}', note_cards).replace('{{LABCARDS}}', lab_cards)
     if write_if_changed(os.path.join(ROOT, 'index.html'), out):
         changed.append('index.html')
     about = read_keys('about.txt', ('lede',))
