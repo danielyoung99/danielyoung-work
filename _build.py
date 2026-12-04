@@ -41,6 +41,23 @@ def read(path):
         return f.read()
 
 
+def notes_hidden():
+    """True when _content/hidden.txt has a line that says just: notes"""
+    p = os.path.join(CONTENT, 'hidden.txt')
+    if not os.path.exists(p):
+        return False
+    return any(l.strip().lower() == 'notes' for l in read(p).split('\n'))
+
+
+def read_tpl(name):
+    """Read a page frame. While the notes are hidden, the Notes links and the home page notes band are dropped."""
+    t = read(os.path.join(CONTENT, 'templates', name))
+    if notes_hidden():
+        t = re.sub(r'[ \t]*<a href="/notes/"[^>]*>Notes</a>\n', '', t)
+        t = re.sub(r'  <section class="band" aria-label="From the notes">.*?</section>\n\n', '', t, flags=re.S)
+    return t
+
+
 def write_if_changed(path, text):
     if os.path.exists(path) and read(path) == text:
         return False
@@ -528,18 +545,27 @@ def render_home_lab(d):
 
 
 def build_notes(changed):
+    if notes_hidden():  # keep the files, but send every notes address to the home page
+        ndir = os.path.join(CONTENT, 'notes')
+        for f in sorted(os.listdir(ndir)):
+            if f.endswith('.txt'):
+                if write_if_changed(os.path.join(ROOT, 'notes', f[:-4], 'index.html'), REDIRECT.format(name='Daniel Young', url='/')):
+                    changed.append('notes/%s/index.html' % f[:-4])
+        if write_if_changed(os.path.join(ROOT, 'notes', 'index.html'), REDIRECT.format(name='Daniel Young', url='/')):
+            changed.append('notes/index.html')
+        return 0
     ndir = os.path.join(CONTENT, 'notes')
     if not os.path.isdir(ndir):
         return 0
     notes = load_notes()
-    tpl = read(os.path.join(CONTENT, 'templates', 'note.html'))
+    tpl = read_tpl('note.html')
     for k, n in enumerate(notes):
         nxt = notes[k - 1] if k > 0 else None            # newer
         prev = notes[k + 1] if k + 1 < len(notes) else None  # older
         if write_if_changed(os.path.join(ROOT, 'notes', n['slug'], 'index.html'), render_note(n, tpl, prev, nxt)):
             changed.append('notes/%s/index.html' % n['slug'])
     rows = '\n'.join(render_note_row(n) for n in notes)
-    if write_if_changed(os.path.join(ROOT, 'notes', 'index.html'), read(os.path.join(CONTENT, 'templates', 'notes.html')).replace('{{ROWS}}', rows)):
+    if write_if_changed(os.path.join(ROOT, 'notes', 'index.html'), read_tpl('notes.html').replace('{{ROWS}}', rows)):
         changed.append('notes/index.html')
     return len(notes)
 
@@ -673,7 +699,7 @@ def render_page(d, tpl):
                      d['title'], facts, '\n'.join(body), '', '', bits[0], bits[1])
 
 
-MOVED = [('projects', '/lab/', 'Lab'), ('work/chapter-and-verse', '/lab/chapter-and-verse/', 'Chapter &amp; Verse')]
+MOVED = [('projects', '/lab/', 'Lab'), ('work/chapter-and-verse', '/lab/glean/', 'Glean'), ('lab/chapter-and-verse', '/lab/glean/', 'Glean')]
 
 REDIRECT = '''<!doctype html>
 <html lang="en-GB">
@@ -721,7 +747,7 @@ def build():
     for s in lab_studies:
         PAGER_IMG['/lab/%s/' % s['slug']] = land_src(s)
     ring = [s for s in studies if not (s['prev'] or s['next'])]
-    case_tpl = read(os.path.join(CONTENT, 'templates', 'case.html'))
+    case_tpl = read_tpl('case.html')
     changed = []
     for s in studies:
         if s['prev'] or s['next']:
@@ -736,7 +762,7 @@ def build():
         if write_if_changed(os.path.join(ROOT, 'work', s['slug'], 'index.html'), render_case(s, case_tpl, prev, nxt)):
             changed.append('work/%s/index.html' % s['slug'])
     home = read_keys('home.txt', ('hero',))
-    tpl = read(os.path.join(CONTENT, 'templates', 'home.html'))
+    tpl = read_tpl('home.html')
     cards = '\n'.join(render_card(s, k) for k, s in enumerate(studies[:5]))
     head = ''
     for ext in ('jpg', 'jpeg', 'png', 'webp'):
@@ -753,7 +779,7 @@ def build():
     if write_if_changed(os.path.join(ROOT, 'index.html'), out):
         changed.append('index.html')
     about = read_keys('about.txt', ('lede',))
-    tpl = read(os.path.join(CONTENT, 'templates', 'about.html'))
+    tpl = read_tpl('about.html')
     shots = []
     for line in read(os.path.join(CONTENT, 'about.txt')).split('\n'):
         if line.startswith('photo:'):
@@ -769,19 +795,19 @@ def build():
         photos = '  <section class="shots n%d rv" aria-label="Daniel at work">\n    %s\n  </section>\n' % (min(len(shots), 3), '\n    '.join(shots))
     if write_if_changed(os.path.join(ROOT, 'about', 'index.html'), tpl.replace('{{LEDE}}', esc(about['lede'])).replace('{{PHOTOS}}', photos)):
         changed.append('about/index.html')
-    if write_if_changed(os.path.join(ROOT, '404.html'), read(os.path.join(CONTENT, 'templates', '404.html'))):
+    if write_if_changed(os.path.join(ROOT, '404.html'), read_tpl('404.html')):
         changed.append('404.html')
-    if write_if_changed(os.path.join(ROOT, 'contact', 'index.html'), read(os.path.join(CONTENT, 'templates', 'contact.html'))):
+    if write_if_changed(os.path.join(ROOT, 'contact', 'index.html'), read_tpl('contact.html')):
         changed.append('contact/index.html')
     rows = '\n'.join(render_row(s, k) for k, s in enumerate(studies))
-    if write_if_changed(os.path.join(ROOT, 'work', 'index.html'), read(os.path.join(CONTENT, 'templates', 'work.html')).replace('{{ROWS}}', rows)):
+    if write_if_changed(os.path.join(ROOT, 'work', 'index.html'), read_tpl('work.html').replace('{{ROWS}}', rows)):
         changed.append('work/index.html')
     nnotes = build_notes(changed)
     # the old CV page is gone: /cv/ now sends people to About
     if write_if_changed(os.path.join(ROOT, 'cv', 'index.html'), REDIRECT.format(name='About', url='/about/')):
         changed.append('cv/index.html')
     rows = '\n'.join(render_project(d) for d in parse_projects())
-    if write_if_changed(os.path.join(ROOT, 'lab', 'index.html'), read(os.path.join(CONTENT, 'templates', 'lab.html')).replace('{{ROWS}}', rows)):
+    if write_if_changed(os.path.join(ROOT, 'lab', 'index.html'), read_tpl('lab.html').replace('{{ROWS}}', rows)):
         changed.append('lab/index.html')
     # pages that sit in the Lab (written up like a case study, but they are my own builds)
     for s in lab_studies:
@@ -812,7 +838,11 @@ def build():
             print('Note: _content/studies/%s is not in order.txt, so it is not on the site.' % f)
     for d in sorted(os.listdir(os.path.join(ROOT, 'work'))):
         if os.path.isfile(os.path.join(ROOT, 'work', d, 'index.html')) and d not in listed and ('work/' + d) not in [m[0] for m in MOVED]:
-            print('Note: work/%s/ still exists but is no longer in order.txt (the old page stays live until you delete that folder).' % d)
+            if os.path.exists(os.path.join(CONTENT, 'studies', d + '.txt')):  # hidden: the text stays, the page sends people to Work
+                if write_if_changed(os.path.join(ROOT, 'work', d, 'index.html'), REDIRECT.format(name='Work', url='/work/')):
+                    changed.append('work/%s/index.html' % d)
+            else:
+                print('Note: work/%s/ still exists but is no longer in order.txt (the old page stays live until you delete that folder).' % d)
     print('Built %d case studies, %d notes, %d text pages, the home page, the About, Contact, Work, Lab and 404 pages.' % (len(studies), nnotes, npages))
     print('Changed: ' + (', '.join(changed) if changed else 'nothing (already up to date)'))
 

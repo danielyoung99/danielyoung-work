@@ -1,0 +1,3 @@
+// Sections hidden from the site for now. The files stay; remove a line and rebuild to bring it back.
+// "notes" hides the Notes link, the notes pages and the home page notes band.
+notes

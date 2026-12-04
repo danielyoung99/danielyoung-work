@@ -1,10 +1,12 @@
+// Case studies shown on the site, in order. Delete the // from a line to bring a study back (then run the build).
 myrtlefield-house
 ballymena-academy
-balmoral-textiles
-barrett-opticians
 belfast-healthy-cities
-bored-of-lunch
-colloide
-sg-elite
-stem-systems
-thornton
+// Hidden for now (files kept):
+// balmoral-textiles
+// barrett-opticians
+// bored-of-lunch
+// colloide
+// sg-elite
+// stem-systems
+// thornton
