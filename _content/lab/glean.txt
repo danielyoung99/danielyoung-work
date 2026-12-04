@@ -8,8 +8,8 @@ image-folder: assets/img/chapter-and-verse/
 card: My own Bible study app for iPhone and iPad. I designed and built it.
 home: phone-read.jpg | Glean on iPhone, reading view. + ipad-reader.jpg | Glean on iPad, with a study note open beside the text.
 ai: I built this with Claude, which helped me write the SwiftUI code. I designed the app and decided what goes in it.
-prev: /lab/ | Back to | Lab
-next: /work/ | Back to | Work
+prev: / | Back to | Home
+next: /#work | Back to | Selected work
 
 ---
 

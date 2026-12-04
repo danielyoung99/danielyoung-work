@@ -1,3 +1,6 @@
 // Sections hidden from the site for now. The files stay; remove a line and rebuild to bring it back.
 // "notes" hides the Notes link, the notes pages and the home page notes band.
 notes
+// The "All work" page (/work/) and the Lab page (/lab/), with the links to them. Glean and Little Sip still show on the home page.
+work-list
+lab-list

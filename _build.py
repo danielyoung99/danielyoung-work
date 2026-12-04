@@ -41,12 +41,16 @@ def read(path):
         return f.read()
 
 
-def notes_hidden():
-    """True when _content/hidden.txt has a line that says just: notes"""
+def is_hidden(name):
+    """True when _content/hidden.txt has a line that says just this name (notes, work-list, lab-list)"""
     p = os.path.join(CONTENT, 'hidden.txt')
     if not os.path.exists(p):
         return False
-    return any(l.strip().lower() == 'notes' for l in read(p).split('\n'))
+    return any(l.strip().lower() == name for l in read(p).split('\n'))
+
+
+def notes_hidden():
+    return is_hidden('notes')
 
 
 def read_tpl(name):
@@ -55,6 +59,11 @@ def read_tpl(name):
     if notes_hidden():
         t = re.sub(r'[ \t]*<a href="/notes/"[^>]*>Notes</a>\n', '', t)
         t = re.sub(r'  <section class="band" aria-label="From the notes">.*?</section>\n\n', '', t, flags=re.S)
+    if is_hidden('lab-list'):
+        t = re.sub(r'[ \t]*<a href="/lab/"[^>]*>Lab</a>\n', '', t)
+        t = re.sub(r'<a href="/lab/">Everything in the Lab &rarr;</a>', '', t)
+    if is_hidden('work-list'):
+        t = re.sub(r'  <div class="all rv"><a href="/work/">.*?</div>\n\n', '', t, flags=re.S)
     return t
 
 
@@ -297,7 +306,7 @@ def render_case(s, tpl, prev, nxt, section='work'):
     pagernav = '  <nav class="pager" aria-label="More work">\n%s\n  </nav>\n\n' % '\n'.join(pager)
     if section == 'lab':
         return fill_page(tpl, page_title, desc, '/lab/%s/' % s['slug'], s['title'], facts, '\n'.join(parts),
-                         pagernav.replace('aria-label="More work"', 'aria-label="More from the Lab"'), '', '/lab/', 'Lab')
+                         pagernav.replace('aria-label="More work"', 'aria-label="More from the Lab"'), '', *(('/', 'Home') if is_hidden('lab-list') else ('/lab/', 'Lab')))
     return fill_page(tpl, page_title, desc, '/work/%s/' % s['slug'], s['title'], facts, '\n'.join(parts),
                      pagernav, ' aria-current="page"', '/#work', 'Work')
 
@@ -537,6 +546,12 @@ def render_home_lab(d):
         media = '<span class="cimg"><img src="/assets/img/%s" width="%d" height="%d" loading="lazy" alt="%s"></span>' % (src, w, h, esc(alt.strip(), True))
     else:  # no picture yet: the first letter, large, on a tinted block
         media = '<span class="cimg"><span class="ctile" aria-hidden="true">%s</span></span>' % esc(d['name'][:1])
+    if not d.get('link') and is_hidden('lab-list'):  # nowhere to go yet, so not a link
+        return ('    <div class="card lcard rv">\n'
+                '      %s\n'
+                '      <span class="kind">%s</span>\n'
+                '      <h3>%s</h3><p>%s</p>\n'
+                '    </div>') % (media, esc(d['kind']), esc(d['name']), esc(plain(d['summary'])))
     return ('    <a class="card lcard rv" href="%s"%s>\n'
             '      %s\n'
             '      <span class="kind">%s</span>\n'
@@ -800,14 +815,16 @@ def build():
     if write_if_changed(os.path.join(ROOT, 'contact', 'index.html'), read_tpl('contact.html')):
         changed.append('contact/index.html')
     rows = '\n'.join(render_row(s, k) for k, s in enumerate(studies))
-    if write_if_changed(os.path.join(ROOT, 'work', 'index.html'), read_tpl('work.html').replace('{{ROWS}}', rows)):
+    work_page = REDIRECT.format(name='Work', url='/#work') if is_hidden('work-list') else read_tpl('work.html').replace('{{ROWS}}', rows)
+    if write_if_changed(os.path.join(ROOT, 'work', 'index.html'), work_page):
         changed.append('work/index.html')
     nnotes = build_notes(changed)
     # the old CV page is gone: /cv/ now sends people to About
     if write_if_changed(os.path.join(ROOT, 'cv', 'index.html'), REDIRECT.format(name='About', url='/about/')):
         changed.append('cv/index.html')
     rows = '\n'.join(render_project(d) for d in parse_projects())
-    if write_if_changed(os.path.join(ROOT, 'lab', 'index.html'), read_tpl('lab.html').replace('{{ROWS}}', rows)):
+    lab_page = REDIRECT.format(name='Daniel Young', url='/') if is_hidden('lab-list') else read_tpl('lab.html').replace('{{ROWS}}', rows)
+    if write_if_changed(os.path.join(ROOT, 'lab', 'index.html'), lab_page):
         changed.append('lab/index.html')
     # pages that sit in the Lab (written up like a case study, but they are my own builds)
     for s in lab_studies:
@@ -839,7 +856,7 @@ def build():
     for d in sorted(os.listdir(os.path.join(ROOT, 'work'))):
         if os.path.isfile(os.path.join(ROOT, 'work', d, 'index.html')) and d not in listed and ('work/' + d) not in [m[0] for m in MOVED]:
             if os.path.exists(os.path.join(CONTENT, 'studies', d + '.txt')):  # hidden: the text stays, the page sends people to Work
-                if write_if_changed(os.path.join(ROOT, 'work', d, 'index.html'), REDIRECT.format(name='Work', url='/work/')):
+                if write_if_changed(os.path.join(ROOT, 'work', d, 'index.html'), REDIRECT.format(name='Work', url='/#work')):
                     changed.append('work/%s/index.html' % d)
             else:
                 print('Note: work/%s/ still exists but is no longer in order.txt (the old page stays live until you delete that folder).' % d)
