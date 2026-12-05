@@ -232,3 +232,6 @@ h1 em{font-style:normal;color:var(--mute)}
 
 /* the write-up is set in Timeless Serif, like the headlines; labels and the facts rows stay in the sans */
 .txt:not(.fact) p,.txt:not(.fact) li,.quote{font-family:"Timeless Serif",Georgia,"Times New Roman",serif;font-weight:400}
+
+/* write-up spacing tuned against a reference: more open lines, slightly tighter words, lines that run to the edge (no "pretty" balancing) */
+.txt:not(.fact) p,.txt:not(.fact) li{line-height:1.5;text-wrap:wrap;letter-spacing:-.003em;word-spacing:-.015em}
