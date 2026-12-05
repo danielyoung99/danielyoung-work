@@ -78,8 +78,8 @@ h1{font-weight:500;font-size:clamp(2rem,5vw,4.75rem);line-height:1.08;letter-spa
 .proj .built{display:block;margin-top:.875rem;color:var(--mute);font-size:.9375rem}
 .proj .go{display:inline-block;margin-top:1.125rem;font-size:1.0625rem;font-weight:500;border-bottom:1px solid currentColor;padding-bottom:2px}
 .proj .shot{grid-column:10 / span 3;margin:0}
-.proj .shot img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:var(--r);background:var(--block);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
-.proj .shot span{display:block;overflow:hidden;border-radius:var(--r)}
+.proj .shot img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:0;background:var(--block);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.proj .shot span{display:block;overflow:hidden;border-radius:0}
 a.proj:hover .shot img{transform:scale(1.04)}
 .projects:hover a.proj:not(:hover) h2{color:var(--mute)}
 .proj.empty .shot{display:none}
