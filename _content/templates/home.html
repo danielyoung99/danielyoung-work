@@ -128,6 +128,51 @@ h1{
 #work:not([data-view="list"]) .work{display:none}
 @media (max-width:900px){.mosaic{columns:2}}
 
+/* big YOUNG: traces in, then shrinks into the header as you scroll */
+.top{position:sticky;top:0;z-index:30;padding-bottom:.875rem}
+.top.solid{background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}
+.markslot{position:relative;aspect-ratio:3745/815;margin-top:clamp(.5rem,1.5vw,1.25rem)}
+.mark{position:absolute;inset:0;color:var(--ink);pointer-events:none}
+.mark svg{display:block;width:100%;height:100%;overflow:visible}
+.mark path{fill:currentColor;fill-opacity:0;stroke:currentColor;stroke-width:4;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:trace 1.7s cubic-bezier(.55,0,.25,1) forwards,fillin .8s ease forwards}
+.mark path:nth-child(1){animation-delay:.1s,1.55s}
+.mark path:nth-child(2){animation-delay:.25s,1.7s}
+.mark path:nth-child(3){animation-delay:.4s,1.85s}
+.mark path:nth-child(4){animation-delay:.55s,2s}
+.mark path:nth-child(5){animation-delay:.7s,2.15s}
+@keyframes trace{to{stroke-dashoffset:0}}
+@keyframes fillin{to{fill-opacity:1;stroke-opacity:0}}
+@media (prefers-reduced-motion:reduce){.mark path{animation:none;fill-opacity:1;stroke-opacity:0;stroke-dashoffset:0}}
+html.mark-live .mark{position:fixed;left:0;top:0;z-index:31;transform-origin:0 0;will-change:transform}
+html.mark-live .top > a:first-child{opacity:0}
+#work{scroll-margin-top:4rem}
+.hero{padding-top:clamp(2.5rem,6vw,5rem)}
+
+/* grid tiles: hover fades the rest (like the Cosmos reference); click opens a panel on the right */
+@media (hover:hover){
+  .mosaic:has(.tile:hover) .tile:not(:hover),.mosaic:has(.tile:focus-visible) .tile:not(:focus-visible){opacity:.15}
+}
+.js .mosaic .tile.rv.on{transition:opacity .35s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.mosaic .tile{transition:opacity .35s ease}
+.mosaic.has-sel .tile:not(.sel){opacity:.15}
+.tile::after{left:.75rem;right:auto;bottom:.75rem;padding:.3125rem .625rem;border-radius:999px;background:var(--ink);color:var(--bg);font-size:.8125rem;line-height:1.2}
+.peek{position:fixed;top:0;right:0;bottom:0;z-index:40;width:min(46vw,44rem);display:flex;flex-direction:column;background:var(--bg);border-left:1px solid var(--rule);transform:translateX(102%);visibility:hidden;transition:transform .55s cubic-bezier(.2,.7,.2,1),visibility 0s linear .55s}
+.peek.open{transform:none;visibility:visible;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.peek-bar{display:flex;justify-content:space-between;align-items:baseline;padding:clamp(1.125rem,2.6vw,2rem) clamp(1.25rem,2.4vw,2rem) .875rem;color:var(--mute);font-size:.9375rem;font-variant-numeric:tabular-nums}
+.peek-bar div{display:flex;gap:1.25rem}
+.peek-bar button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;transition:color .15s}
+.peek-bar button:hover{color:var(--ink)}
+.peek-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 clamp(1.25rem,2.4vw,2rem) 2.5rem}
+.peek-name{font-weight:500;font-size:clamp(1.5rem,2.4vw,2.25rem);line-height:1.1;letter-spacing:-.02em}
+.peek-line{margin-top:.5rem;max-width:30em;color:var(--mute);font-size:1.0625rem;line-height:1.4;text-wrap:pretty}
+.peek-link{display:inline-block;margin-top:.875rem;font-weight:500;font-size:1.0625rem;border-bottom:1px solid currentColor;padding-bottom:2px}
+.peek-link:hover{color:var(--mute)}
+.peek-fig{margin:clamp(1.25rem,2.4vw,2rem) 0 0;border-radius:var(--r);overflow:hidden;background:var(--block)}
+.peek-fig img{display:block;width:100%;height:auto;transition:opacity .3s ease}
+.peek-fig.swap img{opacity:0}
+@media (max-width:900px){.peek{width:100%;border-left:0}}
+@media (prefers-reduced-motion:reduce){.peek,.peek.open{transition:none}}
+
 /* grid / list switch: grid is the layout above; list turns the same cards into numbered rows, like the Work page */
 .view{display:flex;justify-content:flex-end;align-items:baseline;gap:.875rem;margin-bottom:clamp(1.5rem,3vw,2.5rem);color:var(--mute);font-size:.9375rem}
 .view[hidden]{display:none}
@@ -248,6 +293,8 @@ h1{
     </nav>
   </header>
 
+  <div class="markslot" aria-hidden="true"><div class="mark"><svg viewBox="14 -795 3745 815" focusable="false"><path pathLength="1" d="M311 -222V-377L150 -615Q121 -658 89 -698Q57 -738 20 -775H170Q184 -742 209.5 -701Q235 -660 281 -591L364 -472L443 -590Q474 -637 494 -669.5Q514 -702 527 -727Q540 -752 550 -775H705Q668 -737 636.5 -697Q605 -657 575 -615L411 -373V-222Q411 -166 413.5 -110Q416 -54 429 0H293Q306 -54 308.5 -110Q311 -166 311 -222Z"/><path pathLength="1" d="M1083 14Q997 14 925 -16.5Q853 -47 800.5 -102Q748 -157 719 -230Q690 -303 690 -388Q690 -473 719 -546Q748 -619 800.5 -673.5Q853 -728 925 -758.5Q997 -789 1083 -789Q1169 -789 1241 -759Q1313 -729 1366 -674.5Q1419 -620 1448 -547Q1477 -474 1477 -388Q1477 -303 1448 -230Q1419 -157 1366 -102Q1313 -47 1241 -16.5Q1169 14 1083 14ZM1082 -66Q1147 -66 1200 -92Q1253 -118 1291 -162.5Q1329 -207 1349 -265.5Q1369 -324 1369 -388Q1369 -453 1349 -511Q1329 -569 1291 -613.5Q1253 -658 1200 -683.5Q1147 -709 1082 -709Q1017 -709 964.5 -683.5Q912 -658 875 -613Q838 -568 818 -510.5Q798 -453 798 -388Q798 -324 818 -265.5Q838 -207 875 -162.5Q912 -118 964.5 -92Q1017 -66 1082 -66Z"/><path pathLength="1" d="M1683 -775Q1670 -721 1667.5 -665Q1665 -609 1665 -553V-343Q1665 -265 1679 -202.5Q1693 -140 1734 -103.5Q1775 -67 1854 -67Q1934 -67 1974.5 -103.5Q2015 -140 2029 -202.5Q2043 -265 2043 -343V-553Q2043 -609 2040.5 -665Q2038 -721 2025 -775H2161Q2148 -721 2145.5 -665Q2143 -609 2143 -553V-343Q2143 -232 2113.5 -152Q2084 -72 2020 -29Q1956 14 1854 14Q1752 14 1688.5 -29Q1625 -72 1595 -152Q1565 -232 1565 -343V-553Q1565 -609 1562.5 -665Q1560 -721 1547 -775Z"/><path pathLength="1" d="M2427 -775 2843 -130V-554Q2843 -610 2840.5 -666Q2838 -722 2825 -776H2956Q2943 -722 2940.5 -666Q2938 -610 2938 -554V-223Q2938 -167 2940.5 -110.5Q2943 -54 2956 0H2812L2399 -640V-222Q2399 -166 2401.5 -110Q2404 -54 2417 0H2286Q2299 -54 2301.5 -110Q2304 -166 2304 -222V-553Q2304 -609 2301.5 -665Q2299 -721 2286 -775Z"/><path pathLength="1" d="M3753 -70Q3684 -25 3613 -5.5Q3542 14 3464 14Q3375 14 3301 -16.5Q3227 -47 3173.5 -102Q3120 -157 3090.5 -230Q3061 -303 3061 -388Q3061 -473 3089.5 -546Q3118 -619 3170.5 -673.5Q3223 -728 3294.5 -758.5Q3366 -789 3453 -789Q3552 -789 3614 -770Q3676 -751 3725 -713L3741 -568H3738Q3698 -629 3630.5 -669Q3563 -709 3453 -709Q3367 -709 3303 -665Q3239 -621 3204 -548.5Q3169 -476 3169 -388Q3169 -322 3191 -264Q3213 -206 3254 -161.5Q3295 -117 3351 -91.5Q3407 -66 3475 -66Q3528 -66 3575 -79Q3622 -92 3653 -112V-331Q3608 -330 3564 -327Q3520 -324 3476 -313V-412H3753Z"/></svg></div></div>
+
   <section class="hero" id="top">
     <div class="hero-grid">
       <h1 class="rv">{{HERO}}</h1>
@@ -268,6 +315,16 @@ h1{
 {{WORK}}
     </section>
   </div>
+
+  <aside class="peek" id="peek" role="dialog" aria-label="Image preview" aria-hidden="true" tabindex="-1">
+    <div class="peek-bar"><span class="peek-count"></span><div><button type="button" data-act="prev">Prev</button><button type="button" data-act="next">Next</button><button type="button" data-act="close">Close</button></div></div>
+    <div class="peek-body">
+      <h2 class="peek-name"></h2>
+      <p class="peek-line"></p>
+      <a class="peek-link" href="/">View case study <span aria-hidden="true">&rarr;</span></a>
+      <figure class="peek-fig"><img alt=""></figure>
+    </div>
+  </aside>
 
   <div class="all rv"><a href="/work/">See all work <span aria-hidden="true">&rarr;</span></a><span class="count">{{WORKCOUNT}} case studies</span></div>
 
@@ -316,6 +373,78 @@ h1{
   set(saved==='list'?'list':'grid',false);
   bar.hidden=false;
   for(var i=0;i<btns.length;i++)btns[i].addEventListener('click',function(){set(this.dataset.view,true)});
+})();
+</script>
+<script>
+(function(){
+  // The big YOUNG shrinks into the header as you scroll
+  var slot=document.querySelector('.markslot'),mark=slot&&slot.querySelector('.mark'),bar=document.querySelector('.top'),link=bar&&bar.querySelector('a');
+  if(!mark||!link)return;
+  var g={},s1=1,range=1,endTop=0,tick=false;
+  function measure(){
+    var y=window.scrollY,r=slot.getBoundingClientRect(),lr=link.getBoundingClientRect(),rem=parseFloat(getComputedStyle(document.documentElement).fontSize);
+    g.left=r.left;g.w=r.width;g.h=r.height;g.top=r.top+y;
+    var endW=5.2*rem,endH=endW*g.h/g.w;
+    s1=endW/g.w;endTop=lr.top+(lr.height-endH)/2;range=Math.max(g.h*.9,140);
+    mark.style.width=g.w+'px';mark.style.height=g.h+'px';
+    update();
+  }
+  function update(){
+    tick=false;
+    var y=window.scrollY,p=Math.min(1,Math.max(0,y/range)),e=p*p*(3-2*p),s=1+(s1-1)*e,ty=(1-e)*(g.top-y)+e*endTop;
+    mark.style.transform='translate3d('+g.left+'px,'+ty+'px,0) scale('+s+')';
+    bar.classList.toggle('solid',p>=1);
+  }
+  document.documentElement.classList.add('mark-live');
+  measure();
+  addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(update)}},{passive:true});
+  addEventListener('resize',measure);
+  addEventListener('load',measure);
+})();
+(function(){
+  // Grid tiles open a panel on the right: details, the big image, Prev / Next / Close
+  var mo=document.querySelector('.mosaic'),pk=document.getElementById('peek');
+  if(!mo||!pk)return;
+  var name=pk.querySelector('.peek-name'),line=pk.querySelector('.peek-line'),lk=pk.querySelector('.peek-link'),fig=pk.querySelector('.peek-fig'),img=fig.querySelector('img'),cnt=pk.querySelector('.peek-count'),body=pk.querySelector('.peek-body');
+  var cur=-1,opener=null;
+  function items(){return [].slice.call(mo.children)}
+  function show(i){
+    var t=items(),n=t.length;if(!n)return;
+    i=(i+n)%n;cur=i;
+    t.forEach(function(e,k){e.classList.toggle('sel',k===i)});
+    var tile=t[i],pic=tile.querySelector('img');
+    fig.classList.add('swap');
+    setTimeout(function(){img.src=pic.currentSrc||pic.src;img.alt=pic.alt;img.width=pic.width;img.height=pic.height;fig.classList.remove('swap')},150);
+    name.textContent=tile.dataset.name;line.textContent=tile.dataset.line;lk.href=tile.getAttribute('href');
+    lk.firstChild.textContent='View case study ';
+    cnt.textContent=String(i+1).padStart(2,'0')+' / '+String(n).padStart(2,'0');
+    body.scrollTop=0;
+  }
+  function open(i,from){
+    opener=from||null;show(i);
+    mo.classList.add('has-sel');pk.classList.add('open');pk.setAttribute('aria-hidden','false');pk.focus({preventScroll:true});
+  }
+  function close(){
+    cur=-1;pk.classList.remove('open');pk.setAttribute('aria-hidden','true');mo.classList.remove('has-sel');
+    items().forEach(function(e){e.classList.remove('sel')});
+    if(opener)opener.focus({preventScroll:true});
+  }
+  mo.addEventListener('click',function(e){
+    var a=e.target.closest('.tile');
+    if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button)return;
+    e.preventDefault();open(items().indexOf(a),a);
+  });
+  pk.addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    var act=b.dataset.act;
+    if(act==='close')close();else if(act==='prev')show(cur-1);else if(act==='next')show(cur+1);
+  });
+  addEventListener('keydown',function(e){
+    if(cur<0)return;
+    if(e.key==='Escape')close();
+    else if(e.key==='ArrowRight')show(cur+1);
+    else if(e.key==='ArrowLeft')show(cur-1);
+  });
 })();
 </script>
 <script>

@@ -381,8 +381,8 @@ def render_mosaic(studies):
                     continue
                 seen.add(i['src'])
                 alt = i['alt'] or plain(s['name'])
-                out.append('    <a class="tile rv" href="/work/%s/" data-name="%s"><img src="%s" width="%d" height="%d" loading="lazy" alt="%s"></a>' % (
-                    s['slug'], esc(plain(s['name']), True), i['src'], i['w'], i['h'], esc(alt, True)))
+                out.append('    <a class="tile rv" href="/work/%s/" data-name="%s" data-line="%s"><img src="%s" width="%d" height="%d" loading="lazy" alt="%s"></a>' % (
+                    s['slug'], esc(plain(s['name']), True), esc(s['card'], True), i['src'], i['w'], i['h'], esc(alt, True)))
     return '\n'.join(out)
 
 
