@@ -33,3 +33,11 @@
 @media (prefers-reduced-motion:reduce){
   .nav-js .menu,.nav-js .menu[data-open]{transition:none}
 }
+
+/* Small YOUNG wordmark centred in the header on every page except the home page (which animates it in). */
+.mk-bar{position:sticky;top:0;z-index:30;padding-bottom:.875rem}
+.mk-bar::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(var(--gut,1.25rem) * -1);right:calc(var(--gut,1.25rem) * -1);background:var(--bg);pointer-events:none}
+.mk-bar > a.mk{position:absolute;left:50%;transform:translateX(-50%);display:block;width:5.2rem;color:var(--ink);line-height:0}
+.mk-bar > a.mk svg{display:block;width:100%;height:auto}
+.mk-bar > a.mk path{fill:currentColor}
+.mk-bar > nav,.mk-bar > .menu-btn{margin-left:auto}

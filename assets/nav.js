@@ -33,7 +33,7 @@
     menu.setAttribute('aria-modal', 'true');
     menu.setAttribute('aria-label', 'Menu');
     menu.innerHTML =
-      '<div class="menu-bar"><a href="' + home.getAttribute('href') + '">' + home.textContent + '</a>' +
+      '<div class="menu-bar"><a href="' + home.getAttribute('href') + '">' + (home.getAttribute('data-label') || home.textContent) + '</a>' +
       '<button type="button" class="menu-close">Close</button></div>' +
       '<ul class="menu-links">' + links + '</ul>' +
       '<div class="menu-more">' + more + '</div>';
