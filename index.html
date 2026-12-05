@@ -119,6 +119,8 @@ h1{
 
 /* grid: every image from every case study, shuffled on each visit; list: one numbered row per case study */
 .mosaic{columns:3;column-gap:clamp(.75rem,2vw,1.5rem)}
+.mosaic.cols{display:flex;columns:auto;gap:clamp(.75rem,2vw,1.5rem)}
+.mosaic.cols .mcol{flex:1 1 0;min-width:0}
 .tile{position:relative;display:block;break-inside:avoid;margin:0 0 clamp(.75rem,2vw,1.5rem);overflow:hidden;border-radius:0;background:var(--block)}
 .tile img{display:block;width:100%;height:auto;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
 .tile:hover img,.tile:focus-visible img{transform:scale(1.03)}
@@ -165,10 +167,6 @@ html.mark-done .tagline{animation:none;opacity:1}
 @media (prefers-reduced-motion:reduce){html .tagline{animation:none;opacity:1}}
 .hero{padding-top:clamp(2.5rem,6vw,5rem)}
 
-/* grid tiles: hover fades the rest (like the Cosmos reference) (click goes straight to the case study) */
-@media (hover:hover){
-  .mosaic:has(.tile:hover) .tile:not(:hover),.mosaic:has(.tile:focus-visible) .tile:not(:focus-visible){opacity:.15}
-}
 /* grid tiles only fade in (no upward slide), so the columns always line up at the top, even mid-reveal */
 .js .mosaic .tile.rv,.js .mosaic .tile.rv.on{transform:none;transition:opacity .5s ease}
 .mosaic .tile{transition:opacity .35s ease}
@@ -381,10 +379,26 @@ html.mark-done .tagline{animation:none;opacity:1}
   // Grid / List switch for the work section. Remembers the choice. Without JavaScript the switch stays hidden and the grid shows.
   var bar=document.querySelector('.view'),work=document.querySelector('.work'),wrap=document.getElementById('work'),mo=document.querySelector('.mosaic');
   if(!bar||!work||!wrap)return;
-  if(mo){ // shuffle the grid images (Fisher-Yates) so the order is different each visit
+  if(mo){ // shuffle the grid images (Fisher-Yates), then deal them into columns, each image to the currently shortest column,
+    // so every column starts at the same height (plain CSS columns can start one a little lower)
     var t=[].slice.call(mo.children);
     for(var k=t.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),x=t[k];t[k]=t[j];t[j]=x}
-    t.forEach(function(e){mo.appendChild(e)});
+    var mq=window.matchMedia('(max-width:900px)'),made=0;
+    var deal=function(){
+      var n=mq.matches?2:3;if(made===n)return;made=n;
+      var cols=[],h=[],i;
+      for(i=0;i<n;i++){cols.push(document.createElement('div'));cols[i].className='mcol';h.push(0)}
+      t.forEach(function(e){
+        var im=e.querySelector('img'),r=im&&+im.getAttribute('width')?(+im.getAttribute('height')/+im.getAttribute('width')):1,m=0;
+        for(i=1;i<n;i++)if(h[i]<h[m]-0.001)m=i;
+        cols[m].appendChild(e);h[m]+=r+0.04;
+      });
+      [].slice.call(mo.querySelectorAll('.mcol')).forEach(function(c){c.parentNode.removeChild(c)}); // drop the previous set (now empty)
+      mo.classList.add('cols');
+      cols.forEach(function(c){mo.appendChild(c)});
+    };
+    deal();
+    if(mq.addEventListener)mq.addEventListener('change',deal);else if(mq.addListener)mq.addListener(deal);
   }
   var btns=bar.querySelectorAll('button'),KEY='dy-work-view';
   function set(v,save){
