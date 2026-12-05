@@ -775,38 +775,53 @@ def read_keys(name, keys):
     return d
 
 
+def slugify(s):
+    return re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')
+
+
 def render_faqs():
-    """Read _content/faqs.txt (q: / a: blocks) and return the FAQ section for the Contact page and its schema.org JSON."""
+    """Read _content/faqs.txt (section: / q: / a: lines). Returns (jump links, FAQ sections, schema.org JSON) for the FAQ page."""
     path = os.path.join(CONTENT, 'faqs.txt')
     if not os.path.exists(path):
-        return '', ''
-    pairs, q = [], None
+        raise Problem('_content/faqs.txt is missing.')
+    sections, q = [], None
     for line in read(path).split('\n'):
         t = line.strip()
         if not t or t.startswith('//'):
             continue
-        if t.startswith('q:'):
+        if t.startswith('section:'):
+            if q is not None:
+                raise Problem('_content/faqs.txt: the question "%s" has no a: line.' % q)
+            sections.append((t[8:].strip(), []))
+        elif t.startswith('q:'):
+            if not sections:
+                raise Problem('_content/faqs.txt: a q: line comes before any section: line.')
+            if q is not None:
+                raise Problem('_content/faqs.txt: the question "%s" has no a: line.' % q)
             q = t[2:].strip()
         elif t.startswith('a:'):
             if q is None:
                 raise Problem('_content/faqs.txt: an a: line has no q: line above it.')
-            pairs.append((q, t[2:].strip()))
+            sections[-1][1].append((q, t[2:].strip()))
             q = None
         else:
-            raise Problem('_content/faqs.txt: every line must start with q: or a: (or //). Found: %s' % t[:60])
+            raise Problem('_content/faqs.txt: every line must start with section:, q: or a: (or //). Found: %s' % t[:60])
     if q is not None:
         raise Problem('_content/faqs.txt: the question "%s" has no a: line.' % q)
-    if not pairs:
-        return '', ''
-    items = '\n'.join(
-        '        <details class="faq rv"><summary>%s</summary><p>%s</p></details>' % (esc(a_q), esc(a_a))
-        for a_q, a_a in pairs)
-    html = ('      <h2 class="label rv" id="faqs">Questions people ask</h2>\n'
-            '      <div class="faqs">\n%s\n      </div>\n\n' % items)
-    data = {'@context': 'https://schema.org', '@type': 'FAQPage',
-            'mainEntity': [{'@type': 'Question', 'name': htmllib.unescape(plain(a_q)),
-                            'acceptedAnswer': {'@type': 'Answer', 'text': htmllib.unescape(plain(a_a))}} for a_q, a_a in pairs]}
-    return html, '<script type="application/ld+json">%s</script>' % json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
+    sections = [(n, items) for n, items in sections if items]
+    if not sections:
+        raise Problem('_content/faqs.txt has no questions.')
+    jump = '\n'.join('      <a href="#%s">%s</a>' % (slugify(n), esc(n)) for n, _ in sections)
+    parts, entities = [], []
+    for n, items in sections:
+        rows = '\n'.join('        <details class="faq rv"><summary>%s</summary><p>%s</p></details>' % (esc(qq), esc(aa)) for qq, aa in items)
+        parts.append('      <h2 class="label rv" id="%s">%s</h2>\n      <div class="faqs">\n%s\n      </div>\n' % (slugify(n), esc(n), rows))
+        for qq, aa in items:
+            entities.append({'@type': 'Question', 'name': htmllib.unescape(plain(qq)),
+                             'acceptedAnswer': {'@type': 'Answer', 'text': htmllib.unescape(plain(aa))}})
+    data = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': entities}
+    ld = '<script type="application/ld+json">%s</script>' % json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
+    return jump, '\n'.join(parts), ld
 
 
 def build():
@@ -869,10 +884,12 @@ def build():
         changed.append('about/index.html')
     if write_if_changed(os.path.join(ROOT, '404.html'), read_tpl('404.html')):
         changed.append('404.html')
-    faq_html, faq_json = render_faqs()
-    contact = read_tpl('contact.html').replace('{{FAQS}}', faq_html).replace('{{FAQJSON}}', faq_json)
-    if write_if_changed(os.path.join(ROOT, 'contact', 'index.html'), contact):
+    if write_if_changed(os.path.join(ROOT, 'contact', 'index.html'), read_tpl('contact.html')):
         changed.append('contact/index.html')
+    jump, faq_html, faq_json = render_faqs()
+    faq_page = read_tpl('faq.html').replace('{{JUMP}}', jump).replace('{{FAQS}}', faq_html).replace('{{FAQJSON}}', faq_json)
+    if write_if_changed(os.path.join(ROOT, 'faq', 'index.html'), faq_page):
+        changed.append('faq/index.html')
     rows = '\n'.join(render_row(s, k) for k, s in enumerate(studies))
     work_page = REDIRECT.format(name='Work', url='/#work') if is_hidden('work-list') else read_tpl('work.html').replace('{{ROWS}}', rows)
     if write_if_changed(os.path.join(ROOT, 'work', 'index.html'), work_page):

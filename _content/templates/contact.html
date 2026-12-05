@@ -6,7 +6,6 @@
 <title>Contact · Daniel Young</title>
 <meta name="description" content="Get in touch with Daniel Young, Head of Design at DHD in Northern Ireland.">
 <link rel="canonical" href="https://danielyoung.work/contact/">
-{{FAQJSON}}
 <style>
 @font-face{font-family:"Timeless Sans";src:url(/fonts/TimelessSansVF.woff2) format("woff2");font-weight:300 800;font-style:normal;font-display:swap}
 
@@ -103,6 +102,7 @@ h1{
 .elsewhere a:hover{color:var(--mute)}
 .elsewhere span{color:var(--mute);font-size:.9375rem}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.uline{border-bottom:1px solid currentColor;white-space:nowrap}
 /* FAQs */
 .faqs{border-top:1px solid color-mix(in srgb,var(--mute),transparent 60%)}
 .faq{border-bottom:1px solid color-mix(in srgb,var(--mute),transparent 60%)}
@@ -150,6 +150,7 @@ h1{
       <a href="/lab/">Lab</a>
       <a href="/about/">About</a>
       <a href="/notes/">Notes</a>
+      <a href="/faq/">FAQ</a>
       <a href="/contact/" aria-current="page">Contact</a>
     </nav>
   </header>
@@ -208,7 +209,10 @@ h1{
         <a class="send" data-send href="mailto:info@danielyoung.work">Open in your email app &rarr;</a>
       </div>
 
-{{FAQS}}      <h2 class="label rv">Elsewhere</h2>
+      <h2 class="label rv">Questions people ask</h2>
+      <p class="intro rv">Cost, timing, how a project runs, where I use AI. <a class="uline" href="/faq/">Read the FAQ &rarr;</a></p>
+
+      <h2 class="label rv">Elsewhere</h2>
       <ul class="elsewhere rv">
         <li><a href="https://www.linkedin.com/in/daniel-young/" rel="me noopener" target="_blank">LinkedIn</a><span>daniel-young</span></li>
         <li><a href="https://www.instagram.com/danielyoung.work/" rel="me noopener" target="_blank">Instagram</a><span>@danielyoung.work</span></li>

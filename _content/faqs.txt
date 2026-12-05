@@ -1,24 +1,99 @@
-// The questions and answers on the Contact page. One question per block: a q: line, then an a: line,
-// with a blank line between blocks. The order here is the order on the page. Lines starting with // never appear.
-// To add a link in an answer: <a href="https://example.com">like this</a>. To italicise a word: <em>word</em>.
+// The FAQ page (danielyoung.work/faq/). A "section:" line starts a group. Under it, each question is a q: line
+// followed by an a: line, with a blank line between questions. The order here is the order on the page.
+// Lines starting with // never appear.
+// Links in an answer: <a href="https://example.com">like this</a>. Italic: <em>word</em>.
+
+section: My work
 
 q: What do you do?
-a: Brand strategy, visual identity and tone of voice, mostly for charities, schools and organisations. I also design websites and help make a brand ready to use with AI tools.
+a: I design brand strategy, visual identities, brand guidelines and websites. Most projects start with strategy and end with a brand other people can use without me in the room.
+
+q: What is brand strategy?
+a: Working out who an organisation is, who it's for and what it stands for before anyone draws a logo. For Myrtlefield House that meant a vision, a mission, a motivation and five guiding principles. At DHD I introduced it as a service, so projects start with clear positioning.
 
 q: Who do you work with?
-a: Charities, schools and organisations. Recent work includes Myrtlefield House, a charity sharing Bible teaching, Ballymena Academy, a school with a 200-year history, and Belfast Healthy Cities.
+a: Charities, schools and businesses. The projects on this site are Myrtlefield House, a charity sharing Bible teaching, Ballymena Academy, a school with a 200-year history, and Belfast Healthy Cities.
 
-q: How are you connected to DHD?
-a: I'm Head of Design at <a href="https://wearedhd.com">DHD</a>, a creative agency in Northern Ireland, and I've been there since 2020. This site is where I put my own work and projects.
+q: Do you work for DHD or for yourself?
+a: The client work on this site was done through <a href="https://wearedhd.com">DHD</a>, a creative agency in Northern Ireland where I'm Head of Design. The apps and tools I make for myself are separate.
 
-q: How much does a project cost?
-a: It depends on the size of the project, so there's no price list. Tell me what you need and when, and I'll come back with a rough figure.
+q: Do you design websites?
+a: Yes. For Myrtlefield House I designed the website alongside the identity and guidelines, so the brand and the site were thought through together. I've also designed larger sites, working with a UI designer where a project needed one.
 
-q: Do you use AI in your work?
-a: Yes, as a tool alongside the design, not instead of it. The thinking and the creative decisions are mine.
+q: Do you design logos?
+a: Yes, as part of a wider identity. The Myrtlefield House mark is a myrtle tree with the Greek letters delta and gamma hidden in it, the initials of David Gooding. The Ballymena Academy shield was distilled from the school's 200-year-old coat of arms.
+
+q: What are the apps in the Lab?
+a: <a href="/lab/glean/">Glean</a> is a Bible study app for iPhone and iPad with reading, study notes and prayer in one place. Little Sip is a baby log for iPhone. I designed both and built them with Claude, in SwiftUI.
+
+q: What is an AI-ready brand?
+a: A brand written down clearly enough that AI tools can follow it: voice, tone, colour, type and logo rules in a form people and tools can both use.
+
+section: My process
+
+q: Where do you start?
+a: By listening. Depending on the project that means interviews, questionnaires, site visits, a brand audit and competitor research. At Ballymena Academy I consulted over 90 staff and governors, partly through questionnaires, and the site visits turned up almost 20 variations of the school's coat of arms.
+
+q: How do you do the research?
+a: I talk to leadership, employees and customers, because each group sees a different brand. Then I look at the market. On one IT project, competitor research showed navy and blue everywhere, which is why that identity went warm instead. Competitor research is wide by default now, because looking at thirty brands costs about the same as looking at five.
+
+q: What does a strategy include?
+a: It depends on the organisation. For Myrtlefield House it was a vision (a world convinced that God still speaks today through the Bible), a mission, a motivation and five guiding principles. Where a company already has values, I update them rather than start from scratch.
+
+q: How do you get from strategy to a logo?
+a: I explore many concepts, test them against the strategy and narrow them down with the client. At Ballymena Academy we revisited and tested many of the school's previous marks before settling on the shield. Moodboards made with the client help agree the direction.
+
+q: How many rounds of feedback are there?
+a: It depends on the project. The Myrtlefield House design direction went through two rounds with the client, and the colour palette was revised between them.
+
+q: How do you handle lots of people having a say?
+a: At Ballymena Academy, changes to the brand needed input from over 90 staff and the board of governors. I consulted them, revised the concept with a small internal team, then presented the final to the whole group. The feedback was unanimously positive.
+
+q: What do I get at the end?
+a: A finished identity and the guidelines to use it. The Myrtlefield House guidelines run to 57 pages: the logo and its four lockups, colour, type, textures, video thumbnails and end screens, then the system applied to a website, a mobile app, social posts, book spines, a podcast graphic and merchandise.
+
+q: Do you help roll the brand out?
+a: When a project needs it. At Ballymena Academy I stayed on to oversee and direct the rollout across print and wayfinding, with several creatives working on it. On other projects the client's team has run the rollout from the guidelines.
+
+q: Where do you use AI?
+a: Research and the slow, boring work. Meeting notes become summaries, and I read the summary and then the parts it skipped. Resizing artwork, naming files, exporting logos and checking colour contrast go faster. I also use it for headline options, mainly to see what the obvious answer is so I can steer away from it.
+
+q: Where do you stop using AI?
+a: Type, spacing, colour and the words on the page stay with me, and so does the decision about what ships. If I can't say why a choice is right, it isn't finished. When AI drafts something, I read it aloud and check it against a short list of rules based on Wikipedia's field guide to the signs of AI writing.
+
+section: My experience
+
+q: What's your background?
+a: I started as a graphic designer, and I still care about the details, right down to leading, orphans and widows. I studied BA (Hons) Graphic Design and Illustration at Ulster University (First Class Honours, 2018 to 2022), with a Diploma in Professional Practice (Distinction).
+
+q: Where have you worked?
+a: DHD since 2020, as Head of Design. Before that, Graphic Designer at Azzura Digital (2019 to 2020), working on identities, packaging, print and websites, and at Signs and Graphics (2019), on vehicle graphics, signs and promotional material.
+
+q: What do you do as Head of Design?
+a: I design identities and guidelines, look after the quality of the wider creative team's work, and mentor our junior designers. I sit on the senior leadership team too.
+
+q: Have you won any awards?
+a: A Yellow Pencil at the D&AD New Blood Awards in 2022. Two Institute of Designers in Ireland Graduate Awards in 2022, for Visual Communication: Brand Identity and for Design for Digital. And Dean's List Certificates at Ulster University for 2018/19 and 2019/20.
+
+q: Which tools do you use?
+a: Figma for design, with Claude alongside it for research, drafts and code. The apps in the Lab are built in SwiftUI.
+
+section: Working together
+
+q: How do I get in touch?
+a: Email <a href="mailto:info@danielyoung.work">info@danielyoung.work</a>, or use the form on the <a href="/contact/">Contact page</a> to draft the start of one.
 
 q: When will I hear back?
 a: Usually the same working day. I'm in Northern Ireland, so weekdays from about 9 to 5, UK time. Messages sent in the evening or at the weekend get a reply on the next working day.
 
+q: How much does a project cost?
+a: It depends on the size of the project, so there's no price list. Tell me what you need and when, and I'll come back with a rough figure.
+
+q: How long does a project take?
+a: It varies with the scope and how many people need to sign off. A brand for a school that needs input from over 90 people takes longer than one for a small team. I'd rather give a real timeline once I know the scope.
+
+q: Where are you based?
+a: Northern Ireland.
+
 q: Can I see more of your work?
-a: The work on the home page is a selection. Choose "A walkthrough of past work" in the form above and I'll show you more.
+a: The work on the home page is a selection. Choose "A walkthrough of past work" in the form on the <a href="/contact/">Contact page</a> and I'll show you more.

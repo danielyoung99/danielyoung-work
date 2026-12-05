@@ -121,6 +121,10 @@ Below the work, the home page shows the three newest notes (by date) and the fir
 - **Previous and Next cards on a case study** use that study's landscape picture from its `home:` line, so nothing extra to do. For Lab pages and notes (no picture yet) the card shows the name on a tinted block.
 - **Home page work:** the home page shows the first five case studies in `order.txt`, then a "See all work" link.
 
+## The FAQ page
+
+The FAQ page (danielyoung.work/faq/) is built from `_content/faqs.txt`. A `section:` line starts a group, and under it each question is a `q:` line followed by an `a:` line. The order in the file is the order on the page, and the buttons under the heading jump to each section. Links in an answer: `<a href="https://example.com">like this</a>`. The page frame is `_content/templates/faq.html`. The Contact page has a short pointer to it.
+
 ## Add a case study
 
 ```

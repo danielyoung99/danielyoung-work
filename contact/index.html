@@ -6,7 +6,6 @@
 <title>Contact · Daniel Young</title>
 <meta name="description" content="Get in touch with Daniel Young, Head of Design at DHD in Northern Ireland.">
 <link rel="canonical" href="https://danielyoung.work/contact/">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What do you do?", "acceptedAnswer": {"@type": "Answer", "text": "Brand strategy, visual identity and tone of voice, mostly for charities, schools and organisations. I also design websites and help make a brand ready to use with AI tools."}}, {"@type": "Question", "name": "Who do you work with?", "acceptedAnswer": {"@type": "Answer", "text": "Charities, schools and organisations. Recent work includes Myrtlefield House, a charity sharing Bible teaching, Ballymena Academy, a school with a 200-year history, and Belfast Healthy Cities."}}, {"@type": "Question", "name": "How are you connected to DHD?", "acceptedAnswer": {"@type": "Answer", "text": "I'm Head of Design at DHD, a creative agency in Northern Ireland, and I've been there since 2020. This site is where I put my own work and projects."}}, {"@type": "Question", "name": "How much does a project cost?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the size of the project, so there's no price list. Tell me what you need and when, and I'll come back with a rough figure."}}, {"@type": "Question", "name": "Do you use AI in your work?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, as a tool alongside the design, not instead of it. The thinking and the creative decisions are mine."}}, {"@type": "Question", "name": "When will I hear back?", "acceptedAnswer": {"@type": "Answer", "text": "Usually the same working day. I'm in Northern Ireland, so weekdays from about 9 to 5, UK time. Messages sent in the evening or at the weekend get a reply on the next working day."}}, {"@type": "Question", "name": "Can I see more of your work?", "acceptedAnswer": {"@type": "Answer", "text": "The work on the home page is a selection. Choose \"A walkthrough of past work\" in the form above and I'll show you more."}}]}</script>
 <style>
 @font-face{font-family:"Timeless Sans";src:url(/fonts/TimelessSansVF.woff2) format("woff2");font-weight:300 800;font-style:normal;font-display:swap}
 
@@ -103,6 +102,7 @@ h1{
 .elsewhere a:hover{color:var(--mute)}
 .elsewhere span{color:var(--mute);font-size:.9375rem}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.uline{border-bottom:1px solid currentColor;white-space:nowrap}
 /* FAQs */
 .faqs{border-top:1px solid color-mix(in srgb,var(--mute),transparent 60%)}
 .faq{border-bottom:1px solid color-mix(in srgb,var(--mute),transparent 60%)}
@@ -148,6 +148,7 @@ h1{
     <nav aria-label="Main">
       <a href="/#work">Work</a>
       <a href="/about/">About</a>
+      <a href="/faq/">FAQ</a>
       <a href="/contact/" aria-current="page">Contact</a>
     </nav>
   </header>
@@ -206,16 +207,8 @@ h1{
         <a class="send" data-send href="mailto:info@danielyoung.work">Open in your email app &rarr;</a>
       </div>
 
-      <h2 class="label rv" id="faqs">Questions people ask</h2>
-      <div class="faqs">
-        <details class="faq rv"><summary>What do you do?</summary><p>Brand strategy, visual identity and tone of voice, mostly for charities, schools and organisations. I also design websites and help make a brand ready to use with AI tools.</p></details>
-        <details class="faq rv"><summary>Who do you work with?</summary><p>Charities, schools and organisations. Recent work includes Myrtlefield House, a charity sharing Bible teaching, Ballymena Academy, a school with a 200-year history, and Belfast Healthy Cities.</p></details>
-        <details class="faq rv"><summary>How are you connected to DHD?</summary><p>I'm Head of Design at <a href="https://wearedhd.com">DHD</a>, a creative agency in Northern Ireland, and I've been there since 2020. This site is where I put my own work and projects.</p></details>
-        <details class="faq rv"><summary>How much does a project cost?</summary><p>It depends on the size of the project, so there's no price list. Tell me what you need and when, and I'll come back with a rough figure.</p></details>
-        <details class="faq rv"><summary>Do you use AI in your work?</summary><p>Yes, as a tool alongside the design, not instead of it. The thinking and the creative decisions are mine.</p></details>
-        <details class="faq rv"><summary>When will I hear back?</summary><p>Usually the same working day. I'm in Northern Ireland, so weekdays from about 9 to 5, UK time. Messages sent in the evening or at the weekend get a reply on the next working day.</p></details>
-        <details class="faq rv"><summary>Can I see more of your work?</summary><p>The work on the home page is a selection. Choose "A walkthrough of past work" in the form above and I'll show you more.</p></details>
-      </div>
+      <h2 class="label rv">Questions people ask</h2>
+      <p class="intro rv">Cost, timing, how a project runs, where I use AI. <a class="uline" href="/faq/">Read the FAQ &rarr;</a></p>
 
       <h2 class="label rv">Elsewhere</h2>
       <ul class="elsewhere rv">
