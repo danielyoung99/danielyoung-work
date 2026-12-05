@@ -41,8 +41,3 @@
 .mk-bar > a.mk svg{display:block;width:100%;height:auto}
 .mk-bar > a.mk path{fill:currentColor}
 .mk-bar > nav,.mk-bar > .menu-btn{margin-left:auto}
-
-/* Header slides away on scroll down and back on scroll up (nav.js adds html.nav-hide). */
-.top{transition:translate .3s ease}
-html.nav-hide .top{translate:0 -100%}
-@media (prefers-reduced-motion:reduce){.top{transition:none}}

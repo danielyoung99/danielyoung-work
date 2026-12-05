@@ -72,30 +72,3 @@
     (mq.addEventListener ? mq.addEventListener.bind(mq, 'change') : mq.addListener.bind(mq))(function () { if (!mq.matches) shut(false); });
   });
 })();
-
-/* Header hides while you scroll down and comes back as soon as you scroll up (every page).
-   On the home page it stays put until the big YOUNG has finished shrinking into it. */
-(function () {
-  var root = document.documentElement, last = window.pageYOffset, acc = 0, tick = false, hidden = false;
-  function set(h) {
-    if (h === hidden) return;
-    hidden = h;
-    root.classList.toggle('nav-hide', h);
-  }
-  function update() {
-    tick = false;
-    var y = window.pageYOffset, max = Math.max(0, root.scrollHeight - window.innerHeight);
-    if (y < 0 || y > max) { last = Math.min(Math.max(y, 0), max); return; } // ignore rubber-banding
-    var mr = parseFloat(getComputedStyle(root).getPropertyValue('--mr')) || 0;
-    var limit = Math.max(80, mr + 10);
-    var dy = y - last;
-    last = y;
-    if (y <= limit || root.classList.contains('menu-open')) { acc = 0; set(false); return; }
-    if ((dy > 0) !== (acc > 0)) acc = 0; // direction changed
-    acc += dy;
-    if (acc > 12) set(true);
-    else if (acc < -6) set(false);
-  }
-  addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(update); } }, { passive: true });
-  document.addEventListener('focusin', function (e) { if (e.target.closest && e.target.closest('.top')) set(false); });
-})();
