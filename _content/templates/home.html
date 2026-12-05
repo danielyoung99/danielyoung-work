@@ -148,6 +148,9 @@ html.mark-go .mark path:nth-child(5){animation-delay:.7s,2.4s}
 @keyframes fillin{to{fill-opacity:1;stroke-opacity:0}}
 @media (prefers-reduced-motion:reduce){html .mark path{animation:none;fill-opacity:1;stroke-opacity:0;stroke-dashoffset:0}}
 html.mark-live .mark{position:fixed;left:0;top:0;z-index:31;transform-origin:0 0;will-change:transform}
+html.mark-live .mark{transition:translate .3s ease}
+html.nav-hide .mark{translate:0 -5rem}
+@media (prefers-reduced-motion:reduce){html.mark-live .mark{transition:none}}
 html.mark-live .top > a:first-child{position:absolute;left:50%;transform:translateX(-50%);width:5.2rem;overflow:hidden;white-space:nowrap;opacity:0}
 html.mark-live .top > nav,html.mark-live .top > .menu-btn{margin-left:auto}
 /* where the browser supports scroll-linked animation, the shrink runs on the compositor so it stays smooth on iPhone */
@@ -292,8 +295,8 @@ html.mark-done .tagline{animation:none;opacity:1}
   .js .rv.on{opacity:1;transform:none}
 }
 </style>
-<link rel="stylesheet" href="/assets/nav.css?v=20261205">
-<script src="/assets/nav.js?v=20261205"></script>
+<link rel="stylesheet" href="/assets/nav.css?v=20261205b">
+<script src="/assets/nav.js?v=20261205b"></script>
 <link rel="stylesheet" href="/assets/motion.css">
 <script src="/assets/motion.js"></script>
 </head>
