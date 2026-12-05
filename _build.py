@@ -242,7 +242,7 @@ def render_images(s, block, state, first):
     if layout == 'full':
         i = items[0]
         cap = '<p class="fcap">%s</p>' % esc(i['cap']) if i['cap'] else ''
-        return '<figure class="gal rv full">%s%s</figure>' % (ph(i, 'l', eager=first), cap)
+        return '<figure class="gal rv full%s">%s%s</figure>' % (' bleed' if first else '', ph(i, 'l', eager=first), cap)
     if layout == 'free':
         i = items[0]
         cap = '<p class="fcap">%s</p>' % esc(i['cap']) if i['cap'] else ''
@@ -289,7 +289,22 @@ def render_case(s, tpl, prev, nxt, section='work'):
         else:
             parts.append(render_images(s, b, state, first))
         first = False
-    facts = '\n'.join('        <div><dt>%s</dt><dd>%s</dd></div>' % (esc(a), link_dhd(a, esc(b))) for a, b in s['facts'])
+    client = ''
+    madeat = ''
+    rows = []
+    for a, b in s['facts']:
+        key = a.strip().lower()
+        if key == 'client':
+            client = '      <p class="client">%s</p>\n' % esc(b)
+        elif key == 'through':
+            madeat = '    <p class="madeat">Made at %s</p>\n' % link_dhd(a, esc(b)) if b.strip() == 'DHD' else '    <p class="madeat">Through %s</p>\n' % esc(b)
+        else:
+            rows.append('<section class="txt fact rv"><h2>%s</h2><div><p>%s</p></div></section>' % (esc(a), esc(b)))
+    if rows:
+        rows[-1] = rows[-1].replace('class="txt fact rv"', 'class="txt fact last rv"')
+        at = next((i for i, x in enumerate(parts) if x.startswith('<figure class="gal') or x.startswith('<div class="gal')), -1)
+        parts[at + 1:at + 1] = rows
+    facts = ''
     pager = []
     for k, (cls, link) in enumerate((('prev', prev), ('next', nxt))):
         href, label, name = link[:3]
@@ -306,13 +321,13 @@ def render_case(s, tpl, prev, nxt, section='work'):
     pagernav = '  <nav class="pager" aria-label="More work">\n%s\n  </nav>\n\n' % '\n'.join(pager)
     if section == 'lab':
         return fill_page(tpl, page_title, desc, '/lab/%s/' % s['slug'], s['title'], facts, '\n'.join(parts),
-                         pagernav.replace('aria-label="More work"', 'aria-label="More from the Lab"'), '', *(('/', 'Home') if is_hidden('lab-list') else ('/lab/', 'Lab')), ogimage=land_src(s) or '/assets/img/og.jpg')
+                         pagernav.replace('aria-label="More work"', 'aria-label="More from the Lab"'), '', *(('/', 'Home') if is_hidden('lab-list') else ('/lab/', 'Lab')), ogimage=land_src(s) or '/assets/img/og.jpg', client=client, madeat=madeat)
     return fill_page(tpl, page_title, desc, '/work/%s/' % s['slug'], s['title'], facts, '\n'.join(parts),
-                     pagernav, ' aria-current="page"', '/#work', 'Work', navline=s.get('navline', ''), navname=plain(s['name']), ogimage=land_src(s) or '/assets/img/og.jpg')
+                     pagernav, ' aria-current="page"', '/#work', 'Work', navline=s.get('navline', ''), navname=plain(s['name']), ogimage=land_src(s) or '/assets/img/og.jpg', client=client, madeat=madeat)
 
 
-def fill_page(tpl, page_title, desc, url, h1, facts, body, pagernav, current, backhref, backlabel, navline='', navname='', ogimage='/assets/img/og.jpg'):
-    out = tpl.replace('{{OGIMAGE}}', ogimage)
+def fill_page(tpl, page_title, desc, url, h1, facts, body, pagernav, current, backhref, backlabel, navline='', navname='', ogimage='/assets/img/og.jpg', client='', madeat=''):
+    out = tpl.replace('{{OGIMAGE}}', ogimage).replace('{{CLIENT}}', client).replace('{{MADEAT}}', madeat)
     # Optional header line that swaps in for YOUNG while scrolling down (study files: navline:)
     line = '<span class="mk-line" aria-hidden="true"><b>%s</b><span class="mk-sub"> %s</span></span>' % (esc(navname), esc(navline)) if navline else ''
     out = out.replace('{{NAVLINE}}', line)

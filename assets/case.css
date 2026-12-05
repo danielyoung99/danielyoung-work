@@ -216,3 +216,16 @@ h1 em{font-style:normal;color:var(--mute)}
   .txt div,.txt.ai div{grid-column:2;max-width:none}
   .quote{max-width:none;width:min(100%,calc(var(--lab) + var(--cgap) + var(--body)));margin-left:auto;margin-right:auto;padding-left:calc(var(--lab) + var(--cgap))}
 }
+
+/* case study opening: client name, headline, Made at DHD; the first image runs edge to edge; facts sit below it */
+.client{margin-top:clamp(1.75rem,4vw,3.5rem);font-size:clamp(1.125rem,1.7vw,1.375rem);font-weight:500;line-height:1.2}
+.client + h1{margin-top:clamp(.75rem,1.6vw,1.25rem)}
+.madeat{margin-top:clamp(1.25rem,2.4vw,2rem);color:var(--mute);font-size:1.0625rem}
+.madeat a{color:var(--ink);border-bottom:1px solid currentColor}
+.gal.bleed{margin-left:calc(-1 * var(--gut));margin-right:calc(-1 * var(--gut))}
+.gal.bleed .fcap{padding:0 var(--gut)}
+.txt.fact{margin-bottom:1.25rem}
+.txt.fact h2{padding-top:.2em}
+.txt.fact p{font-size:1.0625rem;font-weight:500;line-height:1.35}
+.txt.fact.last{margin-bottom:clamp(3.5rem,8vw,7.5rem)}
+.gal.bleed + .txt.fact{margin-top:clamp(2.5rem,6vw,5.5rem)}
