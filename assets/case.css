@@ -205,3 +205,5 @@ h1 em{font-style:normal;color:var(--mute)}
 .quote{margin-left:calc(max(0px,(100% - var(--tw)) / 2) + (min(100%,var(--tw)) + var(--gap)) / 12 * 3)}
 @media (max-width:900px){.quote{margin-left:0}}
 @media (max-width:760px){.top{padding-top:1.25rem;padding-bottom:1.25rem}}
+
+.facts dd a{border-bottom:1px solid currentColor}

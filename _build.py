@@ -289,7 +289,7 @@ def render_case(s, tpl, prev, nxt, section='work'):
         else:
             parts.append(render_images(s, b, state, first))
         first = False
-    facts = '\n'.join('        <div><dt>%s</dt><dd>%s</dd></div>' % (esc(a), esc(b)) for a, b in s['facts'])
+    facts = '\n'.join('        <div><dt>%s</dt><dd>%s</dd></div>' % (esc(a), link_dhd(a, esc(b))) for a, b in s['facts'])
     pager = []
     for k, (cls, link) in enumerate((('prev', prev), ('next', nxt))):
         href, label, name = link[:3]
@@ -301,18 +301,18 @@ def render_case(s, tpl, prev, nxt, section='work'):
             media = '<span class="pimg tile"><span>%s</span></span>' % esc(name)
             title = ''
         pager.append('    <a class="pc %s" href="%s">%s<span class="plabel">%s</span>%s</a>' % (cls, href, media, esc(label), title))
-    page_title = s.get('page-title') or (plain(s['name']) + ' · Daniel Young')
+    page_title = s.get('page-title') or (plain(s['name']) + ' case study · Daniel Young' if section != 'lab' else plain(s['name']) + ' · Daniel Young')
     desc = esc(plain(s['description']), True)
     pagernav = '  <nav class="pager" aria-label="More work">\n%s\n  </nav>\n\n' % '\n'.join(pager)
     if section == 'lab':
         return fill_page(tpl, page_title, desc, '/lab/%s/' % s['slug'], s['title'], facts, '\n'.join(parts),
-                         pagernav.replace('aria-label="More work"', 'aria-label="More from the Lab"'), '', *(('/', 'Home') if is_hidden('lab-list') else ('/lab/', 'Lab')))
+                         pagernav.replace('aria-label="More work"', 'aria-label="More from the Lab"'), '', *(('/', 'Home') if is_hidden('lab-list') else ('/lab/', 'Lab')), ogimage=land_src(s) or '/assets/img/og.jpg')
     return fill_page(tpl, page_title, desc, '/work/%s/' % s['slug'], s['title'], facts, '\n'.join(parts),
-                     pagernav, ' aria-current="page"', '/#work', 'Work', navline=s.get('navline', ''), navname=plain(s['name']))
+                     pagernav, ' aria-current="page"', '/#work', 'Work', navline=s.get('navline', ''), navname=plain(s['name']), ogimage=land_src(s) or '/assets/img/og.jpg')
 
 
-def fill_page(tpl, page_title, desc, url, h1, facts, body, pagernav, current, backhref, backlabel, navline='', navname=''):
-    out = tpl
+def fill_page(tpl, page_title, desc, url, h1, facts, body, pagernav, current, backhref, backlabel, navline='', navname='', ogimage='/assets/img/og.jpg'):
+    out = tpl.replace('{{OGIMAGE}}', ogimage)
     # Optional header line that swaps in for YOUNG while scrolling down (study files: navline:)
     line = '<span class="mk-line" aria-hidden="true"><b>%s</b><span class="mk-sub"> %s</span></span>' % (esc(navname), esc(navline)) if navline else ''
     out = out.replace('{{NAVLINE}}', line)
@@ -779,6 +779,16 @@ def slugify(s):
     return re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')
 
 
+def add_thumbs(html):
+    """Give each internal link to /work/<slug>/ or /lab/<slug>/ a hover preview, when assets/img/thumbs/<slug>.jpg exists."""
+    def f(m):
+        slug = m.group(2)
+        if os.path.exists(os.path.join(ROOT, 'assets', 'img', 'thumbs', slug + '.jpg')):
+            return '<a href="%s" data-thumb="/assets/img/thumbs/%s.jpg"' % (m.group(1), slug)
+        return m.group(0)
+    return re.sub(r'<a href="(/(?:work|lab)/([a-z0-9-]+)/)"(?![^>]*data-thumb)', f, html)
+
+
 def render_faqs():
     """Read _content/faqs.txt (section: / q: / a: lines). Returns (jump links, FAQ sections, schema.org JSON) for the FAQ page."""
     path = os.path.join(CONTENT, 'faqs.txt')
@@ -814,7 +824,7 @@ def render_faqs():
     jump = '\n'.join('      <a href="#%s">%s</a>' % (slugify(n), esc(n)) for n, _ in sections)
     parts, entities = [], []
     for n, items in sections:
-        rows = '\n'.join('        <details class="faq rv"><summary>%s</summary><p>%s</p></details>' % (esc(qq), esc(aa)) for qq, aa in items)
+        rows = '\n'.join('        <details class="faq rv"><summary>%s</summary><p>%s</p></details>' % (esc(qq), add_thumbs(esc(aa))) for qq, aa in items)
         parts.append('      <h2 class="label rv" id="%s">%s</h2>\n      <div class="faqs">\n%s\n      </div>\n' % (slugify(n), esc(n), rows))
         for qq, aa in items:
             entities.append({'@type': 'Question', 'name': htmllib.unescape(plain(qq)),
@@ -822,6 +832,53 @@ def render_faqs():
     data = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': entities}
     ld = '<script type="application/ld+json">%s</script>' % json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
     return jump, '\n'.join(parts), ld
+
+
+SITE = 'https://danielyoung.work'
+
+
+def link_dhd(label, value_html):
+    """In a case study's facts, "Through: DHD" links to DHD's own site."""
+    if label.strip().lower() == 'through' and value_html.strip() == 'DHD':
+        return '<a href="https://wearedhd.com" target="_blank" rel="noopener">DHD</a>'
+    return value_html
+
+
+def person_ld():
+    return {'@type': 'Person', '@id': SITE + '/#person', 'name': 'Daniel Young', 'url': SITE + '/',
+            'jobTitle': 'Head of Design',
+            'description': 'Brand strategist and designer in Northern Ireland, creating brand strategy, identities and guidelines for charities, schools and organisations.',
+            'worksFor': {'@type': 'Organization', 'name': 'DHD', 'url': 'https://wearedhd.com'},
+            'address': {'@type': 'PostalAddress', 'addressRegion': 'Northern Ireland', 'addressCountry': 'GB'},
+            'alumniOf': {'@type': 'CollegeOrUniversity', 'name': 'Ulster University'},
+            'knowsAbout': ['Brand strategy', 'Brand identity', 'Visual identity design', 'Brand guidelines', 'Tone of voice', 'Website design'],
+            'award': 'Yellow Pencil, D&AD New Blood Awards, 2022',
+            'sameAs': ['https://www.linkedin.com/in/daniel-young/', 'https://www.instagram.com/danielyoung.work/', 'https://x.com/danielyoungwork']}
+
+
+def ld_script(data):
+    return '<script type="application/ld+json">%s</script>' % json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
+
+
+def home_ld():
+    return ld_script({'@context': 'https://schema.org', '@graph': [
+        {'@type': 'WebSite', '@id': SITE + '/#website', 'url': SITE + '/', 'name': 'Daniel Young', 'inLanguage': 'en-GB', 'publisher': {'@id': SITE + '/#person'}},
+        person_ld()]})
+
+
+def about_ld():
+    return ld_script({'@context': 'https://schema.org', '@type': 'ProfilePage', 'url': SITE + '/about/', 'name': 'About Daniel Young', 'mainEntity': person_ld()})
+
+
+def write_seo_files(paths, changed):
+    """sitemap.xml and robots.txt. paths: the live, indexable pages."""
+    urls = '\n'.join('  <url><loc>%s%s</loc></url>' % (SITE, p) for p in paths)
+    sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s\n</urlset>\n' % urls
+    if write_if_changed(os.path.join(ROOT, 'sitemap.xml'), sitemap):
+        changed.append('sitemap.xml')
+    robots = 'User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n' % SITE
+    if write_if_changed(os.path.join(ROOT, 'robots.txt'), robots):
+        changed.append('robots.txt')
 
 
 def build():
@@ -862,7 +919,7 @@ def build():
         head = '<div class="headshot rv" role="img" aria-label="Photo of Daniel to come"></div>'
     note_cards = '\n'.join(render_home_note(n) for n in load_notes()[:3])
     lab_cards = '\n'.join(render_home_lab(d) for d in parse_projects()[:4])
-    out = tpl.replace('{{TAGLINE}}', esc(home.get('tagline', ''))).replace('{{HERO}}', esc(home['hero'])).replace('{{WORK}}', cards).replace('{{MOSAIC}}', mosaic).replace('{{HEADSHOT}}', head).replace('{{WORKCOUNT}}', str(len(studies))).replace('{{NOTES}}', note_cards).replace('{{LABCARDS}}', lab_cards)
+    out = tpl.replace('{{TAGLINE}}', esc(home.get('tagline', ''))).replace('{{HERO}}', esc(home['hero'])).replace('{{WORK}}', cards).replace('{{MOSAIC}}', mosaic).replace('{{HEADSHOT}}', head).replace('{{WORKCOUNT}}', str(len(studies))).replace('{{NOTES}}', note_cards).replace('{{LABCARDS}}', lab_cards).replace('{{LD}}', home_ld())
     if write_if_changed(os.path.join(ROOT, 'index.html'), out):
         changed.append('index.html')
     about = read_keys('about.txt', ('lede',))
@@ -880,7 +937,7 @@ def build():
     photos = ''
     if shots:
         photos = '  <section class="shots n%d rv" aria-label="Daniel at work">\n    %s\n  </section>\n' % (min(len(shots), 3), '\n    '.join(shots))
-    if write_if_changed(os.path.join(ROOT, 'about', 'index.html'), tpl.replace('{{LEDE}}', esc(about['lede'])).replace('{{PHOTOS}}', photos)):
+    if write_if_changed(os.path.join(ROOT, 'about', 'index.html'), tpl.replace('{{LEDE}}', esc(about['lede'])).replace('{{PHOTOS}}', photos).replace('{{LD}}', about_ld())):
         changed.append('about/index.html')
     if write_if_changed(os.path.join(ROOT, '404.html'), read_tpl('404.html')):
         changed.append('404.html')
@@ -890,6 +947,8 @@ def build():
     faq_page = read_tpl('faq.html').replace('{{JUMP}}', jump).replace('{{FAQS}}', faq_html).replace('{{FAQJSON}}', faq_json)
     if write_if_changed(os.path.join(ROOT, 'faq', 'index.html'), faq_page):
         changed.append('faq/index.html')
+    seo_paths = ['/', '/about/', '/contact/', '/faq/'] + ['/work/%s/' % x['slug'] for x in studies] + ['/lab/%s/' % x['slug'] for x in lab_studies]
+    write_seo_files(seo_paths, changed)
     rows = '\n'.join(render_row(s, k) for k, s in enumerate(studies))
     work_page = REDIRECT.format(name='Work', url='/#work') if is_hidden('work-list') else read_tpl('work.html').replace('{{ROWS}}', rows)
     if write_if_changed(os.path.join(ROOT, 'work', 'index.html'), work_page):
