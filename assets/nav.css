@@ -15,7 +15,7 @@
     visibility:hidden;opacity:0;transition:opacity .2s ease,visibility 0s linear .2s;
   }
   .nav-js .menu[data-open]{visibility:visible;opacity:1;transition:opacity .2s ease}
-  .menu-bar{display:flex;justify-content:space-between;align-items:baseline;padding-top:1.75rem;font-size:.9375rem;color:var(--mute)}
+  .menu-bar{display:flex;justify-content:space-between;align-items:baseline;padding-top:1.25rem;font-size:.9375rem;color:var(--mute)}
   .menu-bar a{color:var(--mute)}
   .menu-bar{position:relative}
   .menu-bar .menu-close{margin-left:auto}
@@ -48,12 +48,12 @@
 .mk-bar > nav,.mk-bar > .menu-btn{margin-left:auto}
 
 /* Case study header: while scrolling down, the centred YOUNG fades out and "Client + one line" fades in; scrolling up brings YOUNG back. */
-.mk-bar > .mk-line{position:absolute;left:50%;top:auto;transform:translate(-50%,.4rem);width:max-content;max-width:calc(100% - 32rem);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.9375rem;line-height:1.2;color:var(--mute);text-align:center;opacity:0;filter:blur(3px);pointer-events:none;transition:opacity .75s cubic-bezier(.4,0,.2,1),transform .75s cubic-bezier(.4,0,.2,1),filter .75s cubic-bezier(.4,0,.2,1)}
-.mk-bar > .mk-line b{font-weight:500;color:var(--ink);margin-right:.5em}
-.mk-bar > a.mk{transition:opacity .75s cubic-bezier(.4,0,.2,1),transform .75s cubic-bezier(.4,0,.2,1),filter .75s cubic-bezier(.4,0,.2,1)}
-html.mk-title .mk-bar > .mk-line{opacity:1;transform:translate(-50%,0);filter:none}
-html.mk-title .mk-bar > a.mk{opacity:0;transform:translateX(-50%) translateY(-.4rem);filter:blur(3px);pointer-events:none}
+.mk-bar > .mk-line{position:absolute;left:50%;top:auto;transform:translate(-50%,.4rem);width:max-content;max-width:calc(100% - 32rem);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.9375rem;line-height:1.2;color:var(--mute);text-align:center;opacity:0;pointer-events:none;will-change:opacity,transform;transition:opacity .75s cubic-bezier(.4,0,.2,1),transform .75s cubic-bezier(.4,0,.2,1)}
+.mk-bar > .mk-line b{font-weight:500;color:var(--ink)}
+.mk-bar > a.mk{will-change:opacity,transform;transition:opacity .75s cubic-bezier(.4,0,.2,1),transform .75s cubic-bezier(.4,0,.2,1)}
+html.mk-title .mk-bar > .mk-line{opacity:1;transform:translate(-50%,0)}
+html.mk-title .mk-bar > a.mk{opacity:0;transform:translateX(-50%) translateY(-.4rem);pointer-events:none}
 @media (max-width:900px){.mk-bar > .mk-line{max-width:calc(100% - 9.5rem)}}
-@media (prefers-reduced-motion:reduce){.mk-bar > .mk-line,.mk-bar > a.mk{transition:opacity .3s linear;transform:translateX(-50%);filter:none}.mk-bar > .mk-line{transform:translateX(-50%)}html.mk-title .mk-bar > .mk-line,html.mk-title .mk-bar > a.mk{transform:translateX(-50%);filter:none}}
+@media (prefers-reduced-motion:reduce){.mk-bar > .mk-line,.mk-bar > a.mk{transition:opacity .3s linear;transform:translateX(-50%);}.mk-bar > .mk-line{transform:translateX(-50%)}html.mk-title .mk-bar > .mk-line,html.mk-title .mk-bar > a.mk{transform:translateX(-50%);}}
 
 .mk-bar > .mk-line.short .mk-sub{display:none}

@@ -77,30 +77,37 @@
 /* Case study header: show "Client + line" while scrolling down, YOUNG again as soon as you scroll up. */
 (function () {
   function init() {
-  var line = document.querySelector('.mk-bar > .mk-line');
-  if (!line) return;
-  var root = document.documentElement, last = Math.max(0, window.pageYOffset), ticking = false;
-  // when the full sentence won't fit (phones), show just the study name
-  function fit() {
-    line.classList.remove('short');
-    if (line.scrollWidth > line.clientWidth + 1) line.classList.add('short');
-  }
-  fit();
-  window.addEventListener('resize', fit);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-  function limit() { return Math.min(320, window.innerHeight * 0.4); }
-  function set(on) { root.classList.toggle('mk-title', on); }
-  function update() {
-    ticking = false;
-    var y = window.pageYOffset, d = y - last;
-    if (y < limit()) { set(false); last = Math.max(0, y); return; }
-    if (d > 4) { set(true); last = y; }
-    else if (d < -4) { set(false); last = y; }
-  }
-  window.addEventListener('scroll', function () {
-    if (!ticking) { ticking = true; requestAnimationFrame(update); }
-  }, { passive: true });
-  if (last > limit()) set(true);
+    var line = document.querySelector('.mk-bar > .mk-line');
+    if (!line) return;
+    var root = document.documentElement, on = false, anchor = Math.max(0, window.pageYOffset), ticking = false, lastW = window.innerWidth;
+    function limit() { return Math.min(320, window.innerHeight * 0.4); }
+    function set(v) { if (v !== on) { on = v; root.classList.toggle('mk-title', v); } }
+    // when the full sentence won't fit (phones), show just the study name
+    function fit() {
+      line.classList.remove('short');
+      if (line.scrollWidth > line.clientWidth + 1) line.classList.add('short');
+    }
+    fit();
+    // phones fire resize as the address bar slides: only re-measure when the width changes
+    window.addEventListener('resize', function () { if (window.innerWidth !== lastW) { lastW = window.innerWidth; fit(); } });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    function update() {
+      ticking = false;
+      var y = Math.max(0, window.pageYOffset);
+      if (y < limit()) { set(false); anchor = y; return; }
+      // follow the furthest point reached in the current direction, flip after a small reversal
+      if (on) {
+        if (y > anchor) anchor = y;
+        else if (anchor - y > 8) { set(false); anchor = y; }
+      } else {
+        if (y < anchor) anchor = y;
+        else if (y - anchor > 8) { set(true); anchor = y; }
+      }
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    update();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
