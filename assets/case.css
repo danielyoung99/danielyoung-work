@@ -200,3 +200,9 @@ h1 em{font-style:normal;color:var(--mute)}
   .js .rv{opacity:0;transform:translateY(.875rem);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
   .js .rv.on{opacity:1;transform:none}
 }
+
+/* text sits in a narrower centred column than the images, so on large screens the words don't stretch edge to edge */
+:root{--tw:82rem}
+.hero,.txt{max-width:var(--tw);margin-left:auto;margin-right:auto}
+.quote{margin-left:calc(max(0px,(100% - var(--tw)) / 2) + (min(100%,var(--tw)) + var(--gap)) / 12 * 3)}
+@media (max-width:900px){.quote{margin-left:0}}

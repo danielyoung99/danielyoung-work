@@ -461,7 +461,8 @@ html.mark-done .tagline{animation:none;opacity:1}
   var io=new IntersectionObserver(function(es){
     es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}});
   },{rootMargin:'0px 0px -8% 0px',threshold:.05});
-  els.forEach(function(el){io.observe(el)});
+  // anything already peeking in above the fold shows on load, however little of it is visible
+  els.forEach(function(el){if(el.getBoundingClientRect().top<innerHeight){el.classList.add('on')}else io.observe(el)});
 })();
 </script>
 </body>
