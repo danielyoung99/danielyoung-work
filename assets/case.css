@@ -38,7 +38,7 @@ a{color:inherit;text-decoration:none}
   display:flex;
   justify-content:space-between;
   align-items:baseline;
-  padding-top:clamp(1.125rem,2.6vw,2rem);
+  padding-top:clamp(1rem,2vw,1.5rem);padding-bottom:clamp(1rem,2vw,1.5rem);
   color:var(--mute);
   font-size:.9375rem;
 }

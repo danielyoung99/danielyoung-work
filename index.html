@@ -44,7 +44,7 @@ a{color:inherit;text-decoration:none}
   display:flex;
   justify-content:space-between;
   align-items:baseline;
-  padding-top:clamp(1.125rem,2.6vw,2rem);
+  padding-top:clamp(1rem,2vw,1.5rem);padding-bottom:clamp(1rem,2vw,1.5rem);
   color:var(--mute);
   font-size:.9375rem;
 }
@@ -107,7 +107,7 @@ h1{
 
 @media (max-width:760px){
   /* phones: a touch more air and a slightly larger headline so the hero feels as roomy as on desktop */
-  .top{padding-top:1.75rem}
+  .top{padding-top:1.25rem;padding-bottom:1.25rem}
   .hero{padding:clamp(5.5rem,26vw,7.5rem) 0 clamp(5.5rem,26vw,7.5rem)}
   h1{font-size:clamp(2.1875rem,9.6vw,2.75rem);line-height:1.1}
   /* phones: landscape image only, caption underneath; the portrait is hidden */
@@ -130,7 +130,7 @@ h1{
 @media (max-width:900px){.mosaic{columns:2}}
 
 /* big YOUNG: traces in, then shrinks into the header as you scroll */
-.top{position:sticky;top:0;z-index:30;padding-bottom:.875rem}
+.top{position:sticky;top:0;z-index:30}
 .top::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(var(--gut) * -1);right:calc(var(--gut) * -1);background:var(--bg);opacity:0;transition:opacity .2s ease;pointer-events:none}
 .top.solid::before{opacity:1}
 .markslot{position:relative;aspect-ratio:3745/815;margin-top:clamp(.5rem,1.5vw,1.25rem)}
@@ -292,7 +292,7 @@ html.mark-done .tagline{animation:none;opacity:1}
   .js .rv.on{opacity:1;transform:none}
 }
 </style>
-<link rel="stylesheet" href="/assets/nav.css?v=20261205">
+<link rel="stylesheet" href="/assets/nav.css?v=20261205b">
 <script src="/assets/nav.js?v=20261205"></script>
 <link rel="stylesheet" href="/assets/motion.css">
 <script src="/assets/motion.js"></script>
