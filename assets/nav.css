@@ -17,6 +17,11 @@
   .nav-js .menu[data-open]{visibility:visible;opacity:1;transition:opacity .2s ease}
   .menu-bar{display:flex;justify-content:space-between;align-items:baseline;padding-top:1.75rem;font-size:.9375rem;color:var(--mute)}
   .menu-bar a{color:var(--mute)}
+  .menu-bar{position:relative}
+  .menu-bar .menu-close{margin-left:auto}
+  .menu-bar a.menu-mk{position:absolute;left:50%;transform:translateX(-50%);display:block;width:5.2rem;color:var(--ink);line-height:0}
+  .menu-bar a.menu-mk svg{display:block;width:100%;height:auto}
+  .menu-bar a.menu-mk path{fill:currentColor}
   .menu-close{font:inherit;font-size:.9375rem;color:var(--mute);background:none;border:0;padding:.625rem 0 .625rem 1.5rem;margin:-.625rem 0;cursor:pointer}
   .menu-close:hover{color:var(--ink)}
   .menu-links{list-style:none;margin-top:clamp(2.5rem,12vh,6rem)}
@@ -50,3 +55,5 @@ html.mk-title .mk-bar > .mk-line{opacity:1;transform:translate(-50%,0);filter:no
 html.mk-title .mk-bar > a.mk{opacity:0;transform:translateX(-50%) translateY(-.4rem);filter:blur(3px);pointer-events:none}
 @media (max-width:900px){.mk-bar > .mk-line{max-width:calc(100% - 9.5rem)}}
 @media (prefers-reduced-motion:reduce){.mk-bar > .mk-line,.mk-bar > a.mk{transition:opacity .3s linear;transform:translateX(-50%);filter:none}.mk-bar > .mk-line{transform:translateX(-50%)}html.mk-title .mk-bar > .mk-line,html.mk-title .mk-bar > a.mk{transform:translateX(-50%);filter:none}}
+
+.mk-bar > .mk-line.short .mk-sub{display:none}
