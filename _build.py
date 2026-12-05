@@ -810,7 +810,7 @@ def build():
         head = '<div class="headshot rv" role="img" aria-label="Photo of Daniel to come"></div>'
     note_cards = '\n'.join(render_home_note(n) for n in load_notes()[:3])
     lab_cards = '\n'.join(render_home_lab(d) for d in parse_projects()[:4])
-    out = tpl.replace('{{HERO}}', esc(home['hero'])).replace('{{WORK}}', cards).replace('{{MOSAIC}}', mosaic).replace('{{HEADSHOT}}', head).replace('{{WORKCOUNT}}', str(len(studies))).replace('{{NOTES}}', note_cards).replace('{{LABCARDS}}', lab_cards)
+    out = tpl.replace('{{TAGLINE}}', esc(home.get('tagline', ''))).replace('{{HERO}}', esc(home['hero'])).replace('{{WORK}}', cards).replace('{{MOSAIC}}', mosaic).replace('{{HEADSHOT}}', head).replace('{{WORKCOUNT}}', str(len(studies))).replace('{{NOTES}}', note_cards).replace('{{LABCARDS}}', lab_cards)
     if write_if_changed(os.path.join(ROOT, 'index.html'), out):
         changed.append('index.html')
     about = read_keys('about.txt', ('lede',))

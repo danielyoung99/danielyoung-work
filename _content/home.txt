@@ -1,1 +1,5 @@
+// No longer shown on the page (the tagline below replaced it). The build still needs the line.
 hero: I'm Daniel, a senior designer building brands that work for people, and for AI.
+
+// The short centred line under the big YOUNG. Set in Timeless Serif.
+tagline: Brand strategy and identity for charities, schools and organisations. Head of Design at DHD, Northern Ireland.

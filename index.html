@@ -6,6 +6,7 @@
 <title>Daniel Young</title>
 <meta name="description" content="Daniel Young is a senior designer building brands that work for people, and for AI. Head of Design at DHD, Northern Ireland.">
 <style>
+@font-face{font-family:"Timeless Serif";src:url(/fonts/TimelessSerifVF.woff2) format("woff2");font-weight:200 700;font-style:normal;font-display:swap}
 @font-face{font-family:"Timeless Sans";src:url(/fonts/TimelessSansVF.woff2) format("woff2");font-weight:300 800;font-style:normal;font-display:swap}
 
 :root{
@@ -152,7 +153,11 @@ html.mark-css .mark{animation:markshrink cubic-bezier(.42,0,.58,1) both;animatio
 html.mark-css .top::before{transition:none;animation:barsolid linear both;animation-timeline:scroll(root);animation-range:calc(var(--mr) - 24px) var(--mr)}
 @keyframes markshrink{from{transform:translate3d(var(--ml),var(--m0),0) scale(1)}to{transform:translate3d(var(--ml1),var(--m1),0) scale(var(--ms))}}
 @keyframes barsolid{from{opacity:0}to{opacity:1}}
-#work{scroll-margin-top:4rem}
+#work{scroll-margin-top:4rem;margin-top:clamp(4rem,10vw,9rem)}
+.tagline{font-family:"Timeless Serif",Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:0;font-size:clamp(1.0625rem,1.55vw,1.5rem);line-height:1.3;text-align:center;text-wrap:balance;max-width:27em;margin:clamp(4rem,13vw,12rem) auto 0;animation:tagin 1s ease 2.5s both}
+.tagline:empty{display:none}
+@keyframes tagin{from{opacity:0;transform:translateY(.5rem)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.tagline{animation:none}}
 .hero{padding-top:clamp(2.5rem,6vw,5rem)}
 
 /* grid tiles: hover fades the rest (like the Cosmos reference); click opens a panel on the right */
@@ -301,12 +306,7 @@ html.mark-css .top::before{transition:none;animation:barsolid linear both;animat
 
   <div class="markslot" aria-hidden="true"><div class="mark"><svg viewBox="14 -795 3745 815" focusable="false"><path pathLength="1" d="M311 -222V-377L150 -615Q121 -658 89 -698Q57 -738 20 -775H170Q184 -742 209.5 -701Q235 -660 281 -591L364 -472L443 -590Q474 -637 494 -669.5Q514 -702 527 -727Q540 -752 550 -775H705Q668 -737 636.5 -697Q605 -657 575 -615L411 -373V-222Q411 -166 413.5 -110Q416 -54 429 0H293Q306 -54 308.5 -110Q311 -166 311 -222Z"/><path pathLength="1" d="M1083 14Q997 14 925 -16.5Q853 -47 800.5 -102Q748 -157 719 -230Q690 -303 690 -388Q690 -473 719 -546Q748 -619 800.5 -673.5Q853 -728 925 -758.5Q997 -789 1083 -789Q1169 -789 1241 -759Q1313 -729 1366 -674.5Q1419 -620 1448 -547Q1477 -474 1477 -388Q1477 -303 1448 -230Q1419 -157 1366 -102Q1313 -47 1241 -16.5Q1169 14 1083 14ZM1082 -66Q1147 -66 1200 -92Q1253 -118 1291 -162.5Q1329 -207 1349 -265.5Q1369 -324 1369 -388Q1369 -453 1349 -511Q1329 -569 1291 -613.5Q1253 -658 1200 -683.5Q1147 -709 1082 -709Q1017 -709 964.5 -683.5Q912 -658 875 -613Q838 -568 818 -510.5Q798 -453 798 -388Q798 -324 818 -265.5Q838 -207 875 -162.5Q912 -118 964.5 -92Q1017 -66 1082 -66Z"/><path pathLength="1" d="M1683 -775Q1670 -721 1667.5 -665Q1665 -609 1665 -553V-343Q1665 -265 1679 -202.5Q1693 -140 1734 -103.5Q1775 -67 1854 -67Q1934 -67 1974.5 -103.5Q2015 -140 2029 -202.5Q2043 -265 2043 -343V-553Q2043 -609 2040.5 -665Q2038 -721 2025 -775H2161Q2148 -721 2145.5 -665Q2143 -609 2143 -553V-343Q2143 -232 2113.5 -152Q2084 -72 2020 -29Q1956 14 1854 14Q1752 14 1688.5 -29Q1625 -72 1595 -152Q1565 -232 1565 -343V-553Q1565 -609 1562.5 -665Q1560 -721 1547 -775Z"/><path pathLength="1" d="M2427 -775 2843 -130V-554Q2843 -610 2840.5 -666Q2838 -722 2825 -776H2956Q2943 -722 2940.5 -666Q2938 -610 2938 -554V-223Q2938 -167 2940.5 -110.5Q2943 -54 2956 0H2812L2399 -640V-222Q2399 -166 2401.5 -110Q2404 -54 2417 0H2286Q2299 -54 2301.5 -110Q2304 -166 2304 -222V-553Q2304 -609 2301.5 -665Q2299 -721 2286 -775Z"/><path pathLength="1" d="M3753 -70Q3684 -25 3613 -5.5Q3542 14 3464 14Q3375 14 3301 -16.5Q3227 -47 3173.5 -102Q3120 -157 3090.5 -230Q3061 -303 3061 -388Q3061 -473 3089.5 -546Q3118 -619 3170.5 -673.5Q3223 -728 3294.5 -758.5Q3366 -789 3453 -789Q3552 -789 3614 -770Q3676 -751 3725 -713L3741 -568H3738Q3698 -629 3630.5 -669Q3563 -709 3453 -709Q3367 -709 3303 -665Q3239 -621 3204 -548.5Q3169 -476 3169 -388Q3169 -322 3191 -264Q3213 -206 3254 -161.5Q3295 -117 3351 -91.5Q3407 -66 3475 -66Q3528 -66 3575 -79Q3622 -92 3653 -112V-331Q3608 -330 3564 -327Q3520 -324 3476 -313V-412H3753Z"/></svg></div></div>
 
-  <section class="hero" id="top">
-    <div class="hero-grid">
-      <h1 class="rv">I'm Daniel, a senior designer building brands that work for people, and for AI.</h1>
-      <figure class="headshot rv"><img src="/assets/img/headshot.jpg" width="1200" height="1500" alt="Daniel Young"></figure>
-    </div>
-  </section>
+  <h1 class="tagline" id="top">Brand strategy and identity for charities, schools and organisations. Head of Design at DHD, Northern Ireland.</h1>
 
   <div id="work">
     <div class="view" role="group" aria-label="Work layout" hidden>
