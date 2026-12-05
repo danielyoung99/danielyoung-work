@@ -207,3 +207,12 @@ h1 em{font-style:normal;color:var(--mute)}
 @media (max-width:760px){.top{padding-top:1.25rem;padding-bottom:1.25rem}}
 
 .facts dd a{border-bottom:1px solid currentColor}
+
+/* centred reading block: the section label and its text sit together in the middle of the page */
+:root{--lab:11rem;--cgap:clamp(1.5rem,4vw,3.5rem);--body:36rem}
+@media (min-width:901px){
+  .txt{grid-template-columns:var(--lab) minmax(0,var(--body));column-gap:var(--cgap);justify-content:center}
+  .txt h2,.txt.ai h2{grid-column:1}
+  .txt div,.txt.ai div{grid-column:2;max-width:none}
+  .quote{max-width:none;width:min(100%,calc(var(--lab) + var(--cgap) + var(--body)));margin-left:auto;margin-right:auto;padding-left:calc(var(--lab) + var(--cgap))}
+}
