@@ -165,11 +165,12 @@ html.mark-done .tagline{animation:none;opacity:1}
 @media (prefers-reduced-motion:reduce){html .tagline{animation:none;opacity:1}}
 .hero{padding-top:clamp(2.5rem,6vw,5rem)}
 
-/* grid tiles: hover fades the rest (like the Cosmos reference); click opens a panel on the right */
+/* grid tiles: hover fades the rest (like the Cosmos reference) (click goes straight to the case study) */
 @media (hover:hover){
   .mosaic:has(.tile:hover) .tile:not(:hover),.mosaic:has(.tile:focus-visible) .tile:not(:focus-visible){opacity:.15}
 }
-.js .mosaic .tile.rv.on{transition:opacity .35s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+/* grid tiles only fade in (no upward slide), so the columns always line up at the top, even mid-reveal */
+.js .mosaic .tile.rv,.js .mosaic .tile.rv.on{transform:none;transition:opacity .5s ease}
 .mosaic .tile{transition:opacity .35s ease}
 .tile::after{left:.75rem;right:auto;bottom:.75rem;padding:.3125rem .625rem;border-radius:999px;background:var(--ink);color:var(--bg);font-size:.8125rem;line-height:1.2}
 
