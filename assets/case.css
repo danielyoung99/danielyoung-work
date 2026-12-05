@@ -235,3 +235,7 @@ h1 em{font-style:normal;color:var(--mute)}
 
 /* write-up spacing tuned against a reference: more open lines, slightly tighter words, lines that run to the edge (no "pretty" balancing) */
 .txt:not(.fact) p,.txt:not(.fact) li{line-height:1.5;text-wrap:wrap;letter-spacing:-.003em;word-spacing:-.015em}
+
+/* taller opening: back link at the top, client / headline / Made at DHD settle at the bottom, just above the first image */
+.hero{display:flex;flex-direction:column;align-items:flex-start;min-height:clamp(30rem,calc(100svh - 7rem),52rem);padding-bottom:clamp(2rem,4vw,3.5rem)}
+.hero .back{margin-bottom:auto}
