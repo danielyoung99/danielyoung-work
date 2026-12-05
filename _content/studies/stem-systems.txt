@@ -5,6 +5,7 @@ fact: Client | Stem Systems
 fact: Through | DHD
 fact: Services | Brand Strategy, Visual Identity, Print Design
 card: An IT business scaling into the Republic of Ireland. I led the brand strategy and a warm, human identity.
+navline: An identity with human connection at its heart
 home: 04-landscape.jpg + 07-portrait.jpg
 
 ---

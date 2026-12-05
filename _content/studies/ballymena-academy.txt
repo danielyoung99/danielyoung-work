@@ -5,6 +5,7 @@ fact: Client | Ballymena Academy
 fact: Through | DHD
 fact: Services | Visual Identity, Wayfinding, Print Design
 card: A school with a 200-year history. I led a new brand mark and guidelines, then the rollout across print and wayfinding.
+navline: New life for a 200-year-old identity
 home: 04-landscape.jpg + 05-portrait.jpg
 
 ---

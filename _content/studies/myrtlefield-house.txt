@@ -5,6 +5,7 @@ fact: Client | Myrtlefield House
 fact: Through | DHD
 fact: Services | Discovery, Visual Identity, Brand Guidelines, Website Design
 card: A charity sharing David Gooding's Bible teaching around the world. I led the identity, the guidelines and the website design.
+navline: A new identity for a library of Bible teaching
 home: 02-portrait.jpg + 03-landscape.jpg
 
 ---

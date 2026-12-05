@@ -128,7 +128,7 @@ def parse_study(slug, folder='studies'):
             if len(bits) != 3:
                 raise Problem('%s.txt: %s needs "link | small label | name".' % (slug, k))
             s[k] = bits
-        elif k in ('name', 'title', 'description', 'card', 'home', 'home-layout', 'image-folder', 'page-title', 'ai'):
+        elif k in ('name', 'title', 'description', 'card', 'home', 'home-layout', 'image-folder', 'page-title', 'ai', 'navline'):
             s[k] = v
         else:
             raise Problem('%s.txt: unknown detail "%s".' % (slug, k))
@@ -308,11 +308,14 @@ def render_case(s, tpl, prev, nxt, section='work'):
         return fill_page(tpl, page_title, desc, '/lab/%s/' % s['slug'], s['title'], facts, '\n'.join(parts),
                          pagernav.replace('aria-label="More work"', 'aria-label="More from the Lab"'), '', *(('/', 'Home') if is_hidden('lab-list') else ('/lab/', 'Lab')))
     return fill_page(tpl, page_title, desc, '/work/%s/' % s['slug'], s['title'], facts, '\n'.join(parts),
-                     pagernav, ' aria-current="page"', '/#work', 'Work')
+                     pagernav, ' aria-current="page"', '/#work', 'Work', navline=s.get('navline', ''), navname=plain(s['name']))
 
 
-def fill_page(tpl, page_title, desc, url, h1, facts, body, pagernav, current, backhref, backlabel):
+def fill_page(tpl, page_title, desc, url, h1, facts, body, pagernav, current, backhref, backlabel, navline='', navname=''):
     out = tpl
+    # Optional header line that swaps in for YOUNG while scrolling down (study files: navline:)
+    line = '<span class="mk-line" aria-hidden="true"><b>%s</b> %s</span>' % (esc(navname), esc(navline)) if navline else ''
+    out = out.replace('{{NAVLINE}}', line)
     for key, val in (('{{PAGETITLE}}', esc(page_title)), ('{{DESC}}', desc), ('{{URL}}', url),
                      ('{{H1}}', esc(h1)), ('{{FACTS}}', facts), ('{{BODY}}', body), ('{{PAGERNAV}}', pagernav),
                      ('{{CURRENT}}', current), ('{{BACKHREF}}', backhref), ('{{BACKLABEL}}', esc(backlabel))):

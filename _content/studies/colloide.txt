@@ -5,6 +5,7 @@ fact: Client | Colloide
 fact: Through | DHD
 fact: Services | Brand Strategy, Visual Identity, Website Design
 card: A business repositioning around sustainability. I worked on the brand strategy, identity and website.
+navline: Strategy and identity for those building the future
 home: 05-portrait.jpg + 06-landscape.jpg
 
 ---

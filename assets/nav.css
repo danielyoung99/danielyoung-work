@@ -41,3 +41,12 @@
 .mk-bar > a.mk svg{display:block;width:100%;height:auto}
 .mk-bar > a.mk path{fill:currentColor}
 .mk-bar > nav,.mk-bar > .menu-btn{margin-left:auto}
+
+/* Case study header: while scrolling down, the centred YOUNG fades out and "Client + one line" fades in; scrolling up brings YOUNG back. */
+.mk-bar > .mk-line{position:absolute;left:50%;top:auto;transform:translate(-50%,.4rem);width:max-content;max-width:calc(100% - 32rem);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.9375rem;line-height:1.2;color:var(--mute);text-align:center;opacity:0;filter:blur(3px);pointer-events:none;transition:opacity .75s cubic-bezier(.4,0,.2,1),transform .75s cubic-bezier(.4,0,.2,1),filter .75s cubic-bezier(.4,0,.2,1)}
+.mk-bar > .mk-line b{font-weight:500;color:var(--ink);margin-right:.5em}
+.mk-bar > a.mk{transition:opacity .75s cubic-bezier(.4,0,.2,1),transform .75s cubic-bezier(.4,0,.2,1),filter .75s cubic-bezier(.4,0,.2,1)}
+html.mk-title .mk-bar > .mk-line{opacity:1;transform:translate(-50%,0);filter:none}
+html.mk-title .mk-bar > a.mk{opacity:0;transform:translateX(-50%) translateY(-.4rem);filter:blur(3px);pointer-events:none}
+@media (max-width:900px){.mk-bar > .mk-line{max-width:calc(100% - 9.5rem)}}
+@media (prefers-reduced-motion:reduce){.mk-bar > .mk-line,.mk-bar > a.mk{transition:opacity .3s linear;transform:translateX(-50%);filter:none}.mk-bar > .mk-line{transform:translateX(-50%)}html.mk-title .mk-bar > .mk-line,html.mk-title .mk-bar > a.mk{transform:translateX(-50%);filter:none}}

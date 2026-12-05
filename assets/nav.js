@@ -72,3 +72,26 @@
     (mq.addEventListener ? mq.addEventListener.bind(mq, 'change') : mq.addListener.bind(mq))(function () { if (!mq.matches) shut(false); });
   });
 })();
+
+/* Case study header: show "Client + line" while scrolling down, YOUNG again as soon as you scroll up. */
+(function () {
+  function init() {
+  var line = document.querySelector('.mk-bar > .mk-line');
+  if (!line) return;
+  var root = document.documentElement, last = Math.max(0, window.pageYOffset), ticking = false;
+  function limit() { return Math.min(320, window.innerHeight * 0.4); }
+  function set(on) { root.classList.toggle('mk-title', on); }
+  function update() {
+    ticking = false;
+    var y = window.pageYOffset, d = y - last;
+    if (y < limit()) { set(false); last = Math.max(0, y); return; }
+    if (d > 4) { set(true); last = y; }
+    else if (d < -4) { set(false); last = y; }
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  if (last > limit()) set(true);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();

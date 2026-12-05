@@ -5,6 +5,7 @@ fact: Client | SG Elite
 fact: Through | DHD
 fact: Services | Brand Strategy, Visual Identity, Print Design
 card: A growing business with a rushed identity. I did the brand strategy and identity, and worked with a UI designer on the website.
+navline: Rethinking a rushed identity for an industry pioneer
 home: 05-portrait.jpg + 06-landscape.jpg
 
 ---

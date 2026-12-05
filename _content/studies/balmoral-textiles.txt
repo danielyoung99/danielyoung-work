@@ -5,6 +5,7 @@ fact: Client | Balmoral Textiles
 fact: Through | DHD
 fact: Services | Brand Strategy, Brand Architecture, Visual Identity, Print Design
 card: A fabric supplier moving from trade into retail. I worked on the brand strategy, architecture and identity.
+navline: From trade success story to retail brand
 home: 05-portrait.jpg + 06-landscape.jpg
 
 ---
