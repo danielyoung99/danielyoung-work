@@ -1,0 +1,24 @@
+// The questions and answers on the Contact page. One question per block: a q: line, then an a: line,
+// with a blank line between blocks. The order here is the order on the page. Lines starting with // never appear.
+// To add a link in an answer: <a href="https://example.com">like this</a>. To italicise a word: <em>word</em>.
+
+q: What do you do?
+a: Brand strategy, visual identity and tone of voice, mostly for charities, schools and organisations. I also design websites and help make a brand ready to use with AI tools.
+
+q: Who do you work with?
+a: Charities, schools and organisations. Recent work includes Myrtlefield House, a charity sharing Bible teaching, Ballymena Academy, a school with a 200-year history, and Belfast Healthy Cities.
+
+q: How are you connected to DHD?
+a: I'm Head of Design at <a href="https://wearedhd.com">DHD</a>, a creative agency in Northern Ireland, and I've been there since 2020. This site is where I put my own work and projects.
+
+q: How much does a project cost?
+a: It depends on the size of the project, so there's no price list. Tell me what you need and when, and I'll come back with a rough figure.
+
+q: Do you use AI in your work?
+a: Yes, as a tool alongside the design, not instead of it. The thinking and the creative decisions are mine.
+
+q: When will I hear back?
+a: Usually the same working day. I'm in Northern Ireland, so weekdays from about 9 to 5, UK time. Messages sent in the evening or at the weekend get a reply on the next working day.
+
+q: Can I see more of your work?
+a: The work on the home page is a selection. Choose "A walkthrough of past work" in the form above and I'll show you more.

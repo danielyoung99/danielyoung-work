@@ -7,7 +7,7 @@
 Edit text in _content/, then run the build, then publish. _HOW-TO-EDIT.md has
 the details. Only the standard library is needed.
 """
-import os, re, struct, sys
+import html as htmllib, json, os, re, struct, sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CONTENT = os.path.join(ROOT, '_content')
@@ -775,6 +775,40 @@ def read_keys(name, keys):
     return d
 
 
+def render_faqs():
+    """Read _content/faqs.txt (q: / a: blocks) and return the FAQ section for the Contact page and its schema.org JSON."""
+    path = os.path.join(CONTENT, 'faqs.txt')
+    if not os.path.exists(path):
+        return '', ''
+    pairs, q = [], None
+    for line in read(path).split('\n'):
+        t = line.strip()
+        if not t or t.startswith('//'):
+            continue
+        if t.startswith('q:'):
+            q = t[2:].strip()
+        elif t.startswith('a:'):
+            if q is None:
+                raise Problem('_content/faqs.txt: an a: line has no q: line above it.')
+            pairs.append((q, t[2:].strip()))
+            q = None
+        else:
+            raise Problem('_content/faqs.txt: every line must start with q: or a: (or //). Found: %s' % t[:60])
+    if q is not None:
+        raise Problem('_content/faqs.txt: the question "%s" has no a: line.' % q)
+    if not pairs:
+        return '', ''
+    items = '\n'.join(
+        '        <details class="faq rv"><summary>%s</summary><p>%s</p></details>' % (esc(a_q), esc(a_a))
+        for a_q, a_a in pairs)
+    html = ('      <h2 class="label rv" id="faqs">Questions people ask</h2>\n'
+            '      <div class="faqs">\n%s\n      </div>\n\n' % items)
+    data = {'@context': 'https://schema.org', '@type': 'FAQPage',
+            'mainEntity': [{'@type': 'Question', 'name': htmllib.unescape(plain(a_q)),
+                            'acceptedAnswer': {'@type': 'Answer', 'text': htmllib.unescape(plain(a_a))}} for a_q, a_a in pairs]}
+    return html, '<script type="application/ld+json">%s</script>' % json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
+
+
 def build():
     order = read_order()
     studies = [parse_study(x) for x in order]
@@ -835,7 +869,9 @@ def build():
         changed.append('about/index.html')
     if write_if_changed(os.path.join(ROOT, '404.html'), read_tpl('404.html')):
         changed.append('404.html')
-    if write_if_changed(os.path.join(ROOT, 'contact', 'index.html'), read_tpl('contact.html')):
+    faq_html, faq_json = render_faqs()
+    contact = read_tpl('contact.html').replace('{{FAQS}}', faq_html).replace('{{FAQJSON}}', faq_json)
+    if write_if_changed(os.path.join(ROOT, 'contact', 'index.html'), contact):
         changed.append('contact/index.html')
     rows = '\n'.join(render_row(s, k) for k, s in enumerate(studies))
     work_page = REDIRECT.format(name='Work', url='/#work') if is_hidden('work-list') else read_tpl('work.html').replace('{{ROWS}}', rows)

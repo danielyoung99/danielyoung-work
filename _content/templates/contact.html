@@ -6,6 +6,7 @@
 <title>Contact · Daniel Young</title>
 <meta name="description" content="Get in touch with Daniel Young, Head of Design at DHD in Northern Ireland.">
 <link rel="canonical" href="https://danielyoung.work/contact/">
+{{FAQJSON}}
 <style>
 @font-face{font-family:"Timeless Sans";src:url(/fonts/TimelessSansVF.woff2) format("woff2");font-weight:300 800;font-style:normal;font-display:swap}
 
@@ -102,6 +103,16 @@ h1{
 .elsewhere a:hover{color:var(--mute)}
 .elsewhere span{color:var(--mute);font-size:.9375rem}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* FAQs */
+.faqs{border-top:1px solid color-mix(in srgb,var(--mute),transparent 60%)}
+.faq{border-bottom:1px solid color-mix(in srgb,var(--mute),transparent 60%)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:1.5rem;padding:1.125rem 0;font-size:1.1875rem;font-weight:500;line-height:1.25;transition:color .15s}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;color:var(--mute);font-weight:400;font-size:1.5rem;line-height:1}
+.faq[open] summary::after{content:"\2212"}
+.faq summary:hover{color:var(--mute)}
+.faq p{padding:0 2.5rem 1.375rem 0;font-size:1.0625rem;line-height:1.5;text-wrap:pretty}
+.faq p a{border-bottom:1px solid currentColor}
 @media (max-width:760px){
   .top{padding-top:1.25rem;padding-bottom:1.25rem}
   .hero{padding:clamp(5.5rem,26vw,7.5rem) 0 clamp(4.5rem,20vw,6.25rem)}
@@ -197,7 +208,7 @@ h1{
         <a class="send" data-send href="mailto:info@danielyoung.work">Open in your email app &rarr;</a>
       </div>
 
-      <h2 class="label rv">Elsewhere</h2>
+{{FAQS}}      <h2 class="label rv">Elsewhere</h2>
       <ul class="elsewhere rv">
         <li><a href="https://www.linkedin.com/in/daniel-young/" rel="me noopener" target="_blank">LinkedIn</a><span>daniel-young</span></li>
         <li><a href="https://www.instagram.com/danielyoung.work/" rel="me noopener" target="_blank">Instagram</a><span>@danielyoung.work</span></li>
