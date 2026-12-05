@@ -229,3 +229,6 @@ h1 em{font-style:normal;color:var(--mute)}
 .txt.fact p{font-size:1.0625rem;font-weight:500;line-height:1.35}
 .txt.fact.last{margin-bottom:clamp(3.5rem,8vw,7.5rem)}
 .gal.bleed + .txt.fact{margin-top:clamp(2.5rem,6vw,5.5rem)}
+
+/* the write-up is set in Timeless Serif, like the headlines; labels and the facts rows stay in the sans */
+.txt:not(.fact) p,.txt:not(.fact) li,.quote{font-family:"Timeless Serif",Georgia,"Times New Roman",serif;font-weight:400}
