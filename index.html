@@ -118,7 +118,7 @@ h1{
 
 /* grid: every image from every case study, shuffled on each visit; list: one numbered row per case study */
 .mosaic{columns:3;column-gap:clamp(.75rem,2vw,1.5rem)}
-.tile{position:relative;display:block;break-inside:avoid;margin:0 0 clamp(.75rem,2vw,1.5rem);overflow:hidden;border-radius:var(--r);background:var(--block)}
+.tile{position:relative;display:block;break-inside:avoid;margin:0 0 clamp(.75rem,2vw,1.5rem);overflow:hidden;border-radius:0;background:var(--block)}
 .tile img{display:block;width:100%;height:auto;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
 .tile:hover img,.tile:focus-visible img{transform:scale(1.03)}
 .tile::after{content:attr(data-name);position:absolute;left:0;right:0;bottom:0;padding:2.5rem 1rem .875rem;color:#fff;font-size:.9375rem;font-weight:500;background:linear-gradient(transparent,rgba(0,0,0,.55));opacity:0;transition:opacity .25s;pointer-events:none}
@@ -130,21 +130,28 @@ h1{
 
 /* big YOUNG: traces in, then shrinks into the header as you scroll */
 .top{position:sticky;top:0;z-index:30;padding-bottom:.875rem}
-.top.solid{background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}
+.top::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(var(--gut) * -1);right:calc(var(--gut) * -1);background:var(--bg);opacity:0;transition:opacity .2s ease;pointer-events:none}
+.top.solid::before{opacity:1}
 .markslot{position:relative;aspect-ratio:3745/815;margin-top:clamp(.5rem,1.5vw,1.25rem)}
 .mark{position:absolute;inset:0;color:var(--ink);pointer-events:none}
 .mark svg{display:block;width:100%;height:100%;overflow:visible}
-.mark path{fill:currentColor;fill-opacity:0;stroke:currentColor;stroke-width:4;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:trace 1.7s cubic-bezier(.55,0,.25,1) forwards,fillin .8s ease forwards}
-.mark path:nth-child(1){animation-delay:.1s,1.55s}
-.mark path:nth-child(2){animation-delay:.25s,1.7s}
-.mark path:nth-child(3){animation-delay:.4s,1.85s}
-.mark path:nth-child(4){animation-delay:.55s,2s}
-.mark path:nth-child(5){animation-delay:.7s,2.15s}
+.mark path{fill:currentColor;fill-opacity:0;stroke:currentColor;stroke-width:4;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:trace 1.7s cubic-bezier(.55,0,.25,1) forwards,fillin .9s ease forwards}
+.mark path:nth-child(1){animation-delay:.1s,2.4s}
+.mark path:nth-child(2){animation-delay:.25s,2.4s}
+.mark path:nth-child(3){animation-delay:.4s,2.4s}
+.mark path:nth-child(4){animation-delay:.55s,2.4s}
+.mark path:nth-child(5){animation-delay:.7s,2.4s}
 @keyframes trace{to{stroke-dashoffset:0}}
 @keyframes fillin{to{fill-opacity:1;stroke-opacity:0}}
 @media (prefers-reduced-motion:reduce){.mark path{animation:none;fill-opacity:1;stroke-opacity:0;stroke-dashoffset:0}}
 html.mark-live .mark{position:fixed;left:0;top:0;z-index:31;transform-origin:0 0;will-change:transform}
-html.mark-live .top > a:first-child{opacity:0}
+html.mark-live .top > a:first-child{position:absolute;left:50%;transform:translateX(-50%);width:5.2rem;overflow:hidden;white-space:nowrap;opacity:0}
+html.mark-live .top > nav,html.mark-live .top > .menu-btn{margin-left:auto}
+/* where the browser supports scroll-linked animation, the shrink runs on the compositor so it stays smooth on iPhone */
+html.mark-css .mark{animation:markshrink cubic-bezier(.42,0,.58,1) both;animation-timeline:scroll(root);animation-range:0px var(--mr)}
+html.mark-css .top::before{transition:none;animation:barsolid linear both;animation-timeline:scroll(root);animation-range:calc(var(--mr) - 24px) var(--mr)}
+@keyframes markshrink{from{transform:translate3d(var(--ml),var(--m0),0) scale(1)}to{transform:translate3d(var(--ml1),var(--m1),0) scale(var(--ms))}}
+@keyframes barsolid{from{opacity:0}to{opacity:1}}
 #work{scroll-margin-top:4rem}
 .hero{padding-top:clamp(2.5rem,6vw,5rem)}
 
@@ -167,7 +174,7 @@ html.mark-live .top > a:first-child{opacity:0}
 .peek-line{margin-top:.5rem;max-width:30em;color:var(--mute);font-size:1.0625rem;line-height:1.4;text-wrap:pretty}
 .peek-link{display:inline-block;margin-top:.875rem;font-weight:500;font-size:1.0625rem;border-bottom:1px solid currentColor;padding-bottom:2px}
 .peek-link:hover{color:var(--mute)}
-.peek-fig{margin:clamp(1.25rem,2.4vw,2rem) 0 0;border-radius:var(--r);overflow:hidden;background:var(--block)}
+.peek-fig{margin:clamp(1.25rem,2.4vw,2rem) 0 0;border-radius:0;overflow:hidden;background:var(--block)}
 .peek-fig img{display:block;width:100%;height:auto;transition:opacity .3s ease}
 .peek-fig.swap img{opacity:0}
 @media (max-width:900px){.peek{width:100%;border-left:0}}
@@ -194,6 +201,7 @@ html.mark-live .top > a:first-child{opacity:0}
 .work.list .cap .line{grid-column:3;grid-row:1;margin-top:0;font-size:1.0625rem;line-height:1.35}
 .work.list .work-item .l{grid-column:4;grid-row:1;margin-top:0}
 .work.list .work-item .p{display:none}
+.work.list .ph{border-radius:0}
 .work.list:hover .work-item:not(:hover) .eyebrow{color:var(--mute)}
 @media (max-width:760px){
   .work.list .work-item{grid-template-columns:2.4em minmax(0,1fr);row-gap:.375rem;align-items:start}
@@ -417,25 +425,32 @@ html.mark-live .top > a:first-child{opacity:0}
   // The big YOUNG shrinks into the header as you scroll
   var slot=document.querySelector('.markslot'),mark=slot&&slot.querySelector('.mark'),bar=document.querySelector('.top'),link=bar&&bar.querySelector('a');
   if(!mark||!link)return;
-  var g={},s1=1,range=1,endTop=0,tick=false;
+  var root=document.documentElement,css=window.CSS&&CSS.supports&&CSS.supports('animation-timeline','scroll()');
+  var g={},s1=1,range=1,m1=0,tick=false,lastW=0;
   function measure(){
-    var y=window.scrollY,r=slot.getBoundingClientRect(),lr=link.getBoundingClientRect(),rem=parseFloat(getComputedStyle(document.documentElement).fontSize);
-    g.left=r.left;g.w=r.width;g.h=r.height;g.top=r.top+y;
-    var endW=5.2*rem,endH=endW*g.h/g.w;
-    s1=endW/g.w;endTop=lr.top+(lr.height-endH)/2;range=Math.max(g.h*.9,140);
+    var y=window.pageYOffset,r=slot.getBoundingClientRect(),rem=parseFloat(getComputedStyle(root).fontSize);
+    var linkTop=link.getBoundingClientRect().top-bar.getBoundingClientRect().top,endW=5.2*rem,endH=endW*r.height/r.width;
+    g.left1=r.left+(r.width-endW)/2;
+    g.left=r.left;g.w=r.width;g.h=r.height;g.top=r.top+y;lastW=r.width;
+    s1=endW/g.w;m1=linkTop+(link.offsetHeight-endH)/2;range=Math.max(g.h*.9,140);
     mark.style.width=g.w+'px';mark.style.height=g.h+'px';
-    update();
+    if(css){
+      var st=root.style;
+      st.setProperty('--ml',g.left+'px');st.setProperty('--ml1',g.left1+'px');st.setProperty('--m0',g.top+'px');st.setProperty('--m1',m1+'px');st.setProperty('--ms',s1);st.setProperty('--mr',range+'px');
+    }else update();
   }
   function update(){
     tick=false;
-    var y=window.scrollY,p=Math.min(1,Math.max(0,y/range)),e=p*p*(3-2*p),s=1+(s1-1)*e,ty=(1-e)*(g.top-y)+e*endTop;
-    mark.style.transform='translate3d('+g.left+'px,'+ty+'px,0) scale('+s+')';
+    var y=Math.max(0,window.pageYOffset),p=Math.min(1,y/range),e=p*p*(3-2*p),s=1+(s1-1)*e,ty=(1-e)*(g.top-y)+e*m1;
+    mark.style.transform='translate3d('+(g.left+(g.left1-g.left)*e)+'px,'+ty+'px,0) scale('+s+')';
     bar.classList.toggle('solid',p>=1);
   }
-  document.documentElement.classList.add('mark-live');
+  root.classList.add('mark-live');
+  if(css)root.classList.add('mark-css');
   measure();
-  addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(update)}},{passive:true});
-  addEventListener('resize',measure);
+  if(!css)addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(update)}},{passive:true});
+  // phones fire resize when the address bar slides away: only re-measure when the width really changed
+  addEventListener('resize',function(){if(Math.abs(slot.getBoundingClientRect().width-lastW)>1)measure()});
   addEventListener('load',measure);
 })();
 (function(){
