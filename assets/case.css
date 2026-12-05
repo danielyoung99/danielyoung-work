@@ -77,7 +77,6 @@ h1 em{font-style:normal;color:var(--mute)}
 .ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
 .ph.l{aspect-ratio:3/2}
 .ph.p{aspect-ratio:3/4}
-.gal:hover .ph img{transform:scale(1.02)}
 .fcap{margin-top:.875rem;color:var(--mute);font-size:.9375rem;line-height:1.4}
 .gal{margin:0 0 clamp(3.5rem,8vw,7.5rem)}
 .gal.free .ph{aspect-ratio:auto}
@@ -160,7 +159,6 @@ h1 em{font-style:normal;color:var(--mute)}
 .pc{display:block}
 .pimg{display:block;overflow:hidden;border-radius:0;aspect-ratio:3/2;background:var(--block)}
 .pimg img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
-.pc:hover .pimg img{transform:scale(1.04)}
 .pimg.tile{display:flex;align-items:flex-end;padding:clamp(1rem,2.2vw,2rem)}
 .pimg.tile span{font-weight:500;font-size:clamp(1.625rem,3.6vw,3.25rem);line-height:1;letter-spacing:-.03em;text-wrap:balance}
 .plabel{display:block;margin-top:1rem;color:var(--mute);font-size:.9375rem}
