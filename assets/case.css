@@ -239,3 +239,11 @@ h1 em{font-style:normal;color:var(--mute)}
 /* taller opening: back link at the top, client / headline / Made at DHD settle at the bottom, just above the first image */
 .hero{display:flex;flex-direction:column;align-items:flex-start;min-height:clamp(18rem,48svh,32rem);padding-bottom:clamp(2rem,4vw,3.5rem)}
 .hero .back{margin-bottom:auto}
+
+/* section labels sit on top of their text, centred column, on every screen size */
+@media (min-width:901px){
+  .txt{grid-template-columns:minmax(0,var(--body));column-gap:0;justify-content:center}
+  .txt h2,.txt.ai h2,.txt div,.txt.ai div{grid-column:1}
+  .txt h2,.txt.ai h2{margin-bottom:.875rem;padding-top:0}
+  .quote{width:min(100%,var(--body));padding-left:0}
+}
