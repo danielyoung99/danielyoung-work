@@ -369,6 +369,9 @@ def fill_page(tpl, page_title, desc, url, h1, facts, body, pagernav, current, ba
                      ('{{H1}}', esc(h1)), ('{{FACTS}}', facts), ('{{BODY}}', body), ('{{PAGERNAV}}', pagernav),
                      ('{{CURRENT}}', current), ('{{BACKHREF}}', backhref), ('{{BACKLABEL}}', esc(backlabel))):
         out = out.replace(key, val)
+    if 'class="gal' not in body:  # no pictures on the page (privacy pages): no Visual / Reading switch
+        out = re.sub(r'<!--vs-->.*?<!--/vs-->\n?', '', out, flags=re.S)
+    out = out.replace('<!--vs-->', '').replace('<!--/vs-->', '')
     return out
 
 
