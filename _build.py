@@ -338,6 +338,16 @@ def render_case(s, tpl, prev, nxt, section='work'):
         rows[-1] = rows[-1].replace('class="txt fact rv"', 'class="txt fact last rv"')
         at = next((i for i, x in enumerate(parts) if x.startswith('<figure class="gal') or x.startswith('<div class="gal')), -1)
         parts[at + 1:at + 1] = rows
+    # group each text section with the pictures that follow it, so Reading view can set them side by side
+    groups, cur = [], []
+    for x in parts:
+        if cur and (x.startswith('<section class="txt rv"') or x.startswith('<p class="quote')):
+            groups.append(cur)
+            cur = []
+        cur.append(x)
+    if cur:
+        groups.append(cur)
+    parts = ['<div class="sec">%s</div>' % '\n'.join(g) for g in groups]
     facts = ''
     pager = []
     for k, (cls, link) in enumerate((('prev', prev), ('next', nxt))):

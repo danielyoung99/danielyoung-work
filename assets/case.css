@@ -257,8 +257,8 @@ h1 em{font-style:normal;color:var(--mute)}
 
 /* ---------- Visual / Reading view switch ----------
    No data-view (JavaScript off) = the full page, text and images together.
-   Visual  = pictures lead; the write-up is tucked away.
-   Reading = a text column; pictures sit inside it, smaller. */
+   Visual  = the full page: big pictures with the write-up between them (no extra rules needed).
+   Reading = two columns: small pictures down the left, the write-up in the wider column on the right. */
 .vswitch{display:none}
 [data-view] .vswitch{
   display:flex;position:fixed;z-index:30;
@@ -281,27 +281,30 @@ h1 em{font-style:normal;color:var(--mute)}
 }
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.3s}
 
-/* Visual: pictures only, close together. Facts and the opening stay. */
-[data-view="visual"] .txt:not(.fact),
-[data-view="visual"] .quote{display:none}
-[data-view="visual"] .gal{margin-bottom:var(--gap)}
-[data-view="visual"] .gal + .gal{margin-top:0}
-[data-view="visual"] .txt.fact.last{margin-bottom:clamp(2.5rem,6vw,5rem)}
+/* sections wrap a text block and its pictures; invisible in Visual */
+.sec{display:contents}
 
-/* Reading: one centred column, pictures scaled to fit it */
-[data-view="reading"] .gal{max-width:var(--body);margin-left:auto;margin-right:auto;margin-bottom:clamp(2rem,4vw,3rem)}
-[data-view="reading"] .gal + .gal{margin-top:calc(var(--gap) - clamp(2rem,4vw,3rem))}
-[data-view="reading"] .gal.bleed{margin-left:auto;margin-right:auto}
-[data-view="reading"] .gal.bleed .fcap{padding:0}
-[data-view="reading"] .gal[class*="v-"]{grid-template-columns:2fr 1fr !important}
-[data-view="reading"] .gal[class*="v-"] .l{grid-column:1;grid-row:1;margin-top:0}
-[data-view="reading"] .gal[class*="v-"] .p{grid-column:2;grid-row:1;margin-top:0}
-[data-view="reading"] .solo{display:block;max-width:calc(var(--body) * .5)}
-[data-view="reading"] .scroll{display:block}
-[data-view="reading"] .txt{margin-bottom:clamp(1.75rem,3.5vw,2.75rem)}
-[data-view="reading"] .txt.fact{margin-bottom:1rem}
-[data-view="reading"] .txt.fact.last{margin-bottom:clamp(2.5rem,5vw,4rem)}
-[data-view="reading"] .quote{margin-bottom:clamp(1.75rem,3.5vw,2.75rem)}
-@media (max-width:900px){
-  [data-view="reading"] .solo .ph{grid-column:auto}
+/* Reading: small pictures down the left, the write-up in the wider column on the right */
+@media (min-width:761px){
+  [data-view="reading"] main{max-width:var(--tw);margin-left:auto;margin-right:auto}
+  [data-view="reading"] .sec{
+    display:grid;grid-auto-flow:row dense;
+    grid-template-columns:minmax(0,.8fr) minmax(0,1.7fr);
+    column-gap:clamp(2rem,6vw,6rem);row-gap:var(--gap);align-items:start;
+    margin-bottom:clamp(3rem,6vw,5.5rem);
+  }
+  [data-view="reading"] .sec > .gal{grid-column:1;margin:0;max-width:none}
+  [data-view="reading"] .sec > .gal.bleed{margin:0}
+  [data-view="reading"] .sec > .gal.bleed .fcap{padding:0}
+  [data-view="reading"] .sec > .txt,
+  [data-view="reading"] .sec > .quote{grid-column:2;margin:0 0 clamp(.75rem,2vw,1.5rem);max-width:none;width:auto;padding:0}
+  [data-view="reading"] .sec > .txt{display:block}
+  [data-view="reading"] .sec > .txt div{max-width:var(--body)}
+  [data-view="reading"] .sec > .quote{max-width:var(--body)}
+  [data-view="reading"] .gal[class*="v-"]{grid-template-columns:2fr 1fr !important;column-gap:.5rem}
+  [data-view="reading"] .gal[class*="v-"] .l{grid-column:1;grid-row:1;margin-top:0}
+  [data-view="reading"] .gal[class*="v-"] .p{grid-column:2;grid-row:1;margin-top:0}
+  [data-view="reading"] .pp{column-gap:.5rem;gap:.5rem}
+  [data-view="reading"] .solo,[data-view="reading"] .scroll{display:block}
+  [data-view="reading"] .fcap{font-size:.8125rem}
 }
