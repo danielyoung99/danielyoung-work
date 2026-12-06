@@ -276,6 +276,34 @@ def render_ai(s, section):
     return '<section class="txt ai rv"><h2>%sAI transparency</h2><div><p>%s%s</p></div></section>' % (icon, esc(text), link)
 
 
+def render_full(i, first):
+    cap = '<p class="fcap">%s</p>' % esc(i['cap']) if i['cap'] else ''
+    return '<figure class="gal rv full%s">%s%s</figure>' % (' bleed' if first else '', ph(i, 'l', eager=first), cap)
+
+
+def render_pair(a, b):
+    return '<div class="gal rv pp">%s</div>' % ''.join(ph(i, 'p') for i in (a, b) if i)
+
+
+def flow_images(s, block, state, parts, first):
+    """Images only ever sit as one landscape on its own row, or two portraits side by side.
+    Landscapes get a row each. Portraits are paired in the order they appear, across blocks."""
+    layout = block['layout']
+    if layout in ('free', 'scroll'):
+        parts.append(render_images(s, block, state, first))
+        return
+    items = [parse_item(s, x) for x in block['items']]
+    if not items:
+        raise Problem('%s.txt: an "images:" block has no images under it.' % s['slug'])
+    for n, i in enumerate(items):
+        if is_land(i):
+            parts.append(render_full(i, first and n == 0))
+        elif state.get('pending'):
+            parts.append(render_pair(state.pop('pending'), i))
+        else:
+            state['pending'] = i
+
+
 def render_case(s, tpl, prev, nxt, section='work'):
     state = {'n': sum(map(ord, s['slug'])) % 5}
     parts = []
@@ -287,8 +315,14 @@ def render_case(s, tpl, prev, nxt, section='work'):
         elif b['type'] == 'quote':
             parts.append('<p class="quote rv">%s</p>' % esc(b['text']))
         else:
-            parts.append(render_images(s, b, state, first))
+            if section == 'work':
+                flow_images(s, b, state, parts, first)
+            else:
+                parts.append(render_images(s, b, state, first))
         first = False
+    if state.get('pending'):
+        print('Note: %s.txt ends with one portrait image left on its own. Images go in rows of two portraits or one landscape, so add or remove a portrait.' % s['slug'])
+        parts.append('<div class="gal rv solo">%s</div>' % ph(state.pop('pending'), 'p'))
     client = ''
     madeat = ''
     rows = []

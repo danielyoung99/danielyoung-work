@@ -247,3 +247,7 @@ h1 em{font-style:normal;color:var(--mute)}
   .txt h2,.txt.ai h2{margin-bottom:.875rem;padding-top:0}
   .quote{width:min(100%,var(--body));padding-left:0}
 }
+
+/* no staggered rows: two portraits sit level, side by side */
+.pp .ph:nth-child(2){margin-top:0}
+.row3 .ph:nth-child(n){margin-top:0}
