@@ -251,3 +251,6 @@ h1 em{font-style:normal;color:var(--mute)}
 /* no staggered rows: two portraits sit level, side by side */
 .pp .ph:nth-child(2){margin-top:0}
 .row3 .ph:nth-child(n){margin-top:0}
+
+/* image rows that follow each other sit one gutter apart, the same as the space between the two images in a row */
+.gal + .gal{margin-top:calc(var(--gap) - clamp(3.5rem,8vw,7.5rem))}
