@@ -31,9 +31,18 @@ We started with discovery work, then built the strategy into the guidelines: a v
 
 The design direction went through two rounds with the client. Between the first and second, the colour palette was revised, and we talked through logo variants, content hierarchy and navigation with the client.
 
+images full:
+  09-notes.jpg | Discovery material for Myrtlefield House: notes, sketches and photographs laid out on a green background.
+
+images full:
+  10-workshop.jpg | A group of people sitting and talking around a large screen in a bright, relaxed room.
+
 images v-d:
   04-phone.jpg | The Myrtlefield House newsletter on a phone, with the tree mark over a landscape painting.
   02-portrait.jpg | A Myrtlefield House content card for the topic The Holy Spirit, over a painted dove.
+
+images pp:
+  19-cards.jpg | A row of Myrtlefield House content cards, with the Leviticus card in front.
 
 # Solution
 
@@ -43,7 +52,38 @@ The palette is taken from the landscape and the page: Myrtle green, Mist blue, B
 
 images pp:
   06-logo.jpg | The Myrtlefield House logo in white, a tree mark above the name in capitals, over a painted river landscape.
+  11-logo-dusk.jpg | The Myrtlefield House logo in white over a soft, hazy painted landscape.
+
+images pp:
+  12-logo-toggle.jpg | The Myrtlefield House logo over the same landscape, with a small Old and New toggle at the bottom.
   07-leviticus.jpg | A Myrtlefield House content card for the Bible book Leviticus, over a painting of the tabernacle.
+
+images full:
+  13-palette.jpg | The six brand colours, Myrtle, Mist, Brick, Slate, Paper and Gable, beside a painted landscape with colour points picked out.
+
+images pp:
+  14-type-aa.jpg | A large letter Aa in dark green on a Mist blue background, set in ABC Arizona Flare.
+  15-type-weights.jpg | The weights of the typeface listed from Thin to Bold, with Regular, Medium and Bold in green.
+
+images pp:
+  16-type-screen.jpg | Quoted words from David Gooding set in large type across a curved screen, with a hand reaching towards it.
+  17-reading.jpg | A person sitting with a laptop, reading the Myrtlefield House website in a shared room.
+
+images full:
+  18-thoughtflow.jpg | The word Thoughtflow set in white over a painted landscape with a hilltop tower.
+
+images pp:
+  21-pills.jpg | A column of rounded navigation labels in different colours: Study Notes, Bookshop, Topics, Articles, Podcasts, Bible Books, Ask David Gooding and Sermons.
+  22-player.jpg | A podcast player card for a study on God's promises in Genesis, with a painted landscape above the title and controls.
+
+images full:
+  23-tablet.jpg | Two hands holding a tablet showing a Myrtlefield House Bible study page, with a navy and cream cushion behind.
+
+images full:
+  24-laptop.jpg | A laptop on an orange chair showing the Myrtlefield House Explore Teaching page.
+
+images full:
+  25-tote-shoes.jpg | A person tying their trainers beside a brown Myrtlefield House tote bag that reads Deep in thoughtflow.
 
 images full:
   08-website.jpg | The Myrtlefield House website home page on a laptop, with a welcome heading above three painted cards for popular starting points.
