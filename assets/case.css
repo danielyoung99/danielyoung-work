@@ -316,3 +316,8 @@ h1 em{font-style:normal;color:var(--mute)}
 @media (min-width:761px){
   [data-view="reading"] .gal.bleed + .cols .story > .txt.fact:first-child{margin-top:0}
 }
+
+/* Reading: the same breathing room as Visual before the previous / next case studies */
+@media (min-width:761px){
+  [data-view="reading"] .cols{margin-bottom:clamp(3.5rem,8vw,7.5rem)}
+}
