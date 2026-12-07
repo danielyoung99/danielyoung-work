@@ -322,7 +322,9 @@ def render_case(s, tpl, prev, nxt, section='work'):
             body = ''.join('<p>%s</p>' % esc(p) for p in b['paras'])
             parts.append('<section class="txt rv"><h2>%s</h2><div>%s</div></section>' % (esc(b['heading']), body))
         elif b['type'] == 'quote':
-            parts.append('<p class="quote rv">%s</p>' % esc(b['text']))
+            q, _, by = b['text'].partition(' | ')
+            by = '<span class="by">%s</span>' % esc(by) if by else ''
+            parts.append('<p class="quote rv">%s%s</p>' % (esc(q), by))
         else:
             if section == 'work':
                 flow_images(s, b, state, parts, first)

@@ -322,3 +322,5 @@ h1 em{font-style:normal;color:var(--mute)}
 @media (min-width:761px){
   [data-view="reading"] .cols{margin-bottom:clamp(3.5rem,8vw,7.5rem)}
 }
+
+.quote .by{display:block;margin-top:1em;font-size:.45em;letter-spacing:.02em;opacity:.65}

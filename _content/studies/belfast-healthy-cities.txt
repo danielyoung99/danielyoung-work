@@ -2,6 +2,7 @@ name: Belfast Healthy Cities
 title: Belfast Healthy Cities
 description: Brand identity work for Belfast Healthy Cities: logo, colour and the identity in use.
 fact: Client | Belfast Healthy Cities
+fact: Through | DHD
 fact: Work | Brand identity
 card: I designed the brand identity, from logo and colour to the identity in use.
 home: 05-portrait.jpg + 06-landscape.jpg
@@ -11,13 +12,35 @@ home: 05-portrait.jpg + 06-landscape.jpg
 images full:
   01-logo.jpg | Belfast Healthy Cities logo.
 
+# Overview
+
+Belfast Healthy Cities doesn't run hospitals or write policy. Their job is getting government, public services and community groups into the same room and getting things moving. In the World Health Organization's European Healthy Cities Network, other cities look to them as an example of how that's done.
+
+# Challenge
+
+The brand hadn't kept pace with the organisation. The old logo still carried the wrong name — Belfast Healthy City, not Cities — a small detail that pointed at a bigger gap between how BHC presented itself and who they'd become. One rigid lockup, no flexibility across touchpoints, inconsistencies everywhere you looked. BHC was also entering a new phase of the WHO framework, which made this the right moment to draw a line and start fresh.
+
 images pp:
   02-logo-mark.jpg | Belfast Healthy Cities logo mark.
   03-colour-palette.jpg | Belfast Healthy Cities colour palette.
 
+# Process
+
+We started by listening. Eight stakeholder groups, internal workshops, a full round of questionnaires — we wanted to know what BHC stood for, not just what they did, and what the people closest to the work actually needed from this.
+
+One idea kept coming back: BHC doesn't deliver health outcomes directly. They spark them. That became the foundation for everything else. The brief stopped being "modernise the logo" and became "build an identity with the same energy and optimism as the people doing the work."
+
 images v-e:
   04-landscape.jpg | Belfast Healthy Cities brand identity in use, image 1.
   05-portrait.jpg | Belfast Healthy Cities brand identity in use, image 2.
+
+# Solution
+
+The new mark is a radiating form made of seven segments, one for each area BHC works in. It draws on two things at once: the energy of a spark, and the Phase VII wheel that underpins BHC's current work. The colours come from that same framework.
+
+It's warm as well as energetic — there's a deliberate nod to a childhood pinwheel, something that sits as comfortably in a school as it does in a formal report.
+
+The wider system was built to flex: a considered colour palette, a flexible typographic system, and templates for documents, reports, social graphics, presentations, email signatures, signage and prop boards, so the team can show up consistently at any scale. Motion graphics bring the messaging and mark to life on film.
 
 images v-a:
   06-landscape.jpg | Belfast Healthy Cities brand identity in use, image 3.
@@ -26,6 +49,8 @@ images v-a:
 images v-b:
   08-landscape.jpg | Belfast Healthy Cities brand identity in use, image 5.
   09-portrait.jpg | Belfast Healthy Cities brand identity in use, image 6.
+
+> “DHD understood something about us that we hadn't quite put into words ourselves — that our role is to spark change, not deliver it directly. That idea now shapes how we talk about our work, not just how we look.” | Belfast Healthy Cities
 
 images v-c:
   10-landscape.jpg | Belfast Healthy Cities brand identity in use, image 7.
