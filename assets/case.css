@@ -288,7 +288,6 @@ h1 em{font-style:normal;color:var(--mute)}
 
 /* Reading: pictures stack evenly down the left; the write-up runs down the right at its own pace */
 @media (min-width:761px){
-  [data-view="reading"] .hero{max-width:none}
   [data-view="reading"] .cols{
     --rg:clamp(.5rem,1vw,1rem);
     display:grid;align-items:start;
@@ -310,4 +309,10 @@ h1 em{font-style:normal;color:var(--mute)}
   [data-view="reading"] .story > .txt.fact{margin:0 0 1.25rem}
   [data-view="reading"] .story > .txt.fact.last{margin-bottom:clamp(2.5rem,5vw,4.5rem)}
   [data-view="reading"] .story > .quote{width:auto;max-width:none;padding:0;margin:0 0 clamp(2.5rem,5vw,4.5rem)}
+}
+
+/* spacing under the opening image, which sits outside the columns */
+.gal.bleed + .cols .story > .txt.fact:first-child{margin-top:clamp(2.5rem,6vw,5.5rem)}
+@media (min-width:761px){
+  [data-view="reading"] .gal.bleed + .cols .story > .txt.fact:first-child{margin-top:0}
 }

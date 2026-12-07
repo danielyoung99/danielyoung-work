@@ -339,11 +339,14 @@ def render_case(s, tpl, prev, nxt, section='work'):
         at = next((i for i, x in enumerate(parts) if x.startswith('<figure class="gal') or x.startswith('<div class="gal')), -1)
         parts[at + 1:at + 1] = rows
     # Reading view needs the pictures as one unbroken column, so they are repeated in a rail (hidden in Visual)
-    rail = [x.replace('class="gal rv', 'class="gal', 1).replace(' bleed"', '"', 1) for x in parts
+    # the opening image stays full width in both views; the two columns start after it
+    lead = [parts.pop(0)] if parts and ' bleed"' in parts[0] else []
+    rail = [x.replace('class="gal rv', 'class="gal', 1) for x in parts
             if x.startswith('<figure class="gal') or x.startswith('<div class="gal')]
     if rail:
         parts = ['<div class="cols">\n<div class="rail">\n%s\n</div>\n<div class="story">\n%s\n</div>\n</div>'
                  % ('\n'.join(rail), '\n'.join(parts))]
+    parts = lead + parts
     facts = ''
     pager = []
     for k, (cls, link) in enumerate((('prev', prev), ('next', nxt))):
