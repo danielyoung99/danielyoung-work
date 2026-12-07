@@ -276,8 +276,9 @@ h1 em{font-style:normal;color:var(--mute)}
 }
 .vswitch button:hover{color:var(--ink)}
 .vswitch button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
-@media (max-width:600px){
-  [data-view] .vswitch{right:auto;left:50%;transform:translateX(-50%)}
+/* too narrow for two columns: no switch, and the page stays in Visual */
+@media (max-width:760px){
+  [data-view] .vswitch{display:none}
 }
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.3s}
 
