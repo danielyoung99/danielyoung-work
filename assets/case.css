@@ -304,7 +304,7 @@ h1 em{font-style:normal;color:var(--mute)}
   [data-view="reading"] .rail .gal[class*="v-"] .l{grid-column:1;grid-row:1;margin-top:0}
   [data-view="reading"] .rail .gal[class*="v-"] .p{grid-column:2;grid-row:1;margin-top:0}
   [data-view="reading"] .rail .fcap{font-size:.8125rem}
-  [data-view="reading"] .story{display:block;width:100%;max-width:var(--body);justify-self:center}
+  [data-view="reading"] .story{display:block;width:100%;max-width:var(--body);justify-self:center;position:sticky;top:var(--stick,6rem);align-self:start}
   [data-view="reading"] .story > .gal{display:none}
   [data-view="reading"] .story > .txt{display:block;max-width:none;margin:0 0 clamp(2.5rem,5vw,4.5rem)}
   [data-view="reading"] .story > .txt.fact{margin:0 0 1.25rem}
