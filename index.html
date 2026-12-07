@@ -134,6 +134,8 @@ h1{
 .tile{position:relative;display:block;break-inside:avoid;margin:0 0 clamp(.75rem,2vw,1.5rem);overflow:hidden;border-radius:0;background:var(--block)}
 .tile img{display:block;width:100%;height:auto;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
 .tile:hover img,.tile:focus-visible img{transform:scale(1.03)}
+.tile video{display:block;width:100%;height:auto;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.tile:hover video,.tile:focus-visible video{transform:scale(1.03)}
 .tile::after{content:attr(data-name);position:absolute;left:0;right:0;bottom:0;padding:2.5rem 1rem .875rem;color:#fff;font-size:.9375rem;font-weight:500;background:linear-gradient(transparent,rgba(0,0,0,.55));opacity:0;transition:opacity .25s;pointer-events:none}
 .tile:hover::after,.tile:focus-visible::after{opacity:1}
 @media (hover:none){.tile::after{display:none}}
@@ -287,7 +289,7 @@ html.mark-done .tagline{animation:none;opacity:1}
 <link rel="stylesheet" href="/assets/nav.css?v=20261205g">
 <script src="/assets/nav.js?v=20261205f"></script>
 <link rel="stylesheet" href="/assets/motion.css">
-<script src="/assets/motion.js"></script>
+<script src="/assets/motion.js?v=20261207b"></script>
 </head>
 <body>
 <div class="wrap">
@@ -348,7 +350,7 @@ html.mark-done .tagline{animation:none;opacity:1}
     <a class="tile rv" href="/work/ballymena-academy/" data-name="Ballymena Academy" data-line="A school with a 200-year history. I led a new brand mark and guidelines, then the rollout across print and wayfinding."><img src="/assets/img/case-studies/ballymena-academy/11-portrait.jpg" width="1080" height="1440" loading="lazy" alt="Ballymena Academy brand identity in use, image 8."></a>
     <a class="tile rv" href="/work/ballymena-academy/" data-name="Ballymena Academy" data-line="A school with a 200-year history. I led a new brand mark and guidelines, then the rollout across print and wayfinding."><img src="/assets/img/case-studies/ballymena-academy/12-landscape.jpg" width="2160" height="1440" loading="lazy" alt="Ballymena Academy brand identity in use, image 9."></a>
     <a class="tile rv" href="/work/belfast-healthy-cities/" data-name="Belfast Healthy Cities" data-line="I designed the brand identity, from logo and colour to the identity in use."><img src="/assets/img/case-studies/belfast-healthy-cities/01-logo.jpg" width="2160" height="1440" loading="lazy" alt="Belfast Healthy Cities logo."></a>
-    <a class="tile rv" href="/work/belfast-healthy-cities/" data-name="Belfast Healthy Cities" data-line="I designed the brand identity, from logo and colour to the identity in use."><img src="/assets/img/case-studies/belfast-healthy-cities/02-logo-mark.jpg" width="1080" height="1440" loading="lazy" alt="Belfast Healthy Cities logo mark."></a>
+    <a class="tile rv" href="/work/belfast-healthy-cities/" data-name="Belfast Healthy Cities" data-line="I designed the brand identity, from logo and colour to the identity in use."><video src="/assets/img/case-studies/belfast-healthy-cities/02-logo-mark.mp4" poster="/assets/img/case-studies/belfast-healthy-cities/02-logo-mark.jpg" width="1080" height="1440" muted loop playsinline preload="none" aria-label="Belfast Healthy Cities logo mark."></video></a>
     <a class="tile rv" href="/work/belfast-healthy-cities/" data-name="Belfast Healthy Cities" data-line="I designed the brand identity, from logo and colour to the identity in use."><img src="/assets/img/case-studies/belfast-healthy-cities/03-colour-palette.jpg" width="1080" height="1440" loading="lazy" alt="Belfast Healthy Cities colour palette."></a>
     <a class="tile rv" href="/work/belfast-healthy-cities/" data-name="Belfast Healthy Cities" data-line="I designed the brand identity, from logo and colour to the identity in use."><img src="/assets/img/case-studies/belfast-healthy-cities/04-landscape.jpg" width="2160" height="1440" loading="lazy" alt="Belfast Healthy Cities brand identity in use, image 1."></a>
     <a class="tile rv" href="/work/belfast-healthy-cities/" data-name="Belfast Healthy Cities" data-line="I designed the brand identity, from logo and colour to the identity in use."><img src="/assets/img/case-studies/belfast-healthy-cities/05-portrait.jpg" width="1080" height="1440" loading="lazy" alt="Belfast Healthy Cities brand identity in use, image 2."></a>

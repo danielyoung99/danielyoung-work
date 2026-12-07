@@ -218,15 +218,17 @@ def img_tag(i, eager=False):
     return '<img src="%s" width="%d" height="%d"%s alt="%s">' % (i['src'], i['w'], i['h'], lazy, esc(i['alt'], True))
 
 
-def ph(i, cls, eager=False):
+def media_tag(i, eager=False):
+    """The picture, or, if a video with the same name sits beside it, the video with the picture as its still (see motion.js)."""
     clip = os.path.splitext(i['src'])[0] + '.mp4'
-    if os.path.exists(os.path.join(ROOT, clip.lstrip('/'))):
-        # A video with the same name as the image plays in its place; the image is the still (see motion.js)
-        media = '<video src="%s" poster="%s" width="%d" height="%d" muted loop playsinline preload="none" aria-label="%s"></video>' % (
-            clip, i['src'], i['w'], i['h'], esc(i['alt'], True))
-    else:
-        media = img_tag(i, eager)
-    return '<div class="ph %s">%s</div>' % (cls, media)
+    if not os.path.exists(os.path.join(ROOT, clip.lstrip('/'))):
+        return img_tag(i, eager)
+    return '<video src="%s" poster="%s" width="%d" height="%d" muted loop playsinline preload="none" aria-label="%s"></video>' % (
+        clip, i['src'], i['w'], i['h'], esc(i['alt'], True))
+
+
+def ph(i, cls, eager=False):
+    return '<div class="ph %s">%s</div>' % (cls, media_tag(i, eager))
 
 
 def render_images(s, block, state, first):
@@ -452,8 +454,8 @@ def render_mosaic(studies):
                     continue
                 seen.add(i['src'])
                 alt = i['alt'] or plain(s['name'])
-                out.append('    <a class="tile rv" href="/work/%s/" data-name="%s" data-line="%s"><img src="%s" width="%d" height="%d" loading="lazy" alt="%s"></a>' % (
-                    s['slug'], esc(plain(s['name']), True), esc(s['card'], True), i['src'], i['w'], i['h'], esc(alt, True)))
+                out.append('    <a class="tile rv" href="/work/%s/" data-name="%s" data-line="%s">%s</a>' % (
+                    s['slug'], esc(plain(s['name']), True), esc(s['card'], True), media_tag(dict(i, alt=alt))))
     return '\n'.join(out)
 
 

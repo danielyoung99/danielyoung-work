@@ -32,18 +32,26 @@
   else start();
 })();
 
-/* Case study videos: play while on screen. With reduced motion on, the still image stays. */
+/* Case study and home grid videos: play while on screen. With reduced motion on, the still image stays. */
 (function () {
+  function play(v) {
+    var playing = v.play();
+    if (playing) playing.catch(function () {});
+  }
   function start() {
     if (!window.IntersectionObserver || window.matchMedia('(prefers-reduced-motion:reduce)').matches) return;
     var seen = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
-        if (!e.isIntersecting) { e.target.pause(); return; }
-        var playing = e.target.play();
-        if (playing) playing.catch(function () {});
+        e.target.onScreen = e.isIntersecting;
+        if (e.isIntersecting) play(e.target); else e.target.pause();
       });
     }, { threshold: 0.35 });
-    [].forEach.call(document.querySelectorAll('.ph video'), function (v) { v.muted = true; seen.observe(v); });
+    [].forEach.call(document.querySelectorAll('.ph video, .tile video'), function (v) {
+      v.muted = true;
+      // The home grid moves tiles between columns on resize, which pauses a video: start it again
+      v.addEventListener('pause', function () { if (v.onScreen) play(v); });
+      seen.observe(v);
+    });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();

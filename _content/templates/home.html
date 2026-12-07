@@ -134,6 +134,8 @@ h1{
 .tile{position:relative;display:block;break-inside:avoid;margin:0 0 clamp(.75rem,2vw,1.5rem);overflow:hidden;border-radius:0;background:var(--block)}
 .tile img{display:block;width:100%;height:auto;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
 .tile:hover img,.tile:focus-visible img{transform:scale(1.03)}
+.tile video{display:block;width:100%;height:auto;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.tile:hover video,.tile:focus-visible video{transform:scale(1.03)}
 .tile::after{content:attr(data-name);position:absolute;left:0;right:0;bottom:0;padding:2.5rem 1rem .875rem;color:#fff;font-size:.9375rem;font-weight:500;background:linear-gradient(transparent,rgba(0,0,0,.55));opacity:0;transition:opacity .25s;pointer-events:none}
 .tile:hover::after,.tile:focus-visible::after{opacity:1}
 @media (hover:none){.tile::after{display:none}}
@@ -287,7 +289,7 @@ html.mark-done .tagline{animation:none;opacity:1}
 <link rel="stylesheet" href="/assets/nav.css?v=20261205g">
 <script src="/assets/nav.js?v=20261205f"></script>
 <link rel="stylesheet" href="/assets/motion.css">
-<script src="/assets/motion.js"></script>
+<script src="/assets/motion.js?v=20261207b"></script>
 </head>
 <body>
 <div class="wrap">
