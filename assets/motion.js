@@ -31,3 +31,20 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 })();
+
+/* Case study videos: play while on screen. With reduced motion on, the still image stays. */
+(function () {
+  function start() {
+    if (!window.IntersectionObserver || window.matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) { e.target.pause(); return; }
+        var playing = e.target.play();
+        if (playing) playing.catch(function () {});
+      });
+    }, { threshold: 0.35 });
+    [].forEach.call(document.querySelectorAll('.ph video'), function (v) { v.muted = true; seen.observe(v); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();
