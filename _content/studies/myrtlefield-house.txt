@@ -62,7 +62,7 @@ images full:
   13-palette.jpg | The six brand colours, Myrtle, Mist, Brick, Slate, Paper and Gable, beside a painted landscape with colour points picked out.
 
 images pp:
-  14-type-aa.jpg | A large letter Aa in dark green on a Mist blue background, set in ABC Arizona Flare.
+  14-type-aa.jpg | The letters Aa, Bb and Cc typed out in turn in dark green on a Mist blue background, set in ABC Arizona Flare.
   15-type-weights.jpg | The weights of the typeface listed from Thin to Bold, with Regular, Medium and Bold in green.
 
 images pp:
