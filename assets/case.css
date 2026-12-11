@@ -256,6 +256,19 @@ h1 em{font-style:normal;color:var(--mute)}
 /* image rows that follow each other sit one gutter apart, the same as the space between the two images in a row */
 .gal + .gal{margin-top:calc(var(--gap) - clamp(3.5rem,8vw,7.5rem))}
 
+/* Visual view: every image row is narrow enough to be seen whole below the header, and all rows share one width.
+   1.5 x the room available is the width at which a 3:2 picture, or two 3:4 portraits, fill it.
+   The opening full-bleed picture, lone portraits and scrolling previews are left as they are. */
+@media (min-width:761px){
+  :root:not([data-view="reading"]) main .gal:not(.bleed,.solo,.scroll){
+    --fit:max(24rem,100svh - 6.5rem);
+    width:100%;max-width:calc(var(--fit) * 1.5 + var(--gap));
+    margin-left:auto;margin-right:auto;
+  }
+  :root:not([data-view="reading"]) main .gal.free .ph{background:none}
+  :root:not([data-view="reading"]) main .gal.free .ph img{width:auto;max-width:100%;max-height:var(--fit);margin:0 auto}
+}
+
 /* ---------- Visual / Reading view switch ----------
    No data-view (JavaScript off) = the full page, text and images together.
    Visual  = the full page: big pictures with the write-up between them (no extra rules needed).
