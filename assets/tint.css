@@ -1,0 +1,16 @@
+/* Coloured opening on a case study (study file: "tint: #49603D"). The page starts in that colour and fades
+   to the usual background once the first text section (Overview) has scrolled past. See tint.js. */
+@property --bg{syntax:"<color>";inherits:true;initial-value:#dfdfd8}
+@property --ink{syntax:"<color>";inherits:true;initial-value:#0a0a0a}
+@property --mute{syntax:"<color>";inherits:true;initial-value:#74746d}
+@property --block{syntax:"<color>";inherits:true;initial-value:#d5d5cd}
+
+body.tint-on{
+  --bg:var(--tint);
+  --ink:#f3efe3;
+  --mute:color-mix(in srgb,#f3efe3 76%,var(--tint));
+  --block:color-mix(in srgb,#000 14%,var(--tint));
+}
+/* added after the first check, so a page reloaded half way down doesn't flash through the fade */
+body.tint-ready{transition:--bg .7s ease,--ink .7s ease,--mute .7s ease,--block .7s ease}
+@media (prefers-reduced-motion:reduce){body.tint-ready{transition:none}}

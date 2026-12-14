@@ -8,6 +8,8 @@ card: A charity sharing David Gooding's Bible teaching around the world. I led t
 navline: A new identity for a library of Bible teaching
 home: 02-portrait.jpg + 03-landscape.jpg
 
+tint: #49603D
+
 ---
 
 images full:

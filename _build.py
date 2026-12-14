@@ -138,10 +138,12 @@ def parse_study(slug, folder='studies'):
             if len(bits) != 3:
                 raise Problem('%s.txt: %s needs "link | small label | name".' % (slug, k))
             s[k] = bits
-        elif k in ('name', 'title', 'description', 'card', 'home', 'home-layout', 'image-folder', 'page-title', 'ai', 'navline'):
+        elif k in ('name', 'title', 'description', 'card', 'home', 'home-layout', 'image-folder', 'page-title', 'ai', 'navline', 'tint'):
             s[k] = v
         else:
             raise Problem('%s.txt: unknown detail "%s".' % (slug, k))
+    if s.get('tint') and not re.match(r'^#[0-9a-fA-F]{6}$', s['tint']):
+        raise Problem('%s.txt: "tint:" needs a colour like #49603D.' % slug)
     for k in ('name', 'title', 'description', 'card', 'home'):
         if not s.get(k):
             raise Problem('%s.txt: "%s:" is missing or empty.' % (slug, k))
@@ -388,8 +390,17 @@ def render_case(s, tpl, prev, nxt, section='work'):
     if section == 'lab':
         return fill_page(tpl, page_title, desc, '/lab/%s/' % s['slug'], s['title'], facts, '\n'.join(parts),
                          pagernav.replace('aria-label="More work"', 'aria-label="More from the Lab"'), '', *(('/', 'Home') if is_hidden('lab-list') else ('/lab/', 'Lab')), ogimage=land_src(s) or '/assets/img/og.jpg', client=client, madeat=madeat)
-    return fill_page(tpl, page_title, desc, '/work/%s/' % s['slug'], s['title'], facts, '\n'.join(parts),
-                     pagernav, ' aria-current="page"', '/#work', 'Work', navline=s.get('navline', ''), navname=plain(s['name']), ogimage=land_src(s) or '/assets/img/og.jpg', client=client, madeat=madeat)
+    return add_tint(s, fill_page(tpl, page_title, desc, '/work/%s/' % s['slug'], s['title'], facts, '\n'.join(parts),
+                     pagernav, ' aria-current="page"', '/#work', 'Work', navline=s.get('navline', ''), navname=plain(s['name']), ogimage=land_src(s) or '/assets/img/og.jpg', client=client, madeat=madeat))
+
+
+def add_tint(s, out):
+    """A study with "tint:" opens on that colour, fading to the usual background after the Overview."""
+    if not s.get('tint'):
+        return out
+    out = out.replace('</head>', '<link rel="stylesheet" href="/assets/tint.css">\n</head>', 1)
+    out = out.replace('<body>', '<body class="tint-on" style="--tint:%s">' % s['tint'], 1)
+    return out.replace('</body>', '<script src="/assets/tint.js"></script>\n</body>', 1)
 
 
 def fill_page(tpl, page_title, desc, url, h1, facts, body, pagernav, current, backhref, backlabel, navline='', navname='', ogimage='/assets/img/og.jpg', client='', madeat=''):

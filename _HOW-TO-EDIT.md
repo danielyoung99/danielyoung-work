@@ -37,6 +37,10 @@ Open `_content/studies/<name>.txt`.
 - Lines starting with `//` are notes to yourself and never appear on the site.
 - To make a word italic, wrap it in `<em>` and `</em>`. Type `&` normally.
 
+## Coloured opening
+
+Add `tint: #49603D` (any six-figure colour) to the details of a study and its page opens on that colour, with light text, then fades to the usual background once the Overview has scrolled past. Pick a dark colour so the text stays readable. Delete the line to remove it.
+
 ## Change or add images
 
 Images live in `assets/img/case-studies/<name>/`. Use .jpg, .png or .webp.
