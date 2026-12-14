@@ -127,7 +127,8 @@ h1{
   .work-item .cap{grid-column:1;grid-row:2;margin-top:1.25rem;max-width:none}
 }
 
-/* grid: every image from every case study, shuffled on each visit; list: one numbered row per case study */
+/* Explore: every image from every case study, shuffled on each visit. Grid: one card per case study, two across.
+   In the code Explore is still "grid" and Grid is still "list", so a visitor's saved choice keeps working. */
 .mosaic{columns:3;column-gap:clamp(.75rem,2vw,1.5rem)}
 .mosaic.cols{display:flex;columns:auto;gap:clamp(.75rem,2vw,1.5rem)}
 .mosaic.cols .mcol{flex:1 1 0;min-width:0}
@@ -184,36 +185,18 @@ html.mark-done .tagline{animation:none;opacity:1}
 .mosaic .tile{transition:opacity .35s ease}
 .tile::after{left:.75rem;right:auto;bottom:.75rem;padding:.3125rem .625rem;border-radius:999px;background:var(--ink);color:var(--bg);font-size:.8125rem;line-height:1.2}
 
-/* grid / list switch: grid is the layout above; list turns the same cards into numbered rows, like the Work page */
+/* Explore / Grid switch */
 .view{display:flex;justify-content:flex-end;align-items:baseline;gap:.875rem;margin-bottom:clamp(1.5rem,3vw,2.5rem);color:var(--mute);font-size:.9375rem}
 .view[hidden]{display:none}
 .view button{font:inherit;color:inherit;background:none;border:0;padding:.25rem 0;cursor:pointer;border-bottom:1px solid transparent;transition:color .15s}
 .view button:hover{color:var(--ink)}
 .view button[aria-pressed="true"]{color:var(--ink);border-bottom-color:currentColor}
-.work.list{gap:0;border-top:1px solid var(--rule);counter-reset:w}
-.work.list .work-item{
-  counter-increment:w;
-  grid-template-columns:3.5em minmax(0,1.3fr) minmax(0,1fr) clamp(7.5rem,16vw,15rem);
-  column-gap:clamp(.75rem,2.6vw,2.5rem);
-  align-items:center;
-  padding:clamp(1rem,1.8vw,1.5rem) 0;
-  border-bottom:1px solid var(--rule);
-}
-.work.list .work-item::before{content:counter(w,decimal-leading-zero);grid-column:1;grid-row:1;color:var(--mute);font-size:.9375rem;font-variant-numeric:tabular-nums}
-.work.list .cap{display:contents}
-.work.list .cap .eyebrow{grid-column:2;grid-row:1;font-size:clamp(1.375rem,2.8vw,2.5rem);line-height:1.1;letter-spacing:-.02em;transition:color .15s}
-.work.list .cap .line{grid-column:3;grid-row:1;margin-top:0;font-size:1.0625rem;line-height:1.35}
-.work.list .work-item .l{grid-column:4;grid-row:1;margin-top:0}
+.work.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(2.5rem,5vw,4.5rem) clamp(.75rem,2vw,1.5rem)}
+.work.list .work-item{display:flex;flex-direction:column;align-items:stretch}
 .work.list .work-item .p{display:none}
-.work.list .ph{border-radius:0}
-.work.list:hover .work-item:not(:hover) .eyebrow{color:var(--mute)}
-@media (max-width:760px){
-  .work.list .work-item{grid-template-columns:2.4em minmax(0,1fr);row-gap:.375rem;align-items:start}
-  .work.list .work-item::before{padding-top:.5em}
-  .work.list .cap .eyebrow{grid-column:2;grid-row:1}
-  .work.list .cap .line{grid-column:2;grid-row:2;font-size:1rem}
-  .work.list .work-item .l{grid-column:2;grid-row:3;margin-top:.625rem}
-}
+.work.list .work-item .l{order:-1}
+.work.list .cap{margin-top:1rem}
+@media (max-width:600px){.work.list{grid-template-columns:minmax(0,1fr)}}
 
 /* from the notes and the Lab: soft text cards, nothing like the work grid above */
 :root{--rule:color-mix(in srgb,var(--mute),transparent 55%);--cr:calc(var(--r)*1.8)}
@@ -316,8 +299,8 @@ html.mark-done .tagline{animation:none;opacity:1}
   <div id="work">
     <div class="view" role="group" aria-label="Work layout" hidden>
       <span aria-hidden="true">View</span>
-      <button type="button" data-view="grid" aria-pressed="true">Grid</button>
-      <button type="button" data-view="list" aria-pressed="false">List</button>
+      <button type="button" data-view="grid" aria-pressed="true">Explore</button>
+      <button type="button" data-view="list" aria-pressed="false">Grid</button>
     </div>
     <div class="mosaic" aria-label="Images from the case studies">
 {{MOSAIC}}
@@ -355,7 +338,7 @@ html.mark-done .tagline{animation:none;opacity:1}
 </div>
 <script>
 (function(){
-  // Grid / List switch for the work section. Remembers the choice. Without JavaScript the switch stays hidden and the grid shows.
+  // Explore / Grid switch for the work section. Remembers the choice. Without JavaScript the switch stays hidden and Explore shows.
   var bar=document.querySelector('.view'),work=document.querySelector('.work'),wrap=document.getElementById('work'),mo=document.querySelector('.mosaic');
   if(!bar||!work||!wrap)return;
   if(mo){ // shuffle the grid images (Fisher-Yates), then deal them into columns, each image to the currently shortest column,
