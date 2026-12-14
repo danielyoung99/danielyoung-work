@@ -96,7 +96,17 @@ def image_size(path):
                 h, w = struct.unpack('>HH', d[i + 5:i + 9])
                 return w, h
             i += 2 + n
-    raise Problem('Cannot read the size of %s. Use a .jpg or .png.' % os.path.relpath(path, ROOT))
+    if d[:4] == b'RIFF' and d[8:12] == b'WEBP':
+        kind = d[12:16]
+        if kind == b'VP8 ':
+            w, h = struct.unpack('<HH', d[26:30])
+            return w & 0x3FFF, h & 0x3FFF
+        if kind == b'VP8L':
+            n = struct.unpack('<I', d[21:25])[0]
+            return (n & 0x3FFF) + 1, ((n >> 14) & 0x3FFF) + 1
+        if kind == b'VP8X':
+            return int.from_bytes(d[24:27], 'little') + 1, int.from_bytes(d[27:30], 'little') + 1
+    raise Problem('Cannot read the size of %s. Use a .jpg, .png or .webp.' % os.path.relpath(path, ROOT))
 
 
 # ---------------------------------------------------------------- reading a study

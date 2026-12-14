@@ -12,7 +12,7 @@ _content/
 assets/img/case-studies/<name>/    the images for each case study
 ```
 
-The About page (danielyoung.work/about/) takes its intro paragraph from `_content/about.txt`. Experience and Education live in `_content/templates/about.html`. Edit them there.
+The About page (danielyoung.work/about/) takes its intro paragraph from `_content/about.txt`. The story, services, timeline and awards live in `_content/templates/about.html`. Edit them there. The words leading, orphans and widows in the intro become buttons for the proof sheet under it.
 
 There is no CV page any more: /cv/ is a redirect to the About page, which has the experience, awards and education.
 
@@ -39,7 +39,7 @@ Open `_content/studies/<name>.txt`.
 
 ## Change or add images
 
-Images live in `assets/img/case-studies/<name>/`. Use .jpg or .png.
+Images live in `assets/img/case-studies/<name>/`. Use .jpg, .png or .webp.
 
 - Swap an image: put the new file in with the same file name.
 - Add one: put the file in the folder, then add it to an `images` block in the text file (below).
@@ -65,7 +65,7 @@ The word after `images` is the layout. You can leave it out and the script picks
 | `v-a` to `v-e` | One landscape and one portrait, arranged five different ways. Try each. |
 | `scroll` | A tall page image in a scrolling frame. The third part is the caption. |
 
-**Video:** to make a picture move, put an .mp4 with the same name beside it (`02-logo-mark.mp4` next to `02-logo-mark.jpg`). It plays silently on a loop while on screen, on case study pages and in the home page grid. The .jpg stays as the still. Keep it the same size as the picture.
+**Video:** to make a picture move, put an .mp4 with the same name beside it (`02-logo-mark.mp4` next to `02-logo-mark.jpg`). It plays silently on a loop while on screen, on case study pages and in the home page grid. The picture stays as the still. Keep it the same size as the picture.
 
 The image order on the page is the order you list them. Move a block up or down to move it.
 
