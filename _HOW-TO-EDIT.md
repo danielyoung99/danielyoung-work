@@ -39,7 +39,7 @@ Open `_content/studies/<name>.txt`.
 
 ## Coloured opening
 
-Add `tint: #49603D` (any six-figure colour) to the details of a study and its page opens on that colour, with light text, then fades to the usual background once the Overview has scrolled past. Pick a dark colour so the text stays readable. Delete the line to remove it.
+Add `tint: #49603D` (any six-figure colour) to the details of a study and its page opens on that colour, with light text, then fades to the usual background once the Overview has scrolled past. The colour comes back at the closing quote, if the page has one. Pick a dark colour so the text stays readable. Delete the line to remove it.
 
 ## Change or add images
 

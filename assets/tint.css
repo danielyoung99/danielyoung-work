@@ -19,3 +19,13 @@ body.tint-ready .mk-bar,body.tint-on .mk-bar{background-color:var(--bg)}
 /* added after the first check, so a page reloaded half way down doesn't flash through the fade */
 body.tint-ready{transition:--bg .7s ease,--ink .7s ease,--mute .7s ease,--block .7s ease}
 @media (prefers-reduced-motion:reduce){body.tint-ready{transition:none}}
+
+/* The closing testimonial gets a screen to itself, centred and larger, so it reads apart from the Results. */
+main > .quote:last-child{
+  display:flex;flex-direction:column;justify-content:center;
+  min-height:92svh;
+  width:100%;max-width:52rem;margin:0 auto;padding:4rem 0;
+  font-size:clamp(1.75rem,3.8vw,3.25rem);line-height:1.18;
+  text-align:center;text-indent:0;
+}
+main > .quote:last-child .by{margin-top:2em;font-size:max(.9375rem,.34em)}
