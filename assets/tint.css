@@ -11,6 +11,11 @@ body.tint-on{
   --mute:color-mix(in srgb,#f3efe3 76%,var(--tint));
   --block:color-mix(in srgb,#000 14%,var(--tint));
 }
+/* iPhone Safari takes its status bar colour from what sits at the top of the screen, and can hang on to the
+   colour it first saw. These give it real backgrounds to read; tint.js re-adds the strip after each change. */
+body.tint-ready .mk-bar,body.tint-on .mk-bar{background-color:var(--bg)}
+.tint-strip{position:fixed;top:0;left:0;right:0;height:6px;z-index:31;background-color:var(--bg);pointer-events:none}
+
 /* added after the first check, so a page reloaded half way down doesn't flash through the fade */
 body.tint-ready{transition:--bg .7s ease,--ink .7s ease,--mute .7s ease,--block .7s ease}
 @media (prefers-reduced-motion:reduce){body.tint-ready{transition:none}}
