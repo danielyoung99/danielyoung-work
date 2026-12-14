@@ -344,3 +344,9 @@ h1 em{font-style:normal;color:var(--mute)}
 .quote{hanging-punctuation:first last}
 @supports not (hanging-punctuation:first){.quote{text-indent:-.4em}}
 .quote .by{text-indent:0}
+
+/* phones: more air above and below the text blocks. Fact rows stay close to each other. */
+@media (max-width:760px){
+  .txt:not(.fact){margin-top:8rem;margin-bottom:8rem}
+  .txt.fact.last{margin-bottom:8rem}
+}
