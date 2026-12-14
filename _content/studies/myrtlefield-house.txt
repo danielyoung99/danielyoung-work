@@ -29,9 +29,6 @@ images pp:
 images full:
   Bible Book Page - Myrtlefield House - Daniel Young.webp | Two hands holding a tablet showing a Myrtlefield House Bible study page, with a navy and cream cushion behind.
 
-images full:
-  Podcast Player - Myrtlefield House - Daniel Young.webp | A podcast player card for a study on God's promises in Genesis, with the timer running under a painted landscape.
-
 # Challenge
 
 The audience already knew Myrtlefield House, so the new identity had to feel like the same organisation, only clearer and more confident. It also had to work in very different places: a book spine, a podcast graphic, a phone and a tote bag.
@@ -80,8 +77,9 @@ images pp:
   Logo - Myrtlefield House - Daniel Young.webp | The tree mark draws in and the Myrtlefield House name appears over a painted sky and river.
   Logo Before and After - Myrtlefield House - Daniel Young.webp | A toggle switches between the old Myrtlefield House logo, a black tree on turquoise, and the new one over a painted river.
 
-images full:
-  13-palette.jpg | The six brand colours, Myrtle, Mist, Brick, Slate, Paper and Gable, beside a painted landscape with colour points picked out.
+images pp:
+  Colour Palette - Myrtlefield House - Daniel Young.webp | Colour codes appear one by one over a painted village and stone bridge, each picking out a brand colour.
+  Podcast Player - Myrtlefield House - Daniel Young.webp | A podcast player card for a study on God's promises in Genesis, with the timer running under a painted landscape.
 
 images pp:
   Typography - Myrtlefield House - Daniel Young.webp | The letters Aa, Bb and Cc typed out in turn in dark green on a Mist blue background, set in ABC Arizona Flare.
