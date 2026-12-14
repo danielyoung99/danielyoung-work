@@ -191,6 +191,8 @@ h1 em{font-style:normal;color:var(--mute)}
   .gal[class*="v-"]{grid-template-columns:2fr 1fr !important}
   .gal[class*="v-"] .l{grid-column:1;grid-row:1;margin-top:0}
   .gal[class*="v-"] .p{grid-column:2;grid-row:1;margin-top:0}
+  /* phones: the 3:4 pictures stack, one to a row, at full width */
+  .pp,.row3{grid-template-columns:1fr}
   .pp .ph:nth-child(2),.row3 .ph:nth-child(n){margin-top:0}
   .pager{grid-template-columns:1fr;row-gap:2.25rem}
 }
