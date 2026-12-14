@@ -321,6 +321,7 @@ def flow_images(s, block, state, parts, first):
             parts.append(render_pair(state.pop('pending'), i))
         else:
             state['pending'] = i
+            state['pending_at'] = len(parts)
 
 
 def render_case(s, tpl, prev, nxt, section='work'):
@@ -343,7 +344,8 @@ def render_case(s, tpl, prev, nxt, section='work'):
         first = False
     if state.get('pending'):
         print('Note: %s.txt ends with one portrait image left on its own. Images go in rows of two portraits or one landscape, so add or remove a portrait.' % s['slug'])
-        parts.append('<div class="gal rv solo">%s</div>' % ph(state.pop('pending'), 'p'))
+        # keep a lone portrait where it was listed, so it never trails after the closing text or quote
+        parts.insert(state['pending_at'], '<div class="gal rv solo">%s</div>' % ph(state.pop('pending'), 'p'))
     client = ''
     madeat = ''
     rows = []

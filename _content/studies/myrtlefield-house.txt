@@ -29,6 +29,9 @@ images pp:
 images full:
   Bible Book Page - Myrtlefield House - Daniel Young.webp | Two hands holding a tablet showing a Myrtlefield House Bible study page, with a navy and cream cushion behind.
 
+images full:
+  Podcast Player - Myrtlefield House - Daniel Young.webp | A podcast player card for a study on God's promises in Genesis, with the timer running under a painted landscape.
+
 # Challenge
 
 The audience already knew Myrtlefield House, so the new identity had to feel like the same organisation, only clearer and more confident. It also had to work in very different places: a book spine, a podcast graphic, a phone and a tote bag.
@@ -45,6 +48,9 @@ images pp:
 images full:
   Tote Bag - Myrtlefield House - Daniel Young.webp | A person tying their trainers beside a brown Myrtlefield House tote bag that reads Deep in thoughtflow.
 
+images full:
+  Thoughtflow Reveal - Myrtlefield House - Daniel Young.webp | The word Thoughtflow set in white over a painted landscape with a hilltop tower.
+
 # Process
 
 We started with discovery work, then built the strategy into the guidelines: a vision (a world convinced that God still speaks today through the Bible), a mission, a motivation and five guiding principles.
@@ -60,6 +66,9 @@ images full:
 images pp:
   Presentation closeup - Myrtlefield House - Daniel Young.webp | Quoted words from David Gooding set in large type across a curved screen, with a hand reaching towards it.
   Presentation Prep - Myrtlefield House - Daniel Young.webp | A person sitting with a laptop, reading the Myrtlefield House website in a shared room.
+
+images full:
+  Where to Begin Page - Myrtlefield House - Daniel Young.webp | A laptop on an orange chair showing the Myrtlefield House Explore Teaching page.
 
 # Solution
 
@@ -84,11 +93,4 @@ The guidelines cover the logo and its four lockups, colour, type, textures, vide
 
 // Add any outcome you can stand behind: launch date, live website link, what the client said.
 
-images full:
-  Thoughtflow Reveal - Myrtlefield House - Daniel Young.webp | The word Thoughtflow set in white over a painted landscape with a hilltop tower.
-
-images full:
-  Where to Begin Page - Myrtlefield House - Daniel Young.webp | A laptop on an orange chair showing the Myrtlefield House Explore Teaching page.
-
-images full:
-  Podcast Player - Myrtlefield House - Daniel Young.webp | A podcast player card for a study on God's promises in Genesis, with the timer running under a painted landscape.
+> “It’s honestly a privilege to work with you guys, and the trio of Hope, Kezia and Daniel has been incredible. They are a great fit professionally, personally and even with our content. So well chosen!” | Josh Fitzhugh, Executive Director, Myrtlefield House

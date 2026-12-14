@@ -337,3 +337,8 @@ h1 em{font-style:normal;color:var(--mute)}
 }
 
 .quote .by{display:block;margin-top:1em;font-size:.45em;letter-spacing:.02em;opacity:.65}
+
+/* Hang the opening quote mark outside the text edge */
+.quote{hanging-punctuation:first last}
+@supports not (hanging-punctuation:first){.quote{text-indent:-.4em}}
+.quote .by{text-indent:0}
