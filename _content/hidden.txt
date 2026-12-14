@@ -4,3 +4,5 @@ notes
 // The "All work" page (/work/) and the Lab page (/lab/), with the links to them. Glean and Little Sip still show on the home page.
 work-list
 lab-list
+// The Visual / Reading switch on case studies and Lab write-ups. While hidden, pages show the visual view only.
+reading-view

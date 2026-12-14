@@ -42,7 +42,7 @@ def read(path):
 
 
 def is_hidden(name):
-    """True when _content/hidden.txt has a line that says just this name (notes, work-list, lab-list)"""
+    """True when _content/hidden.txt has a line that says just this name (notes, work-list, lab-list, reading-view)"""
     p = os.path.join(CONTENT, 'hidden.txt')
     if not os.path.exists(p):
         return False
@@ -364,7 +364,7 @@ def render_case(s, tpl, prev, nxt, section='work'):
     lead = [parts.pop(0)] if parts and ' bleed"' in parts[0] else []
     rail = [x.replace('class="gal rv', 'class="gal', 1) for x in parts
             if x.startswith('<figure class="gal') or x.startswith('<div class="gal')]
-    if rail:
+    if rail and not is_hidden('reading-view'):
         parts = ['<div class="cols">\n<div class="rail">\n%s\n</div>\n<div class="story">\n%s\n</div>\n</div>'
                  % ('\n'.join(rail), '\n'.join(parts))]
     parts = lead + parts
@@ -399,7 +399,8 @@ def fill_page(tpl, page_title, desc, url, h1, facts, body, pagernav, current, ba
                      ('{{H1}}', esc(h1)), ('{{FACTS}}', facts), ('{{BODY}}', body), ('{{PAGERNAV}}', pagernav),
                      ('{{CURRENT}}', current), ('{{BACKHREF}}', backhref), ('{{BACKLABEL}}', esc(backlabel))):
         out = out.replace(key, val)
-    if 'class="gal' not in body:  # no pictures on the page (privacy pages): no Visual / Reading switch
+    # no pictures on the page (privacy pages), or "reading-view" in hidden.txt: no Visual / Reading switch
+    if 'class="gal' not in body or is_hidden('reading-view'):
         out = re.sub(r'<!--vs-->.*?<!--/vs-->\n?', '', out, flags=re.S)
     out = out.replace('<!--vs-->', '').replace('<!--/vs-->', '')
     return out

@@ -19,11 +19,31 @@ Myrtlefield House produces books and other media from the teaching of David Good
 
 DHD took the brand from discovery through to a finished identity, a 57-page set of brand guidelines and a design for the new website.
 
+images full:
+  08-website.jpg | The Myrtlefield House website home page on a laptop, with a welcome heading above three painted cards for popular starting points.
+
+images pp:
+  02-portrait.jpg | A Myrtlefield House content card for the topic The Holy Spirit, over a painted dove.
+  19-cards.jpg | A row of Myrtlefield House content cards, with the Leviticus card in front.
+
+images full:
+  Bible Book Page - Myrtlefield House - Daniel Young.webp | Two hands holding a tablet showing a Myrtlefield House Bible study page, with a navy and cream cushion behind.
+
 # Challenge
 
 The audience already knew Myrtlefield House, so the new identity had to feel like the same organisation, only clearer and more confident. It also had to work in very different places: a book spine, a podcast graphic, a phone and a tote bag.
 
 The system also had to hold a lot at once: Bible text, David Gooding's own words, and a growing library of video and audio.
+
+images full:
+  04-phone.jpg | The Myrtlefield House newsletter on a phone, with the tree mark over a landscape painting.
+
+images pp:
+  Bookmark Animation - Myrtlefield House - Daniel Young.webp | A close-up of a bookmark icon filling in on a content card painted with the tabernacle.
+  21-pills.jpg | A column of rounded navigation labels in different colours: Study Notes, Bookshop, Topics, Articles, Podcasts, Bible Books, Ask David Gooding and Sermons.
+
+images full:
+  Tote Bag - Myrtlefield House - Daniel Young.webp | A person tying their trainers beside a brown Myrtlefield House tote bag that reads Deep in thoughtflow.
 
 # Process
 
@@ -37,12 +57,9 @@ images full:
 images full:
   Design Direction Presentation - Myrtlefield House - Daniel Young.webp | A group of people sitting and talking around a large screen in a bright, relaxed room.
 
-images v-d:
-  04-phone.jpg | The Myrtlefield House newsletter on a phone, with the tree mark over a landscape painting.
-  02-portrait.jpg | A Myrtlefield House content card for the topic The Holy Spirit, over a painted dove.
-
 images pp:
-  19-cards.jpg | A row of Myrtlefield House content cards, with the Leviticus card in front.
+  Presentation closeup - Myrtlefield House - Daniel Young.webp | Quoted words from David Gooding set in large type across a curved screen, with a hand reaching towards it.
+  Presentation Prep - Myrtlefield House - Daniel Young.webp | A person sitting with a laptop, reading the Myrtlefield House website in a shared room.
 
 # Solution
 
@@ -52,10 +69,7 @@ The palette is taken from the landscape and the page: Myrtle green, Mist blue, B
 
 images pp:
   Logo - Myrtlefield House - Daniel Young.webp | The tree mark draws in and the Myrtlefield House name appears over a painted sky and river.
-
-images pp:
   Logo Before and After - Myrtlefield House - Daniel Young.webp | A toggle switches between the old Myrtlefield House logo, a black tree on turquoise, and the new one over a painted river.
-  Bookmark Animation - Myrtlefield House - Daniel Young.webp | A close-up of a bookmark icon filling in on a content card painted with the tabernacle.
 
 images full:
   13-palette.jpg | The six brand colours, Myrtle, Mist, Brick, Slate, Paper and Gable, beside a painted landscape with colour points picked out.
@@ -64,31 +78,17 @@ images pp:
   Typography - Myrtlefield House - Daniel Young.webp | The letters Aa, Bb and Cc typed out in turn in dark green on a Mist blue background, set in ABC Arizona Flare.
   Typography Weights - Myrtlefield House - Daniel Young.webp | The weights of the typeface listed from Thin to Bold, with Regular, Medium and Bold in green.
 
-images pp:
-  Presentation closeup - Myrtlefield House - Daniel Young.webp | Quoted words from David Gooding set in large type across a curved screen, with a hand reaching towards it.
-  Presentation Prep - Myrtlefield House - Daniel Young.webp | A person sitting with a laptop, reading the Myrtlefield House website in a shared room.
-
-images full:
-  Thoughtflow Reveal - Myrtlefield House - Daniel Young.webp | The word Thoughtflow set in white over a painted landscape with a hilltop tower.
-
-images pp:
-  21-pills.jpg | A column of rounded navigation labels in different colours: Study Notes, Bookshop, Topics, Articles, Podcasts, Bible Books, Ask David Gooding and Sermons.
-  Podcast Player - Myrtlefield House - Daniel Young.webp | A podcast player card for a study on God's promises in Genesis, with the timer running under a painted landscape.
-
-images full:
-  Bible Book Page - Myrtlefield House - Daniel Young.webp | Two hands holding a tablet showing a Myrtlefield House Bible study page, with a navy and cream cushion behind.
-
-images full:
-  Where to Begin Page - Myrtlefield House - Daniel Young.webp | A laptop on an orange chair showing the Myrtlefield House Explore Teaching page.
-
-images full:
-  Tote Bag - Myrtlefield House - Daniel Young.webp | A person tying their trainers beside a brown Myrtlefield House tote bag that reads Deep in thoughtflow.
-
-images full:
-  08-website.jpg | The Myrtlefield House website home page on a laptop, with a welcome heading above three painted cards for popular starting points.
-
 # Results
 
 The guidelines cover the logo and its four lockups, colour, type, textures, video thumbnails and end screens, then show the system applied to the website, a mobile app, social posts, book spines, a podcast graphic and merchandise.
 
 // Add any outcome you can stand behind: launch date, live website link, what the client said.
+
+images full:
+  Thoughtflow Reveal - Myrtlefield House - Daniel Young.webp | The word Thoughtflow set in white over a painted landscape with a hilltop tower.
+
+images full:
+  Where to Begin Page - Myrtlefield House - Daniel Young.webp | A laptop on an orange chair showing the Myrtlefield House Explore Teaching page.
+
+images full:
+  Podcast Player - Myrtlefield House - Daniel Young.webp | A podcast player card for a study on God's promises in Genesis, with the timer running under a painted landscape.
