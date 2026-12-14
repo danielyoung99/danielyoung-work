@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+<style>rect{fill:#dfdfd8}path{fill:#0a0a0a}@media (prefers-color-scheme:dark){rect{fill:#121211}path{fill:#f1f1ec}}</style>
+<rect width="1000" height="1000" rx="200"/>
+<path transform="translate(200.6 820.0) scale(0.8258)" d="M311 -222V-377L150 -615Q121 -658 89 -698Q57 -738 20 -775H170Q184 -742 209.5 -701Q235 -660 281 -591L364 -472L443 -590Q474 -637 494 -669.5Q514 -702 527 -727Q540 -752 550 -775H705Q668 -737 636.5 -697Q605 -657 575 -615L411 -373V-222Q411 -166 413.5 -110Q416 -54 429 0H293Q306 -54 308.5 -110Q311 -166 311 -222Z"/>
+</svg>
