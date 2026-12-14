@@ -41,6 +41,8 @@ Open `_content/studies/<name>.txt`.
 
 Add `tint: #49603D` (any six-figure colour) to the details of a study and its page opens on that colour, with light text, then fades to the usual background once the Overview has scrolled past. The colour comes back at the closing quote, if the page has one. Pick a dark colour so the text stays readable. Delete the line to remove it.
 
+Add `hero: glyphic` for a large, centred, uppercase Faculty Glyphic headline that overlaps the opening picture.
+
 ## Change or add images
 
 Images live in `assets/img/case-studies/<name>/`. Use .jpg, .png or .webp.

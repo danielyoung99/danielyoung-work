@@ -1,5 +1,5 @@
 name: Myrtlefield House
-title: A new identity for a library of Bible teaching
+title: A library of Bible teaching
 description: Myrtlefield House: discovery, visual identity, brand guidelines and website design for a charity sharing David Gooding's Bible teaching, through DHD.
 fact: Client | Myrtlefield House
 fact: Through | DHD
@@ -9,6 +9,7 @@ navline: A new identity for a library of Bible teaching
 home: 02-portrait.jpg + 03-landscape.jpg
 
 tint: #49603D
+hero: glyphic
 
 ---
 

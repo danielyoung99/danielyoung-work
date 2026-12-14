@@ -138,7 +138,7 @@ def parse_study(slug, folder='studies'):
             if len(bits) != 3:
                 raise Problem('%s.txt: %s needs "link | small label | name".' % (slug, k))
             s[k] = bits
-        elif k in ('name', 'title', 'description', 'card', 'home', 'home-layout', 'image-folder', 'page-title', 'ai', 'navline', 'tint'):
+        elif k in ('name', 'title', 'description', 'card', 'home', 'home-layout', 'image-folder', 'page-title', 'ai', 'navline', 'tint', 'hero'):
             s[k] = v
         else:
             raise Problem('%s.txt: unknown detail "%s".' % (slug, k))
@@ -390,8 +390,17 @@ def render_case(s, tpl, prev, nxt, section='work'):
     if section == 'lab':
         return fill_page(tpl, page_title, desc, '/lab/%s/' % s['slug'], s['title'], facts, '\n'.join(parts),
                          pagernav.replace('aria-label="More work"', 'aria-label="More from the Lab"'), '', *(('/', 'Home') if is_hidden('lab-list') else ('/lab/', 'Lab')), ogimage=land_src(s) or '/assets/img/og.jpg', client=client, madeat=madeat)
-    return add_tint(s, fill_page(tpl, page_title, desc, '/work/%s/' % s['slug'], s['title'], facts, '\n'.join(parts),
-                     pagernav, ' aria-current="page"', '/#work', 'Work', navline=s.get('navline', ''), navname=plain(s['name']), ogimage=land_src(s) or '/assets/img/og.jpg', client=client, madeat=madeat))
+    return add_hero(s, add_tint(s, fill_page(tpl, page_title, desc, '/work/%s/' % s['slug'], s['title'], facts, '\n'.join(parts),
+                     pagernav, ' aria-current="page"', '/#work', 'Work', navline=s.get('navline', ''), navname=plain(s['name']), ogimage=land_src(s) or '/assets/img/og.jpg', client=client, madeat=madeat)))
+
+
+def add_hero(s, out):
+    """A study with "hero: glyphic" has a large uppercase Faculty Glyphic headline."""
+    if s.get('hero') != 'glyphic':
+        return out
+    links = ('<link rel="preload" href="/fonts/FacultyGlyphic.woff2" as="font" type="font/woff2" crossorigin>\n'
+             '<link rel="stylesheet" href="/assets/hero-glyphic.css?v=7">\n')
+    return out.replace('</head>', links + '</head>', 1)
 
 
 def add_tint(s, out):
