@@ -347,6 +347,6 @@ h1 em{font-style:normal;color:var(--mute)}
 
 /* phones: more air above and below the text blocks. Fact rows stay close to each other. */
 @media (max-width:760px){
-  .txt:not(.fact){margin-top:8rem;margin-bottom:8rem}
-  .txt.fact.last{margin-bottom:8rem}
+  .txt:not(.fact){margin-top:6rem;margin-bottom:6rem}
+  .txt.fact.last{margin-bottom:6rem}
 }
