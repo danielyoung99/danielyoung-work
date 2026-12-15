@@ -399,7 +399,7 @@ def add_hero(s, out):
     if s.get('hero') != 'glyphic':
         return out
     links = ('<link rel="preload" href="/fonts/FacultyGlyphic.woff2" as="font" type="font/woff2" crossorigin>\n'
-             '<link rel="stylesheet" href="/assets/hero-glyphic.css?v=10">\n')
+             '<link rel="stylesheet" href="/assets/hero-glyphic.css?v=11">\n')
     return out.replace('</head>', links + '</head>', 1)
 
 

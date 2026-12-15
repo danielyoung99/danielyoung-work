@@ -12,6 +12,5 @@ body .hero h1{
   font-family:"Faculty Glyphic","Timeless Serif",Georgia,serif;font-weight:400;text-transform:uppercase;
   font-size:clamp(2.5rem,8.2vw,8.25rem);line-height:.98;letter-spacing:-.01em;text-wrap:balance;
 }
-/* client above the headline, "Made at" below it: both small and quiet */
-body .hero .client,body .hero .madeat{margin:0;font-size:.8125rem;font-weight:400;line-height:1.4;color:var(--mute)}
-body .hero .madeat a{color:inherit;border-bottom-color:color-mix(in srgb,currentColor 40%,transparent)}
+/* client above the headline, "Made at" below it, with the same size, weight and colour as other case studies (case.css) */
+body .hero .client,body .hero .madeat{margin:0}
