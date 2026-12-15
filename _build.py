@@ -399,8 +399,12 @@ def add_hero(s, out):
     if s.get('hero') != 'glyphic':
         return out
     links = ('<link rel="preload" href="/fonts/FacultyGlyphic.woff2" as="font" type="font/woff2" crossorigin>\n'
-             '<link rel="stylesheet" href="/assets/hero-glyphic.css?v=11">\n')
-    return out.replace('</head>', links + '</head>', 1)
+             '<link rel="stylesheet" href="/assets/hero-glyphic.css?v=12">\n'
+             # hide the opening until the entrance starts; the timeout shows it anyway if the script never loads
+             "<script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!location.hash){var h=document.documentElement;"
+             "h.classList.add('intro');setTimeout(function(){h.classList.remove('intro')},4000)}</script>\n")
+    out = out.replace('</head>', links + '</head>', 1)
+    return out.replace('</body>', '<script src="/assets/hero-intro.js?v=1"></script>\n</body>', 1)
 
 
 def add_tint(s, out):
