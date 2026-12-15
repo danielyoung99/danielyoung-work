@@ -6,12 +6,11 @@
   if (!root.classList.contains('intro')) return;
   var h1 = document.querySelector('.hero h1');
   function show() { root.classList.remove('intro'); }
-  function settle() { document.dispatchEvent(new Event('intro-settle')); } // tint.js fades the colour out
-  if (!h1 || !h1.animate) { show(); return settle(); }
+  if (!h1 || !h1.animate) return show();
   var font = document.fonts ? document.fonts.load('1em "Faculty Glyphic"') : Promise.resolve();
   var wait = new Promise(function (done) { setTimeout(done, 800); });
   Promise.race([font, wait]).catch(function () {}).then(function () {
-    if (window.scrollY > 20) { show(); return settle(); }
+    if (window.scrollY > 20) return show();
     var r = h1.getBoundingClientRect();
     var down = Math.max(0, window.innerHeight / 2 - (r.top + r.height / 2));
     var at = function (y) { return 'translateY(' + y + 'px)'; };
@@ -33,6 +32,5 @@
     var top = document.querySelector('.top');
     if (top) top.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700, delay: 2100, fill: 'backwards' });
     show();
-    setTimeout(settle, 1150); // as the headline starts to move up
   });
 })();

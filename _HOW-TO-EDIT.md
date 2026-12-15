@@ -41,7 +41,7 @@ Open `_content/studies/<name>.txt`.
 
 Add `tint: #49603D` (any six-figure colour) to the details of a study and its page opens on that colour, with light text, then fades to the usual background once the Overview has scrolled past. The colour comes back at the closing quote, if the page has one. Pick a dark colour so the text stays readable. The light text is cream; add `tint-ink: #ffffff` to change it. Delete the line to remove it.
 
-Add `tint-top: off` to keep the usual background at the top of the page: the colour then shows only during the entrance and at the closing testimonial.
+Add `tint-top: off` to keep the usual background at the top of the page: the colour then shows only at the closing testimonial.
 
 Add `hero: glyphic` for a large, centred, uppercase Faculty Glyphic headline, with the client name above and "Made at" below. It drops the back link, and the headline animates in when the page opens.
 

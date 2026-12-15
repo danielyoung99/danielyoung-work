@@ -415,17 +415,17 @@ def add_hero(s, out):
              "<script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!location.hash){var h=document.documentElement;"
              "h.classList.add('intro');setTimeout(function(){h.classList.remove('intro')},4000)}</script>\n")
     out = out.replace('</head>', links + '</head>', 1)
-    return out.replace('</body>', '<script src="/assets/hero-intro.js?v=2"></script>\n</body>', 1)
+    return out.replace('</body>', '<script src="/assets/hero-intro.js?v=3"></script>\n</body>', 1)
 
 
 def add_tint(s, out):
     """A study with "tint:" opens on that colour, fading to the usual background after the Overview."""
     if not s.get('tint'):
         return out
-    out = out.replace('</head>', '<link rel="stylesheet" href="/assets/tint.css?v=11">\n</head>', 1)
+    out = out.replace('</head>', '<link rel="stylesheet" href="/assets/tint.css?v=12">\n</head>', 1)
     start = 'data-tint-top="off"' if s.get('tint-top') == 'off' else 'class="tint-on"'
     out = out.replace('<body>', '<body %s style="--tint:%s;--tint-ink:%s">' % (start, s['tint'], s.get('tint-ink', '#f3efe3')), 1)
-    return out.replace('</body>', '<script src="/assets/tint.js?v=8"></script>\n</body>', 1)
+    return out.replace('</body>', '<script src="/assets/tint.js?v=9"></script>\n</body>', 1)
 
 
 def fill_page(tpl, page_title, desc, url, h1, facts, body, pagernav, current, backhref, backlabel, navline='', navname='', ogimage='/assets/img/og.jpg', client='', madeat=''):
