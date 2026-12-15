@@ -20,6 +20,8 @@
     strip.setAttribute('aria-hidden', 'true');
     strip.style.backgroundColor = on ? tint : usual[dark && usual.length > 1 ? 1 : 0];
     body.appendChild(strip);
+    var header = document.querySelector('.top');
+    if (header) header.style.backgroundColor = strip.style.backgroundColor;
     bars.forEach(function (m) { document.head.appendChild(m); });
   }
   function check() {

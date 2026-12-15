@@ -411,9 +411,9 @@ def add_tint(s, out):
     """A study with "tint:" opens on that colour, fading to the usual background after the Overview."""
     if not s.get('tint'):
         return out
-    out = out.replace('</head>', '<link rel="stylesheet" href="/assets/tint.css?v=9">\n</head>', 1)
+    out = out.replace('</head>', '<link rel="stylesheet" href="/assets/tint.css?v=10">\n</head>', 1)
     out = out.replace('<body>', '<body class="tint-on" style="--tint:%s;--tint-ink:%s">' % (s['tint'], s.get('tint-ink', '#f3efe3')), 1)
-    return out.replace('</body>', '<script src="/assets/tint.js?v=6"></script>\n</body>', 1)
+    return out.replace('</body>', '<script src="/assets/tint.js?v=7"></script>\n</body>', 1)
 
 
 def fill_page(tpl, page_title, desc, url, h1, facts, body, pagernav, current, backhref, backlabel, navline='', navname='', ogimage='/assets/img/og.jpg', client='', madeat=''):
