@@ -28,7 +28,9 @@
 <link rel="stylesheet" href="/assets/tint.css?v=12">
 <link rel="preload" href="/fonts/FacultyGlyphic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/hero-glyphic.css?v=12">
-<script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!location.hash){var h=document.documentElement;h.classList.add('intro');setTimeout(function(){h.classList.remove('intro')},4000)}</script>
+<script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!location.hash){var h=document.documentElement;h.classList.add('intro');setTimeout(function(){h.classList.remove('intro','from-explore')},4000)}</script>
+<style>html.from-explore body::before{content:"";position:fixed;z-index:40;left:var(--gx);top:var(--gy);width:var(--gw);height:var(--gh);background:var(--gi) center/cover no-repeat}</style>
+<script>(function(){try{var g=JSON.parse(sessionStorage.getItem('dy-go'));sessionStorage.removeItem('dy-go');var h=document.documentElement;if(!g||g.path!==location.pathname||Date.now()-g.t>15000||!h.classList.contains('intro'))return;window.dyGo=g;['x','y','w','h'].forEach(function(k){h.style.setProperty('--g'+k,g[k]+'px')});h.style.setProperty('--gi','url("'+g.src+'")');h.classList.add('from-explore')}catch(e){}})()</script>
 </head>
 <body class="tint-on" style="--tint:#01141D;--tint-ink:#ffffff">
 <a class="skip" href="#main">Skip to content</a>
@@ -94,6 +96,6 @@
 })();
 </script>
 <script src="/assets/tint.js?v=9"></script>
-<script src="/assets/hero-intro.js?v=5"></script>
+<script src="/assets/hero-intro.js?v=6"></script>
 </body>
 </html>

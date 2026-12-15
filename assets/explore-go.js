@@ -1,17 +1,16 @@
-/* Page transition from the Explore grid: the picture you click moves to the middle, flicks quickly through the case
-   study's pictures (each in its own shape), rests on the last one and fades it away. The case study then opens on a
-   clear screen and hero-intro.js brings in the headline on its own. */
+/* Page transition from the Explore grid: the picture you click moves to the middle and the rest of that project's
+   pictures gather underneath it. The case study then opens and hero-intro.js deals them down into place. */
 (function () {
   var grid = document.querySelector('.mosaic');
   if (!grid || !window.fetch || !document.body.animate) return;
   var still = window.matchMedia('(prefers-reduced-motion:reduce)');
-  var FLICK = 100, MOVE = 550, REST = 600, FADE = 450, CLEAR = 150, running = null;
+  var still = window.matchMedia('(prefers-reduced-motion:reduce)');
+  var MOVE = 600, running = null;
 
   function srcOf(tile) {
     var v = tile.querySelector('video'), i = tile.querySelector('img');
     return v ? v.poster : i ? (i.currentSrc || i.src) : '';
   }
-  function load(src) { var i = new Image(); i.src = src; return i; }
   function wait(ms) { return new Promise(function (done) { setTimeout(done, ms); }); }
 
   function clear() {
@@ -39,66 +38,57 @@
       var w = Math.min(vw * (vw < 700 ? 0.88 : 0.6), vh * 0.66 * ratio), h = w / ratio;
       return { x: (vw - w) / 2, y: (vh - h) / 2, w: w, h: h };
     }
-    var to = fit(from.width / from.height), w = to.w, h = to.h;
-    function frame(img) {
-      var box = fit(img.naturalWidth / img.naturalHeight);
-      pic.style.left = box.x + 'px'; pic.style.top = box.y + 'px';
-      pic.style.width = box.w + 'px'; pic.style.height = box.h + 'px';
-      pic.src = img.src;
-    }
+    function px(b) { return { left: b.x + 'px', top: b.y + 'px', width: b.w + 'px', height: b.h + 'px' }; }
+    var to = fit(from.width / from.height);
 
-    var back = document.createElement('div'), pic = document.createElement('img');
-    back.className = pic.className = 'go-layer';
+    var back = document.createElement('div');
+    back.className = 'go-layer';
     back.style.cssText = 'position:fixed;inset:0;z-index:100;background:var(--bg);transition:background-color .5s ease';
-    pic.alt = '';
-    pic.src = first;
-    pic.style.cssText = 'position:fixed;z-index:101;object-fit:cover;max-width:none;left:' + to.x + 'px;top:' + to.y + 'px;width:' + w + 'px;height:' + h + 'px';
     document.body.appendChild(back);
-    document.body.appendChild(pic);
     document.documentElement.style.overflow = 'hidden';
     back.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 350, easing: 'ease' });
-    pic.animate([
-      { left: from.left + 'px', top: from.top + 'px', width: from.width + 'px', height: from.height + 'px' },
-      { left: to.x + 'px', top: to.y + 'px', width: w + 'px', height: h + 'px' }
-    ], { duration: MOVE, easing: 'cubic-bezier(.7,0,.2,1)' });
 
-    var others = [].filter.call(grid.querySelectorAll('.tile'), function (t) { return t !== tile && t.pathname === path; })
-      .map(srcOf).filter(Boolean).map(load);
+    // a copy of a tile's picture that flies from the grid to the middle
+    function fly(src, rect, box, z, delay) {
+      var pic = document.createElement('img');
+      pic.className = 'go-layer';
+      pic.alt = '';
+      pic.src = src;
+      pic.style.cssText = 'position:fixed;object-fit:cover;max-width:none;z-index:' + z;
+      Object.assign(pic.style, px(box));
+      document.body.appendChild(pic);
+      pic.animate([px({ x: rect.left, y: rect.top, w: rect.width, h: rect.height }), px(box)],
+        { duration: MOVE, delay: delay, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'backwards' });
+    }
+    // gather up the project's other pictures: each ends up hidden under the one that was clicked
+    var n = 0;
+    [].forEach.call(grid.querySelectorAll('.tile'), function (t) {
+      if (t === tile || t.pathname !== path) return;
+      var r = t.getBoundingClientRect(), src = srcOf(t);
+      if (!src) return;
+      if (r.bottom < 0 || r.top > vh) { new Image().src = src; return; }
+      var s = Math.min(to.w / r.width, to.h / r.height), w = r.width * s, h = r.height * s;
+      fly(src, r, { x: (vw - w) / 2, y: (vh - h) / 2, w: w, h: h }, 101, Math.min(n++, 6) * 30);
+    });
+    fly(first, from, to, 102, 0);
 
-    // read the case study page for its opening picture (the last frame) and its opening colour
+    // read the case study page first, so it is ready and so we know its opening colour
     var page = fetch(href).then(function (r) { return r.text(); }).then(function (html) {
       var doc = new DOMParser().parseFromString(html, 'text/html');
       if (!doc.querySelector('link[href*="hero-glyphic"]')) return null;
-      var m = doc.querySelector('.gal.bleed video, .gal.bleed img');
-      var src = m && (m.getAttribute('poster') || m.getAttribute('src'));
       var tinted = doc.body.classList.contains('tint-on') && doc.body.style.getPropertyValue('--tint');
-      return src ? { src: new URL(src, href).href, tint: tinted || '' } : null;
+      return { tint: tinted || '' };
     }).catch(function () { return null; });
 
-    Promise.all([wait(MOVE), Promise.race([page, wait(1500)])]).then(function (r) {
-      var info = r[1], last = info ? load(info.src) : null, k = 0;
+    Promise.all([wait(MOVE + 250), Promise.race([page, wait(2000)])]).then(function (r) {
+      var info = r[1];
       if (run.cancelled) return;
-      if (info && info.tint) back.style.backgroundColor = info.tint;
-      (function flick() {
-        if (run.cancelled) return;
-        while (k < others.length && !(others[k].complete && others[k].naturalWidth)) k++; // skip any still loading
-        if (k < others.length) {
-          frame(others[k++]);
-          return setTimeout(flick, FLICK);
-        }
-        if (!info) { window.location.href = href; return; }
-        (last.decode ? last.decode() : Promise.resolve()).catch(function () {}).then(function () {
-          if (run.cancelled) return;
-          frame(last);
-          // rest on the last picture, then let it go, so the headline arrives on its own
-          wait(REST).then(function () {
-            if (run.cancelled) return;
-            pic.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.94)' }],
-              { duration: FADE, easing: 'cubic-bezier(.4,0,.6,1)', fill: 'forwards' });
-            setTimeout(function () { if (!run.cancelled) window.location.href = href; }, FADE + CLEAR);
-          });
-        });
-      })();
+      if (!info) { window.location.href = href; return; }
+      if (info.tint) back.style.backgroundColor = info.tint;
+      try {
+        sessionStorage.setItem('dy-go', JSON.stringify({ path: path, src: first, x: to.x, y: to.y, w: to.w, h: to.h, t: Date.now() }));
+      } catch (err) {}
+      window.location.href = href;
     });
   });
 })();
