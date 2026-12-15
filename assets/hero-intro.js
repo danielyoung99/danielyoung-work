@@ -20,6 +20,17 @@
       { opacity: 1, transform: at(down), offset: 0.5, easing: 'cubic-bezier(.75,0,.2,1)' },
       { opacity: 1, transform: at(0) }
     ], { duration: 2300, fill: 'backwards' });
+    var cover = document.createElement('div');
+    cover.className = 'intro-cover';
+    cover.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(cover);
+    var full = window.innerHeight + 'px';
+    var hero = h1.parentNode.getBoundingClientRect().bottom + 'px';
+    cover.animate([
+      { height: full },
+      { height: full, offset: 0.5, easing: 'cubic-bezier(.75,0,.2,1)' },
+      { height: hero }
+    ], { duration: 2300, fill: 'forwards' }).onfinish = function () { cover.remove(); };
     function follow(selector, delay, rise) {
       var el = document.querySelector(selector);
       if (!el) return;

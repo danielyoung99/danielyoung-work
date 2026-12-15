@@ -1,19 +1,23 @@
-/* Coloured opening on a case study (study file: "tint: #49603D"). The page starts in that colour and fades
-   to the usual background once the first text section (Overview) has scrolled past. See tint.js. */
+/* Coloured opening and ending on a case study (study file: "tint: #49603D"). The hero is a solid block of that
+   colour, with the usual background after the opening picture. The whole page fades to the colour at the closing
+   testimonial. See tint.js. */
 @property --bg{syntax:"<color>";inherits:true;initial-value:#dfdfd8}
 @property --ink{syntax:"<color>";inherits:true;initial-value:#0a0a0a}
 @property --mute{syntax:"<color>";inherits:true;initial-value:#74746d}
 @property --block{syntax:"<color>";inherits:true;initial-value:#d5d5cd}
 
-body.tint-on{
+/* the colour set: the hero always, the header while it sits over the opening, the whole page at the end */
+body.tint-on,body .hero,body.on-hero .top,body.on-hero .tint-strip{
   --bg:var(--tint);
   --ink:#f3efe3;
   --mute:color-mix(in srgb,#f3efe3 76%,var(--tint));
   --block:color-mix(in srgb,#000 14%,var(--tint));
 }
+body .hero{background:var(--tint);color:var(--ink);margin-left:calc(-1 * var(--gut));margin-right:calc(-1 * var(--gut));padding-left:var(--gut);padding-right:var(--gut)}
+
 /* iPhone Safari takes its status bar colour from what sits at the top of the screen, and can hang on to the
    colour it first saw. These give it real backgrounds to read; tint.js re-adds the strip after each change. */
-body.tint-ready .mk-bar,body.tint-on .mk-bar{background-color:var(--bg)}
+body.tint-ready .mk-bar,body.tint-on .mk-bar,body.on-hero .mk-bar{background-color:var(--bg)}
 .tint-strip{position:fixed;top:0;left:0;right:0;height:6px;z-index:31;background-color:var(--bg);pointer-events:none}
 
 /* added after the first check, so a page reloaded half way down doesn't flash through the fade */
