@@ -1,10 +1,11 @@
 /* Page transition from the Explore grid: the picture you click moves to the middle, flicks quickly through the case
-   study's pictures, then the case study opens and hero-intro.js brings in the headline. */
+   study's pictures (each in its own shape), rests on the last one and fades it away. The case study then opens on a
+   clear screen and hero-intro.js brings in the headline on its own. */
 (function () {
   var grid = document.querySelector('.mosaic');
   if (!grid || !window.fetch || !document.body.animate) return;
   var still = window.matchMedia('(prefers-reduced-motion:reduce)');
-  var FLICK = 100, MOVE = 550, running = null;
+  var FLICK = 100, MOVE = 550, REST = 600, FADE = 450, CLEAR = 150, running = null;
 
   function srcOf(tile) {
     var v = tile.querySelector('video'), i = tile.querySelector('img');
@@ -33,9 +34,18 @@
     var href = tile.href, path = tile.pathname;
 
     var from = tile.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight;
-    var ratio = from.width / from.height;
-    var w = Math.min(vw * (vw < 700 ? 0.88 : 0.56), vh * 0.66 * ratio), h = w / ratio;
-    var to = { x: (vw - w) / 2, y: (vh - h) / 2, w: w, h: h };
+    // the largest size, centred, that fits the middle of the screen without changing the picture's shape
+    function fit(ratio) {
+      var w = Math.min(vw * (vw < 700 ? 0.88 : 0.6), vh * 0.66 * ratio), h = w / ratio;
+      return { x: (vw - w) / 2, y: (vh - h) / 2, w: w, h: h };
+    }
+    var to = fit(from.width / from.height), w = to.w, h = to.h;
+    function frame(img) {
+      var box = fit(img.naturalWidth / img.naturalHeight);
+      pic.style.left = box.x + 'px'; pic.style.top = box.y + 'px';
+      pic.style.width = box.w + 'px'; pic.style.height = box.h + 'px';
+      pic.src = img.src;
+    }
 
     var back = document.createElement('div'), pic = document.createElement('img');
     back.className = pic.className = 'go-layer';
@@ -73,17 +83,20 @@
         if (run.cancelled) return;
         while (k < others.length && !(others[k].complete && others[k].naturalWidth)) k++; // skip any still loading
         if (k < others.length) {
-          pic.src = others[k++].src;
+          frame(others[k++]);
           return setTimeout(flick, FLICK);
         }
         if (!info) { window.location.href = href; return; }
         (last.decode ? last.decode() : Promise.resolve()).catch(function () {}).then(function () {
           if (run.cancelled) return;
-          pic.src = info.src;
-          try {
-            sessionStorage.setItem('dy-go', JSON.stringify({ path: path, src: info.src, x: to.x, y: to.y, w: w, h: h, t: Date.now() }));
-          } catch (err) {}
-          setTimeout(function () { window.location.href = href; }, 180);
+          frame(last);
+          // rest on the last picture, then let it go, so the headline arrives on its own
+          wait(REST).then(function () {
+            if (run.cancelled) return;
+            pic.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.94)' }],
+              { duration: FADE, easing: 'cubic-bezier(.4,0,.6,1)', fill: 'forwards' });
+            setTimeout(function () { if (!run.cancelled) window.location.href = href; }, FADE + CLEAR);
+          });
         });
       })();
     });
