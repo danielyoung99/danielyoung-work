@@ -37,8 +37,9 @@
     show();
   });
 
-  // The project's pictures are piled in the middle of the screen, the clicked one on top and the opening picture at the
-  // bottom. Deal them down into their places in the case study, top of the pile first, then bring in the words.
+  // The clicked picture is in the middle of the screen with the project's other pictures piled under it, the opening
+  // picture at the bottom. Deal the pile off the top, down into the case study's places: the clicked picture first,
+  // then the last picture of the set back up to the opening picture, so the page fills from the bottom to the top.
   // The pile is made of fixed copies moved by transform alone; the real pictures are shown once they have landed.
   function deal() {
     var vw = root.clientWidth, vh = window.innerHeight;
