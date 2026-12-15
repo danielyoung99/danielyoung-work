@@ -336,7 +336,15 @@ def render_case(s, tpl, prev, nxt, section='work'):
             parts.append('<section class="txt rv"><h2>%s</h2><div>%s</div></section>' % (esc(b['heading']), body))
         elif b['type'] == 'quote':
             q, _, by = b['text'].partition(' | ')
-            by = '<span class="by">%s</span>' % esc(by) if by else ''
+            by, _, face = by.partition(' | ')
+            if face:  # "| photo.jpg": a small headshot from the study's image folder
+                rel = 'assets/img/case-studies/%s/%s' % (s['slug'], face.strip())
+                if not os.path.exists(os.path.join(ROOT, rel)):
+                    raise Problem('%s.txt: cannot find the headshot %s' % (s['slug'], rel))
+                face = '<img class="face" src="/%s" width="112" height="112" loading="lazy" alt="">' % esc(rel, True)
+            name, _, title = by.partition(', ')
+            who = '<span class="who"><span>%s</span><span>%s</span></span>' % (esc(name), esc(title)) if title else esc(by)
+            by = '<span class="by">%s%s</span>' % (face, who) if by else ''
             parts.append('<p class="quote rv">%s%s</p>' % (esc(q), by))
         else:
             if section == 'work':
@@ -390,8 +398,11 @@ def render_case(s, tpl, prev, nxt, section='work'):
     if section == 'lab':
         return fill_page(tpl, page_title, desc, '/lab/%s/' % s['slug'], s['title'], facts, '\n'.join(parts),
                          pagernav.replace('aria-label="More work"', 'aria-label="More from the Lab"'), '', *(('/', 'Home') if is_hidden('lab-list') else ('/lab/', 'Lab')), ogimage=land_src(s) or '/assets/img/og.jpg', client=client, madeat=madeat)
-    return add_hero(s, add_tint(s, fill_page(tpl, page_title, desc, '/work/%s/' % s['slug'], s['title'], facts, '\n'.join(parts),
+    out = add_hero(s, add_tint(s, fill_page(tpl, page_title, desc, '/work/%s/' % s['slug'], s['title'], facts, '\n'.join(parts),
                      pagernav, ' aria-current="page"', '/#work', 'Work', navline=s.get('navline', ''), navname=plain(s['name']), ogimage=land_src(s) or '/assets/img/og.jpg', client=client, madeat=madeat)))
+    if 'class="face"' in out or 'class="who"' in out:
+        out = out.replace('</head>', '<link rel="stylesheet" href="/assets/quote.css?v=2">\n</head>', 1)
+    return out
 
 
 def add_hero(s, out):

@@ -1,0 +1,6 @@
+/* Testimonial byline: name over title, with an optional small round headshot to the left
+   (add "| photo.jpg" after the name in the study file). */
+.quote .by:has(.who){display:flex;align-items:center;gap:.75rem;text-align:left}
+main > .quote:last-child .by:has(.who){justify-content:center}
+.quote .by .who,.quote .by .who span{display:block;line-height:1.35}
+.quote .by .face{flex:none;width:2rem;height:2rem;border-radius:50%;object-fit:cover}
