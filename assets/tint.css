@@ -17,7 +17,8 @@ body.tint-ready .mk-bar,body.tint-on .mk-bar{background-color:var(--bg)}
 .tint-strip{position:fixed;top:0;left:0;right:0;height:6px;z-index:31;background-color:var(--bg);pointer-events:none}
 
 /* added after the first check, so a page reloaded half way down doesn't flash through the fade */
-body.tint-ready{transition:--bg .3s ease,--ink .3s ease,--mute .3s ease,--block .3s ease}
+/* .1s linear matches how quickly iPhone Safari recolours its status bar (measured from a screen recording) */
+body.tint-ready{transition:--bg .1s linear,--ink .1s linear,--mute .1s linear,--block .1s linear}
 @media (prefers-reduced-motion:reduce){body.tint-ready{transition:none}}
 
 /* The closing testimonial gets a screen to itself, centred and larger, so it reads apart from the Results. */
