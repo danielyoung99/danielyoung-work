@@ -1,7 +1,7 @@
 name: Belfast Healthy Cities
 title: Built to spark change
 navline: Built to spark change
-tint: #404E4A
+tint: #01141D
 tint-ink: #ffffff
 hero: glyphic
 description: Brand identity work for Belfast Healthy Cities: logo, colour and the identity in use.
