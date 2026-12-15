@@ -9,6 +9,7 @@ navline: A new identity for a library of Bible teaching
 home: 02-portrait.jpg + 03-landscape.jpg
 
 tint: #49603D
+tint-top: off
 hero: glyphic
 
 ---

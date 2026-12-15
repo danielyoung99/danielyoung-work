@@ -5,7 +5,7 @@
 @property --mute{syntax:"<color>";inherits:true;initial-value:#74746d}
 @property --block{syntax:"<color>";inherits:true;initial-value:#d5d5cd}
 
-body.tint-on{
+body.tint-on,html.intro body[data-tint-top="off"]{
   --bg:var(--tint);
   --ink:var(--tint-ink,#f3efe3);
   --mute:color-mix(in srgb,var(--tint-ink,#f3efe3) 76%,var(--tint));
@@ -21,7 +21,8 @@ body.tint-ready .mk-bar,body.tint-on .mk-bar{background-color:var(--bg)}
 /* added after the first check, so a page reloaded half way down doesn't flash through the fade */
 /* .1s linear matches how quickly iPhone Safari recolours its status bar (measured from a screen recording) */
 body.tint-ready{transition:--bg .1s linear,--ink .1s linear,--mute .1s linear,--block .1s linear}
-@media (prefers-reduced-motion:reduce){body.tint-ready{transition:none}}
+body.tint-ready.tint-settling{transition:--bg .8s ease,--ink .8s ease,--mute .8s ease,--block .8s ease}
+@media (prefers-reduced-motion:reduce){body.tint-ready,body.tint-ready.tint-settling{transition:none}}
 
 /* The closing testimonial gets a screen to itself, centred and larger, so it reads apart from the Results. */
 main > .quote:last-child{

@@ -5,6 +5,9 @@
   var body = document.body;
   var mark = document.querySelector('main .txt:not(.fact)');
   if (!mark) return;
+  // "tint-top: off": the colour is only there for the entrance and the closing testimonial
+  var plainTop = body.getAttribute('data-tint-top') === 'off';
+  var entering = plainTop && document.documentElement.classList.contains('intro');
   var quotes = document.querySelectorAll('main .quote');
   var end = quotes[quotes.length - 1];
   var bars = [].slice.call(document.querySelectorAll('meta[name="theme-color"]'));
@@ -27,17 +30,29 @@
   function check() {
     queued = false;
     var h = window.innerHeight;
-    var on = mark.getBoundingClientRect().bottom > h * 0.5 || (!!end && end.getBoundingClientRect().top < h * 0.3);
+    var top = plainTop ? entering : mark.getBoundingClientRect().bottom > h * 0.5;
+    var on = top || (!!end && end.getBoundingClientRect().top < h * 0.3);
     body.classList.toggle('tint-on', on);
     bars.forEach(function (m, i) { m.content = on ? tint : usual[i]; });
     if (on !== was) {
       was = on;
-      refresh(on);
+      // during the slower fade out of the entrance, move the status bar half way through
+      if (body.classList.contains('tint-settling')) setTimeout(function () { refresh(was); }, 350);
+      else refresh(on);
     }
   }
   function queue() {
     if (!queued) { queued = true; window.requestAnimationFrame(check); }
   }
+  function settle() {
+    if (!entering) return;
+    entering = false;
+    body.classList.add('tint-settling');
+    check();
+    setTimeout(function () { body.classList.remove('tint-settling'); }, 900);
+  }
+  document.addEventListener('intro-settle', settle);
+  if (entering) setTimeout(settle, 5000); // in case the entrance never reports
   window.addEventListener('scroll', queue, { passive: true });
   window.addEventListener('resize', queue);
   window.addEventListener('load', queue);
