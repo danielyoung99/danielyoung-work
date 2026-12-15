@@ -1,40 +1,17 @@
-/* Big opening headline in uppercase Faculty Glyphic (study file: "hero: glyphic"). */
+/* Opening for a study with "hero: glyphic": a back button, a large centred uppercase Faculty Glyphic headline,
+   then the client and "Made at" on one ruled line that sits just above the opening picture. */
 @font-face{font-family:"Faculty Glyphic";src:url(/fonts/FacultyGlyphic.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
-body .hero{min-height:clamp(26rem,calc(100svh - 14rem),56rem)}
+
+body .hero{
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+  max-width:none;min-height:0;padding:clamp(3.5rem,8vw,7rem) 0 clamp(3rem,7vw,5.5rem);
+}
+body .hero .back{display:none}
 body .hero h1{
-  font-family:"Faculty Glyphic","Timeless Serif",Georgia,serif;
-  font-weight:400;
-  text-transform:uppercase;
-  font-size:clamp(2.5rem,8.2vw,8.25rem);
-  line-height:.98;
-  letter-spacing:-.01em;
-  max-width:11.5em;
-  text-wrap:balance;
+  margin:clamp(1.25rem,2.5vw,2rem) 0;max-width:11.5em;
+  font-family:"Faculty Glyphic","Timeless Serif",Georgia,serif;font-weight:400;text-transform:uppercase;
+  font-size:clamp(2.5rem,8.2vw,8.25rem);line-height:.98;letter-spacing:-.01em;text-wrap:balance;
 }
-
-/* The headline runs down over the opening picture: its last line sits on the image. "Made at" moves above it. */
-body .hero{position:relative;z-index:1;padding-bottom:0;pointer-events:none}
-body .hero a{pointer-events:auto}
-body .hero .madeat{order:1;margin-top:.5rem}
-body .hero .client{order:1}
-body .hero h1{order:2;margin-top:clamp(1rem,2.4vw,2rem);margin-bottom:-.62em}
-/* a subtle black fade at the top of the picture, to hold the letters that sit over the light wall */
-body .gal.bleed .ph{position:relative}
-body .gal.bleed .ph::after{content:"";position:absolute;inset:0 0 55% 0;pointer-events:none;
-  background:linear-gradient(to bottom,rgba(0,0,0,.45),rgba(0,0,0,.22) 45%,transparent)}
-
-/* centred headline, client and "Made at"; the back link stays top left */
-body .hero{align-items:center;text-align:center;max-width:none}
-body .hero .back{align-self:flex-start}
-
-/* less empty space above the headline: the hero is only as tall as its contents, so more of the picture shows */
-body .hero{min-height:0;padding-top:clamp(1rem,2.5vw,2rem)}
-body .hero .back{margin-bottom:clamp(1.5rem,4vw,3.5rem)}
-body .hero .client{margin-top:0}
-
-/* phones: give the headline more room */
-@media (max-width:760px){
-  body .hero{padding-top:1.25rem}
-  body .hero .back{margin-bottom:5rem}
-  body .hero h1{margin-top:2rem}
-}
+/* client above the headline, "Made at" below it: both small and quiet */
+body .hero .client,body .hero .madeat{margin:0;font-size:.8125rem;font-weight:400;line-height:1.4;color:var(--mute)}
+body .hero .madeat a{color:inherit;border-bottom-color:color-mix(in srgb,currentColor 40%,transparent)}
