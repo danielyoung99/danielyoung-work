@@ -15,11 +15,5 @@ body .hero h1{
 /* client above the headline, "Made at" below it, with the same size, weight and colour as other case studies (case.css) */
 body .hero .client,body .hero .madeat{margin:0}
 
-/* entrance: see hero-intro.js */
-html.intro body{background:var(--tint)}
-.intro-cover{position:fixed;top:0;left:0;right:0;z-index:0;background:var(--tint);pointer-events:none}
-body .hero{position:relative;z-index:1}
-body .gal.bleed{position:relative;z-index:1}
-
 /* held back until hero-intro.js starts the entrance */
 html.intro .top,html.intro .hero > *,html.intro .gal.bleed{opacity:0}

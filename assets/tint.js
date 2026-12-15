@@ -1,10 +1,10 @@
-/* Coloured opening and ending: see tint.css. The header takes the colour while it is over the hero or the opening
-   picture. The whole page takes it once the closing testimonial is well on screen, and keeps it to the end. */
+/* Coloured opening: see tint.css. Colour stays until the bottom of the first text section is above the
+   middle of the screen, and comes back on the way up. It also returns once the closing testimonial is well on
+   screen, and stays to the end of the page. */
 (function () {
   var body = document.body;
-  var opening = document.querySelector('main > .gal.bleed') || document.querySelector('main .hero');
-  var header = document.querySelector('.top');
-  if (!opening || !header) return;
+  var mark = document.querySelector('main .txt:not(.fact)');
+  if (!mark) return;
   var quotes = document.querySelectorAll('main .quote');
   var end = quotes[quotes.length - 1];
   var bars = [].slice.call(document.querySelectorAll('meta[name="theme-color"]'));
@@ -22,14 +22,12 @@
   }
   function check() {
     queued = false;
-    var over = opening.getBoundingClientRect().bottom > header.offsetHeight;
-    var on = !!end && end.getBoundingClientRect().top < window.innerHeight * 0.3;
-    body.classList.toggle('on-hero', over);
+    var h = window.innerHeight;
+    var on = mark.getBoundingClientRect().bottom > h * 0.5 || (!!end && end.getBoundingClientRect().top < h * 0.3);
     body.classList.toggle('tint-on', on);
-    bars.forEach(function (m, i) { m.content = over || on ? tint : usual[i]; });
-    var state = over + ' ' + on;
-    if (state !== was) {
-      was = state;
+    bars.forEach(function (m, i) { m.content = on ? tint : usual[i]; });
+    if (on !== was) {
+      was = on;
       clearTimeout(timer);
       timer = setTimeout(refresh, 750);
     }

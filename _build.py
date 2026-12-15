@@ -399,21 +399,21 @@ def add_hero(s, out):
     if s.get('hero') != 'glyphic':
         return out
     links = ('<link rel="preload" href="/fonts/FacultyGlyphic.woff2" as="font" type="font/woff2" crossorigin>\n'
-             '<link rel="stylesheet" href="/assets/hero-glyphic.css?v=13">\n'
+             '<link rel="stylesheet" href="/assets/hero-glyphic.css?v=12">\n'
              # hide the opening until the entrance starts; the timeout shows it anyway if the script never loads
              "<script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!location.hash){var h=document.documentElement;"
              "h.classList.add('intro');setTimeout(function(){h.classList.remove('intro')},4000)}</script>\n")
     out = out.replace('</head>', links + '</head>', 1)
-    return out.replace('</body>', '<script src="/assets/hero-intro.js?v=2"></script>\n</body>', 1)
+    return out.replace('</body>', '<script src="/assets/hero-intro.js?v=1"></script>\n</body>', 1)
 
 
 def add_tint(s, out):
     """A study with "tint:" opens on that colour, fading to the usual background after the Overview."""
     if not s.get('tint'):
         return out
-    out = out.replace('</head>', '<link rel="stylesheet" href="/assets/tint.css?v=6">\n</head>', 1)
-    out = out.replace('<body>', '<body class="on-hero" style="--tint:%s">' % s['tint'], 1)
-    return out.replace('</body>', '<script src="/assets/tint.js?v=5"></script>\n</body>', 1)
+    out = out.replace('</head>', '<link rel="stylesheet" href="/assets/tint.css?v=4">\n</head>', 1)
+    out = out.replace('<body>', '<body class="tint-on" style="--tint:%s">' % s['tint'], 1)
+    return out.replace('</body>', '<script src="/assets/tint.js?v=4"></script>\n</body>', 1)
 
 
 def fill_page(tpl, page_title, desc, url, h1, facts, body, pagernav, current, backhref, backlabel, navline='', navname='', ogimage='/assets/img/og.jpg', client='', madeat=''):
