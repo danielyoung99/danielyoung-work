@@ -4,9 +4,10 @@
 (function () {
   var root = document.documentElement;
   var go = window.dyGo; // set when arriving from the Explore grid (see explore-go.js)
-  if (!root.classList.contains('intro')) return root.classList.remove('from-explore');
+  function seed() { var s = document.getElementById('go-seed'); if (s) s.remove(); } // the picture drawn from the first frame
+  if (!root.classList.contains('intro')) return seed();
   var h1 = document.querySelector('.hero h1');
-  function show() { root.classList.remove('intro'); if (!go) root.classList.remove('from-explore'); }
+  function show() { root.classList.remove('intro'); if (!go) seed(); }
   function drop() { go = null; show(); }
   if (!h1 || !h1.animate) return drop();
   var font = document.fonts ? document.fonts.load('1em "Faculty Glyphic"') : Promise.resolve();
@@ -40,9 +41,10 @@
   // The clicked picture is in the middle of the screen with the project's other pictures piled under it, the opening
   // picture at the bottom. Deal the pile off the top, down into the case study's places: the clicked picture first,
   // then the last picture of the set back up to the opening picture, so the page fills from the bottom to the top.
-  // The pile is made of fixed copies moved by transform alone; the real pictures are shown once they have landed.
+  // The pile is made of fixed copies moved by transform alone. The real pictures are put in place underneath the copies
+  // first and the copies are only taken away once those have painted, so there is never a frame with nothing there.
   function deal() {
-    var vw = root.clientWidth, vh = window.innerHeight;
+    var vh = window.innerHeight;
     var cards = [].slice.call(document.querySelectorAll('main .gal .ph'));
     var figures = [].slice.call(document.querySelectorAll('main .gal'));
     var name = function (src) { return decodeURI((src || '').split('?')[0].split('/').pop()); };
@@ -56,35 +58,47 @@
     // top of the pile first: the clicked picture, then the last of the set back to the opening picture
     var order = [top].concat(set.filter(function (c) { return c !== top; }).reverse());
 
-    // hold the real pictures back (invisible, but still laid out) until the pile has been dealt
+    // hold the real pictures back (invisible, but still laid out) until the pile has been dealt. Their reveal transition
+    // is switched off for good here, so putting them back later is instant.
     figures.forEach(function (f) { f.classList.add('on'); f.style.transition = 'none'; f.style.opacity = '0'; });
+
     // pictures that will be on screen need to be loaded and decoded before anything moves
-    var visible = cards.filter(function (c) { return c.getBoundingClientRect().top < vh; });
-    var decoded = visible.map(function (c) {
+    var decoded = cards.filter(function (c) { return c.getBoundingClientRect().top < vh; }).map(function (c) {
       var img = c.querySelector('img');
       if (!img) return null;
       img.loading = 'eager';
       return img.decode ? img.decode().catch(function () {}) : null;
     });
-
     var layers = order.map(function (c, k) {
-      var r = c.getBoundingClientRect(), m = mediaOf(c);
       var pic = document.createElement('img');
       pic.alt = '';
+      pic.decoding = 'sync';
       pic.src = srcOf(c);
       pic.className = 'go-layer';
-      pic.style.cssText = 'position:fixed;object-fit:cover;max-width:none;pointer-events:none;will-change:transform;z-index:' + (60 - k) +
-        ';left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px';
-      return { c: c, r: r, pic: pic, k: k };
+      return { c: c, pic: pic, k: k, ready: pic.decode ? pic.decode().catch(function () {}) : null };
     });
-
     var limit = new Promise(function (done) { setTimeout(done, 800); });
-    var picsReady = layers.map(function (l) { return l.pic.decode ? l.pic.decode().catch(function () {}) : null; });
-    Promise.race([Promise.all(decoded.concat(picsReady)), limit]).then(function () {
-      root.style.overflow = 'hidden'; // until the pictures have landed
+
+    // nothing scrolls while the pictures move (no overflow toggling: that would add or remove a scrollbar and shift the page)
+    var stop = function (e) { e.preventDefault(); };
+    var stopKeys = function (e) { if ([' ', 'PageUp', 'PageDown', 'Home', 'End', 'ArrowUp', 'ArrowDown'].indexOf(e.key) >= 0) e.preventDefault(); };
+    var unlock = function () {
+      window.removeEventListener('wheel', stop);
+      window.removeEventListener('touchmove', stop);
+      window.removeEventListener('keydown', stopKeys);
+    };
+
+    Promise.race([Promise.all(decoded.concat(layers.map(function (l) { return l.ready; }))), limit]).then(function () {
+      window.addEventListener('wheel', stop, { passive: false });
+      window.addEventListener('touchmove', stop, { passive: false });
+      window.addEventListener('keydown', stopKeys);
       var step = Math.min(110, 900 / layers.length), DUR = 950, DELAY = 250, total = 0;
       layers.forEach(function (l) {
-        var r = l.r;
+        // measured now, with everything loaded, from the picture itself (some are narrower than the box that holds them)
+        var m = mediaOf(l.c), r = m.getBoundingClientRect(), cs = getComputedStyle(m);
+        l.pic.style.cssText = 'position:fixed;max-width:none;pointer-events:none;will-change:transform;z-index:' + (60 - l.k) +
+          ';object-fit:' + cs.objectFit + ';object-position:' + cs.objectPosition +
+          ';left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px';
         document.body.appendChild(l.pic);
         // the pile: centred on the picture that was clicked, each fitted inside its box so none peeks out
         var s = l.c === top ? go.w / r.width : Math.min(go.w / r.width, go.h / r.height);
@@ -98,8 +112,8 @@
         l.pic.animate([{ transform: start }, { transform: 'translate(0px,' + end + 'px)' }],
           { duration: DUR, delay: delay, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' });
       });
-      // the pile now covers the picture drawn from the very first frame, so that one can go
-      requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.remove('from-explore'); }); });
+      // the copy of the clicked picture now sits exactly over the one drawn from the first frame, which can go
+      setTimeout(seed, 150);
 
       var words = function (selector, delay, rise) {
         [].forEach.call(document.querySelectorAll(selector), function (el) {
@@ -116,12 +130,16 @@
       root.classList.remove('intro');
 
       setTimeout(function () {
-        figures.forEach(function (f) { f.style.opacity = ''; f.style.transition = ''; });
-        requestAnimationFrame(function () {
-          layers.forEach(function (l) { l.pic.remove(); }); // same frame the real pictures appear
-          root.style.overflow = '';
-        });
-      }, total + 60);
+        // 1. the real pictures appear, instantly, underneath the copies
+        figures.forEach(function (f) { f.style.opacity = '1'; });
+        // 2. a moment later, once they have painted, the copies go
+        setTimeout(function () {
+          layers.forEach(function (l) { l.pic.remove(); });
+          unlock();
+          // 3. and the inline overrides are cleared; nothing changes, the page already says the same
+          setTimeout(function () { figures.forEach(function (f) { f.style.opacity = ''; f.style.transition = ''; }); }, 60);
+        }, 140);
+      }, total + 40);
     });
   }
 })();

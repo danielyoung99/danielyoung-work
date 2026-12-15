@@ -413,15 +413,17 @@ def add_hero(s, out):
              '<link rel="stylesheet" href="/assets/hero-glyphic.css?v=12">\n'
              # hide the opening until the entrance starts; the timeout shows it anyway if the script never loads
              "<script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!location.hash){var h=document.documentElement;"
-             "h.classList.add('intro');setTimeout(function(){h.classList.remove('intro','from-explore')},4000)}</script>\n"
-             # arriving from the Explore grid: show the picture in the middle from the very first frame
-             '<style>html.from-explore body::before{content:"";position:fixed;z-index:40;left:var(--gx);top:var(--gy);width:var(--gw);height:var(--gh);background:var(--gi) center/cover no-repeat}</style>\n'
+             "h.classList.add('intro');setTimeout(function(){h.classList.remove('intro');var s=document.getElementById('go-seed');if(s)s.remove()},4000)}</script>\n"
+             # arriving from the Explore grid: remember where the clicked picture is (the picture itself is drawn just inside <body>)
              "<script>(function(){try{var g=JSON.parse(sessionStorage.getItem('dy-go'));sessionStorage.removeItem('dy-go');var h=document.documentElement;"
-             "if(!g||g.path!==location.pathname||Date.now()-g.t>15000||!h.classList.contains('intro'))return;window.dyGo=g;"
-             "['x','y','w','h'].forEach(function(k){h.style.setProperty('--g'+k,g[k]+'px')});h.style.setProperty('--gi','url(\"'+g.src+'\")');"
-             "h.classList.add('from-explore')}catch(e){}})()</script>\n")
+             "if(!g||g.path!==location.pathname||Date.now()-g.t>15000||!h.classList.contains('intro'))return;window.dyGo=g}catch(e){}})()</script>\n")
     out = out.replace('</head>', links + '</head>', 1)
-    return out.replace('</body>', '<script src="/assets/hero-intro.js?v=10"></script>\n</body>', 1)
+    # the clicked picture, drawn synchronously in the very first frame so there is never an empty page between the two
+    seed = ("<script>(function(g){if(!g)return;var i=new Image();i.id='go-seed';i.alt='';i.decoding='sync';i.src=g.src;"
+            "i.style.cssText='position:fixed;z-index:40;object-fit:cover;pointer-events:none;left:'+g.x+'px;top:'+g.y+'px;width:'+g.w+'px;height:'+g.h+'px';"
+            "document.body.appendChild(i)})(window.dyGo)</script>")
+    out = re.sub(r'(<body[^>]*>)', lambda m: m.group(1) + '\n' + seed, out, count=1)
+    return out.replace('</body>', '<script src="/assets/hero-intro.js?v=11"></script>\n</body>', 1)
 
 
 def add_tint(s, out):

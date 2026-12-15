@@ -16,11 +16,25 @@
   function wait(ms) { return new Promise(function (done) { setTimeout(done, ms); }); }
   function ready(img) { return img.decode ? img.decode().catch(function () {}) : Promise.resolve(); }
 
+  // Keep the page still while it moves, without toggling overflow (that would add or remove a scrollbar and shift the layout)
+  function stop(e) { e.preventDefault(); }
+  function stopKeys(e) { if ([' ', 'PageUp', 'PageDown', 'Home', 'End', 'ArrowUp', 'ArrowDown'].indexOf(e.key) >= 0) e.preventDefault(); }
+  function lock() {
+    window.addEventListener('wheel', stop, { passive: false });
+    window.addEventListener('touchmove', stop, { passive: false });
+    window.addEventListener('keydown', stopKeys);
+  }
+  function unlock() {
+    window.removeEventListener('wheel', stop);
+    window.removeEventListener('touchmove', stop);
+    window.removeEventListener('keydown', stopKeys);
+  }
+
   function clear() {
     if (running) running.cancelled = true;
     running = null;
     [].forEach.call(document.querySelectorAll('.go-layer'), function (n) { n.remove(); });
-    document.documentElement.style.overflow = '';
+    unlock();
   }
   window.addEventListener('pageshow', clear); // coming back with the Back button
   window.addEventListener('keydown', function (e) { if (e.key === 'Escape') clear(); });
@@ -47,9 +61,9 @@
       pic.className = 'go-layer';
       pic.alt = '';
       pic.src = src;
+      pic.decoding = 'sync';
       pic.style.cssText = 'position:fixed;object-fit:cover;max-width:none;pointer-events:none;will-change:transform;z-index:' + z +
         ';left:' + box.x + 'px;top:' + box.y + 'px;width:' + box.w + 'px;height:' + box.h + 'px';
-      document.body.appendChild(pic);
       return pic;
     }
     function from_(rect, box) {
@@ -64,13 +78,17 @@
     back.className = 'go-layer';
     back.style.cssText = 'position:fixed;inset:0;z-index:100;background:var(--bg);transition:background-color .5s ease';
     document.body.appendChild(back);
-    document.documentElement.style.overflow = 'hidden';
+    lock();
     back.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 350, easing: 'ease' });
 
-    // the clicked picture moves to the middle straight away, and stays on top of the pile
+    // the clicked picture moves to the middle, and stays on top. It is only put on screen once it has decoded (the picture
+    // is already in the grid, so this is a few milliseconds), so there is never an empty frame on top of the tile.
     var mine = layer(first, own, 120);
-    ready(mine);
-    fly(mine, from, own, { duration: MOVE });
+    Promise.race([ready(mine), wait(250)]).then(function () {
+      if (run.cancelled) return;
+      document.body.appendChild(mine);
+      fly(mine, from, own, { duration: MOVE });
+    });
 
     // read the case study page for its opening colour
     var page = fetch(href).then(function (r) { return r.text(); }).then(function (html) {
