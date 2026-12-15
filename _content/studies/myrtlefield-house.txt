@@ -14,9 +14,6 @@ hero: glyphic
 
 ---
 
-images full:
-  Beyond the Brief - Myrtlefield House - Daniel Young.webp | The Myrtlefield House tree mark over a photo of two people talking in a bright room.
-
 # Overview
 
 Myrtlefield House produces books and other media from the teaching of David Gooding, and sends them out in every language where there is a need. The aim is to get people reading, studying and teaching the Bible for themselves.
