@@ -6,7 +6,7 @@ fact: Through | DHD
 fact: Services | Discovery, Visual Identity, Brand Guidelines, Website Design
 card: A charity sharing David Gooding's Bible teaching around the world. I led the identity, the guidelines and the website design.
 navline: A new identity for a library of Bible teaching
-home: 02-portrait.jpg + 03-landscape.jpg
+home: Logo - Myrtlefield House - Daniel Young.webp + Website Homepage - Myrtlefield House - Daniel Young.webp
 
 tint: #49603D
 tint-top: off
@@ -15,7 +15,7 @@ hero: glyphic
 ---
 
 images full:
-  05-tote.jpg | The Myrtlefield House logo, a tree mark above the name in capitals, on a brown tote bag.
+  Beyond the Brief - Myrtlefield House - Daniel Young.webp | The Myrtlefield House tree mark over a photo of two people talking in a bright room.
 
 # Overview
 
@@ -24,11 +24,7 @@ Myrtlefield House produces books and other media from the teaching of David Good
 DHD took the brand from discovery through to a finished identity, a 57-page set of brand guidelines and a design for the new website.
 
 images full:
-  08-website.jpg | The Myrtlefield House website home page on a laptop, with a welcome heading above three painted cards for popular starting points.
-
-images pp:
-  02-portrait.jpg | A Myrtlefield House content card for the topic The Holy Spirit, over a painted dove.
-  19-cards.jpg | A row of Myrtlefield House content cards, with the Leviticus card in front.
+  Website Homepage - Myrtlefield House - Daniel Young.webp | The Myrtlefield House website home page on a laptop, with a welcome heading above three painted cards for popular starting points.
 
 images full:
   Bible Book Page - Myrtlefield House - Daniel Young.webp | Two hands holding a tablet showing a Myrtlefield House Bible study page, with a navy and cream cushion behind.
@@ -40,11 +36,11 @@ The audience already knew Myrtlefield House, so the new identity had to feel lik
 The system also had to hold a lot at once: Bible text, David Gooding's own words, and a growing library of video and audio.
 
 images full:
-  04-phone.jpg | The Myrtlefield House newsletter on a phone, with the tree mark over a landscape painting.
+  Email Newsletter - Myrtlefield House - Daniel Young.webp | The Myrtlefield House newsletter on a phone held behind a person's back, with a Summer 26 update over a painted landscape.
 
 images pp:
   Bookmark Animation - Myrtlefield House - Daniel Young.webp | A close-up of a bookmark icon filling in on a content card painted with the tabernacle.
-  21-pills.jpg | A column of rounded navigation labels in different colours: Study Notes, Bookshop, Topics, Articles, Podcasts, Bible Books, Ask David Gooding and Sermons.
+  Content Pills - Myrtlefield House - Daniel Young.webp | A column of rounded navigation labels in different colours, such as Study Notes, Bookshop, Topics and Articles, lighting up one after another.
 
 images full:
   Tote Bag - Myrtlefield House - Daniel Young.webp | A person tying their trainers beside a brown Myrtlefield House tote bag that reads Deep in thoughtflow.
@@ -88,6 +84,9 @@ images pp:
 images pp:
   Typography - Myrtlefield House - Daniel Young.webp | The letters Aa, Bb and Cc typed out in turn in dark green on a Mist blue background, set in ABC Arizona Flare.
   Typography Weights - Myrtlefield House - Daniel Young.webp | The weights of the typeface listed from Thin to Bold, with Regular, Medium and Bold in green.
+
+images solo:
+  Stylised Logo - Myrtlefield House - Daniel Young.webp | The Myrtlefield House tree mark and name in cream capitals over a painted river landscape.
 
 # Results
 

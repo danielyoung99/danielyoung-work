@@ -231,12 +231,16 @@ def img_tag(i, eager=False):
 
 
 def media_tag(i, eager=False):
-    """The picture, or, if a video with the same name sits beside it, the video with the picture as its still (see motion.js)."""
-    clip = os.path.splitext(i['src'])[0] + '.mp4'
-    if not os.path.exists(os.path.join(ROOT, clip.lstrip('/'))):
+    """The picture, or, if a video with the same name sits beside it, the video with the picture as its still (see motion.js).
+    A .webm (small, modern) is offered first and an .mp4 after it for browsers that cannot play WebM."""
+    stem = os.path.splitext(i['src'])[0]
+    srcs = [(stem + ext, mime) for ext, mime in (('.webm', 'video/webm'), ('.mp4', 'video/mp4'))
+            if os.path.exists(os.path.join(ROOT, (stem + ext).lstrip('/')))]
+    if not srcs:
         return img_tag(i, eager)
-    return '<video src="%s" poster="%s" width="%d" height="%d" muted loop playsinline preload="none" aria-label="%s"></video>' % (
-        clip, i['src'], i['w'], i['h'], esc(i['alt'], True))
+    return '<video poster="%s" width="%d" height="%d" muted loop playsinline preload="none" aria-label="%s">%s</video>' % (
+        i['src'], i['w'], i['h'], esc(i['alt'], True),
+        ''.join('<source src="%s" type="%s">' % s for s in srcs))
 
 
 def ph(i, cls, eager=False):
