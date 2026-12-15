@@ -37,22 +37,17 @@
     show();
   });
 
-  // The project's pictures are gathered in the middle of the screen, the clicked one on top. Deal them down into
-  // their places in the case study's own order, then bring in the words.
+  // The project's pictures are piled in the middle of the screen, the opening picture on top. Deal them down into
+  // their places in the case study's own order, opening picture first, then bring in the words.
   function deal() {
     var cards = [].slice.call(document.querySelectorAll('main .gal .ph'));
-    var name = function (src) { return decodeURI((src || '').split('?')[0].split('/').pop()); };
-    var chosen = cards.filter(function (c) {
-      var m = c.querySelector('video, img');
-      return m && name(m.getAttribute('poster') || m.getAttribute('src')) === name(go.src);
-    })[0];
+    var chosen = cards[0]; // the opening picture is on top of the pile
     if (!chosen) return drop();
     var figures = [].slice.call(document.querySelectorAll('main .gal'));
     figures.forEach(function (f, i) {
       f.style.cssText += ';transition:none;opacity:1;transform:none;position:relative;z-index:' + (figures.length - i);
       f.classList.add('on');
     });
-    chosen.closest('.gal').style.zIndex = figures.length + 1;
     var waiting = cards.slice(0, 4).concat(chosen).map(function (c) {
       var img = c.querySelector('img');
       if (!img) return null;
@@ -72,10 +67,10 @@
         var dx = vw / 2 - (r.left + r.width / 2), dy = go.y + go.h / 2 - (r.top + r.height / 2);
         // pictures that live further down the page only need to travel out of the bottom of the screen
         var end = r.top > vh * 1.15 ? vh * 1.15 - r.top : 0;
-        var delay = 250 + Math.min(i, 8) * 90;
+        var delay = 250 + Math.min(i, 10) * 90;
         total = Math.max(total, delay + 1100);
         card.style.position = 'relative';
-        card.style.zIndex = top ? cards.length + 1 : cards.length - i;
+        card.style.zIndex = cards.length - i;
         card.animate([
           { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + sx + ',' + sy + ')' },
           { transform: 'translate(0px,' + end + 'px) scale(1)' }
