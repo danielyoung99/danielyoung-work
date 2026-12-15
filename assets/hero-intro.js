@@ -5,6 +5,26 @@
   var root = document.documentElement;
   var go = window.dyGo; // set when arriving from the Explore grid (see explore-go.js)
   function seed() { var s = document.getElementById('go-seed'); if (s) s.remove(); } // the picture drawn from the first frame
+  // nothing scrolls while pictures move (no overflow toggling: that would add or remove a scrollbar and shift the page)
+  var stop = function (e) { e.preventDefault(); };
+  var stopKeys = function (e) { if ([' ', 'PageUp', 'PageDown', 'Home', 'End', 'ArrowUp', 'ArrowDown'].indexOf(e.key) >= 0) e.preventDefault(); };
+  function lock() {
+    window.addEventListener('wheel', stop, { passive: false });
+    window.addEventListener('touchmove', stop, { passive: false });
+    window.addEventListener('keydown', stopKeys);
+  }
+  function unlock() {
+    window.removeEventListener('wheel', stop);
+    window.removeEventListener('touchmove', stop);
+    window.removeEventListener('keydown', stopKeys);
+  }
+  // the words come in after the pictures have cleared the middle of the screen
+  function words(selector, delay, rise) {
+    [].forEach.call(document.querySelectorAll(selector), function (el) {
+      el.animate([{ opacity: 0, transform: 'translateY(' + rise + 'px)' }, { opacity: 1, transform: 'none' }],
+        { duration: 800, delay: delay, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
+    });
+  }
   if (!root.classList.contains('intro')) return seed();
   var h1 = document.querySelector('.hero h1');
   function show() { root.classList.remove('intro'); if (!go) seed(); }
@@ -14,7 +34,7 @@
   var wait = new Promise(function (done) { setTimeout(done, 800); });
   Promise.race([font, wait]).catch(function () {}).then(function () {
     if (window.scrollY > 20) return drop();
-    if (go) return deal();
+    if (go) return go.kind === 'about' ? glide() : deal();
     var r = h1.getBoundingClientRect();
     var down = Math.max(0, window.innerHeight / 2 - (r.top + r.height / 2));
     var at = function (y) { return 'translateY(' + y + 'px)'; };
@@ -79,19 +99,8 @@
     });
     var limit = new Promise(function (done) { setTimeout(done, 800); });
 
-    // nothing scrolls while the pictures move (no overflow toggling: that would add or remove a scrollbar and shift the page)
-    var stop = function (e) { e.preventDefault(); };
-    var stopKeys = function (e) { if ([' ', 'PageUp', 'PageDown', 'Home', 'End', 'ArrowUp', 'ArrowDown'].indexOf(e.key) >= 0) e.preventDefault(); };
-    var unlock = function () {
-      window.removeEventListener('wheel', stop);
-      window.removeEventListener('touchmove', stop);
-      window.removeEventListener('keydown', stopKeys);
-    };
-
     Promise.race([Promise.all(decoded.concat(layers.map(function (l) { return l.ready; }))), limit]).then(function () {
-      window.addEventListener('wheel', stop, { passive: false });
-      window.addEventListener('touchmove', stop, { passive: false });
-      window.addEventListener('keydown', stopKeys);
+      lock();
       var step = Math.min(110, 900 / layers.length), DUR = 950, DELAY = 250, total = 0;
       layers.forEach(function (l) {
         // measured now, with everything loaded, from the picture itself (some are narrower than the box that holds them)
@@ -115,12 +124,6 @@
       // the copy of the clicked picture now sits exactly over the one drawn from the first frame, which can go
       setTimeout(seed, 150);
 
-      var words = function (selector, delay, rise) {
-        [].forEach.call(document.querySelectorAll(selector), function (el) {
-          el.animate([{ opacity: 0, transform: 'translateY(' + rise + 'px)' }, { opacity: 1, transform: 'none' }],
-            { duration: 800, delay: delay, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
-        });
-      };
       // the headline comes in once the last picture has left the middle of the screen
       var at = total - 350;
       words('.hero h1', at, 60);
@@ -140,6 +143,45 @@
           setTimeout(function () { figures.forEach(function (f) { f.style.opacity = ''; f.style.transition = ''; }); }, 60);
         }, 140);
       }, total + 40);
+    });
+  }
+
+  // Arriving from the About link: the photo is in the middle of the screen (drawn from the first frame). It glides up into
+  // the opening, then the headline comes in. Same hand-over as deal(): the real picture appears under the copy first.
+  function glide() {
+    var fig = document.querySelector('.cover'), img = fig && fig.querySelector('img');
+    if (!img) return drop();
+    fig.style.opacity = '0';
+    var limit = new Promise(function (done) { setTimeout(done, 800); });
+    var copy = document.createElement('img');
+    copy.alt = '';
+    copy.decoding = 'sync';
+    copy.className = 'go-layer';
+    copy.src = img.currentSrc || img.src;
+    Promise.race([Promise.all([img.decode ? img.decode().catch(function () {}) : null, copy.decode ? copy.decode().catch(function () {}) : null]), limit]).then(function () {
+      lock();
+      var r = img.getBoundingClientRect(), DUR = 1150, DELAY = 250;
+      copy.style.cssText = 'position:fixed;max-width:none;pointer-events:none;will-change:transform;z-index:60;object-fit:cover;' +
+        'left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px';
+      document.body.appendChild(copy);
+      var start = 'translate(' + (go.x + go.w / 2 - (r.left + r.width / 2)) + 'px,' + (go.y + go.h / 2 - (r.top + r.height / 2)) + 'px) scale(' +
+        (go.w / r.width) + ',' + (go.h / r.height) + ')';
+      copy.style.transform = start;
+      copy.animate([{ transform: start }, { transform: 'none' }], { duration: DUR, delay: DELAY, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' });
+      setTimeout(seed, 150);
+      var at = DELAY + DUR - 450;
+      words('.hero h1', at, 60);
+      words('.hero .madeat', at + 350, 14);
+      words('.top', at + 450, 0);
+      root.classList.remove('intro');
+      setTimeout(function () {
+        fig.style.opacity = '1';
+        setTimeout(function () {
+          copy.remove();
+          unlock();
+          setTimeout(function () { fig.style.opacity = ''; }, 60);
+        }, 140);
+      }, DELAY + DUR + 40);
     });
   }
 })();

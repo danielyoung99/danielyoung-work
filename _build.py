@@ -405,6 +405,16 @@ def render_case(s, tpl, prev, nxt, section='work'):
     return out
 
 
+# Arriving from another page with the clicked picture (Explore grid or the About link): the head script remembers where the
+# picture is, and a script just inside <body> draws it synchronously in the very first frame, so there is never an empty
+# page between the two. hero-intro.js takes it from there.
+GO_HEAD = ("<script>(function(){try{var g=JSON.parse(sessionStorage.getItem('dy-go'));sessionStorage.removeItem('dy-go');var h=document.documentElement;"
+           "if(!g||g.path!==location.pathname||Date.now()-g.t>15000||!h.classList.contains('intro'))return;window.dyGo=g}catch(e){}})()</script>")
+GO_SEED = ("<script>(function(g){if(!g)return;var i=new Image();i.id='go-seed';i.alt='';i.decoding='sync';i.src=g.src;"
+           "i.style.cssText='position:fixed;z-index:40;object-fit:cover;pointer-events:none;left:'+g.x+'px;top:'+g.y+'px;width:'+g.w+'px;height:'+g.h+'px';"
+           "document.body.appendChild(i)})(window.dyGo)</script>")
+
+
 def add_hero(s, out):
     """A study with "hero: glyphic" has a large uppercase Faculty Glyphic headline."""
     if s.get('hero') != 'glyphic':
@@ -414,16 +424,10 @@ def add_hero(s, out):
              # hide the opening until the entrance starts; the timeout shows it anyway if the script never loads
              "<script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!location.hash){var h=document.documentElement;"
              "h.classList.add('intro');setTimeout(function(){h.classList.remove('intro');var s=document.getElementById('go-seed');if(s)s.remove()},4000)}</script>\n"
-             # arriving from the Explore grid: remember where the clicked picture is (the picture itself is drawn just inside <body>)
-             "<script>(function(){try{var g=JSON.parse(sessionStorage.getItem('dy-go'));sessionStorage.removeItem('dy-go');var h=document.documentElement;"
-             "if(!g||g.path!==location.pathname||Date.now()-g.t>15000||!h.classList.contains('intro'))return;window.dyGo=g}catch(e){}})()</script>\n")
+             + GO_HEAD + '\n')
     out = out.replace('</head>', links + '</head>', 1)
-    # the clicked picture, drawn synchronously in the very first frame so there is never an empty page between the two
-    seed = ("<script>(function(g){if(!g)return;var i=new Image();i.id='go-seed';i.alt='';i.decoding='sync';i.src=g.src;"
-            "i.style.cssText='position:fixed;z-index:40;object-fit:cover;pointer-events:none;left:'+g.x+'px;top:'+g.y+'px;width:'+g.w+'px;height:'+g.h+'px';"
-            "document.body.appendChild(i)})(window.dyGo)</script>")
-    out = re.sub(r'(<body[^>]*>)', lambda m: m.group(1) + '\n' + seed, out, count=1)
-    return out.replace('</body>', '<script src="/assets/hero-intro.js?v=11"></script>\n</body>', 1)
+    out = re.sub(r'(<body[^>]*>)', lambda m: m.group(1) + '\n' + GO_SEED, out, count=1)
+    return out.replace('</body>', '<script src="/assets/hero-intro.js?v=12"></script>\n</body>', 1)
 
 
 def add_tint(s, out):
@@ -1053,20 +1057,7 @@ def build():
         changed.append('index.html')
     about = read_keys('about.txt', ('lede',))
     tpl = read_tpl('about.html')
-    shots = []
-    for line in read(os.path.join(CONTENT, 'about.txt')).split('\n'):
-        if line.startswith('photo:'):
-            src, _, alt = line[6:].partition('|')
-            src = src.strip()
-            pp = os.path.join(ROOT, 'assets', 'img', src)
-            if not os.path.exists(pp):
-                raise Problem('_content/about.txt: the image assets/img/%s does not exist.' % src)
-            w, h = image_size(pp)
-            shots.append('<figure><img src="/assets/img/%s" width="%d" height="%d" loading="lazy" alt="%s"></figure>' % (src, w, h, esc(alt.strip(), True)))
-    photos = ''
-    if shots:
-        photos = '  <section class="shots n%d rv" aria-label="Daniel at work">\n    %s\n  </section>\n' % (min(len(shots), 3), '\n    '.join(shots))
-    if write_if_changed(os.path.join(ROOT, 'about', 'index.html'), tpl.replace('{{LEDE}}', esc(about['lede'])).replace('{{PHOTOS}}', photos).replace('{{LD}}', about_ld())):
+    if write_if_changed(os.path.join(ROOT, 'about', 'index.html'), tpl.replace('{{LEDE}}', esc(about['lede'])).replace('{{GO_HEAD}}', GO_HEAD).replace('{{GO_SEED}}', GO_SEED).replace('{{LD}}', about_ld())):
         changed.append('about/index.html')
     if write_if_changed(os.path.join(ROOT, '404.html'), read_tpl('404.html')):
         changed.append('404.html')

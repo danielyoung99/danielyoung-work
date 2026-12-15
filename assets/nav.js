@@ -111,3 +111,56 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+
+/* Page transition to About: the photo appears in the middle of the screen, then the About page opens on it and glides it
+   up into the opening (hero-intro.js). Everything that moves is a fixed picture animated with transform and opacity only. */
+(function () {
+  var SRC = '/assets/img/about/hero-1280.webp', RATIO = 2000 / 1336, running = false;
+  var still = window.matchMedia('(prefers-reduced-motion:reduce)');
+  function wait(ms) { return new Promise(function (done) { setTimeout(done, ms); }); }
+  function stop(e) { e.preventDefault(); }
+  function stopKeys(e) { if ([' ', 'PageUp', 'PageDown', 'Home', 'End', 'ArrowUp', 'ArrowDown'].indexOf(e.key) >= 0) e.preventDefault(); }
+  function clear() {
+    running = false;
+    [].forEach.call(document.querySelectorAll('.go-about'), function (n) { n.remove(); });
+    window.removeEventListener('wheel', stop);
+    window.removeEventListener('touchmove', stop);
+    window.removeEventListener('keydown', stopKeys);
+  }
+  window.addEventListener('pageshow', clear); // coming back with the Back button
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a');
+    if (!a || running || still.matches || !document.body || !document.body.animate) return;
+    if (a.origin !== location.origin || a.pathname !== '/about/' || location.pathname === '/about/') return;
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target === '_blank') return;
+    e.preventDefault();
+    running = true;
+    var vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    var bw = Math.min(vw * (vw < 700 ? 0.88 : 0.6), vh * 0.66 * RATIO), bh = bw / RATIO;
+    var box = { x: (vw - bw) / 2, y: (vh - bh) / 2, w: bw, h: bh };
+    var bg = getComputedStyle(document.body).backgroundColor;
+    var back = document.createElement('div');
+    back.className = 'go-about';
+    back.style.cssText = 'position:fixed;inset:0;z-index:1000;background:' + (bg && bg !== 'rgba(0, 0, 0, 0)' ? bg : 'var(--bg)');
+    document.body.appendChild(back);
+    back.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 350, easing: 'ease' });
+    window.addEventListener('wheel', stop, { passive: false });
+    window.addEventListener('touchmove', stop, { passive: false });
+    window.addEventListener('keydown', stopKeys);
+    var pic = new Image();
+    pic.className = 'go-about';
+    pic.alt = '';
+    pic.decoding = 'sync';
+    pic.src = SRC;
+    pic.style.cssText = 'position:fixed;z-index:1001;object-fit:cover;pointer-events:none;will-change:transform,opacity;left:' + box.x + 'px;top:' + box.y + 'px;width:' + box.w + 'px;height:' + box.h + 'px';
+    // the photo is only shown once it has decoded, so it never appears half drawn
+    Promise.race([pic.decode ? pic.decode().catch(function () {}) : Promise.resolve(), wait(700)]).then(function () {
+      document.body.appendChild(pic);
+      pic.animate([{ opacity: 0, transform: 'scale(.94)' }, { opacity: 1, transform: 'none' }], { duration: 550, delay: 150, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
+      try {
+        sessionStorage.setItem('dy-go', JSON.stringify({ path: '/about/', kind: 'about', src: SRC, x: box.x, y: box.y, w: box.w, h: box.h, t: Date.now() }));
+      } catch (err) {}
+      wait(850).then(function () { window.location.href = a.href; });
+    });
+  });
+})();

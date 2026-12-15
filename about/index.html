@@ -15,6 +15,9 @@
 <meta property="og:image" content="https://danielyoung.work/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "url": "https://danielyoung.work/about/", "name": "About Daniel Young", "mainEntity": {"@type": "Person", "@id": "https://danielyoung.work/#person", "name": "Daniel Young", "url": "https://danielyoung.work/", "jobTitle": "Head of Design", "description": "Brand strategist and designer in Northern Ireland, creating brand strategy, identities and guidelines for charities, schools and organisations.", "worksFor": {"@type": "Organization", "name": "DHD", "url": "https://wearedhd.com"}, "address": {"@type": "PostalAddress", "addressRegion": "Northern Ireland", "addressCountry": "GB"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Ulster University"}, "knowsAbout": ["Brand strategy", "Brand identity", "Visual identity design", "Brand guidelines", "Tone of voice", "Website design"], "award": "Yellow Pencil, D&AD New Blood Awards, 2022", "sameAs": ["https://www.linkedin.com/in/daniel-young/", "https://www.instagram.com/danielyoung.work/", "https://x.com/danielyoungwork"]}}</script>
+<link rel="preload" href="/fonts/FacultyGlyphic.woff2" as="font" type="font/woff2" crossorigin>
+<script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!location.hash){var h=document.documentElement;h.classList.add('intro');setTimeout(function(){h.classList.remove('intro');var s=document.getElementById('go-seed');if(s)s.remove()},4000)}</script>
+<script>(function(){try{var g=JSON.parse(sessionStorage.getItem('dy-go'));sessionStorage.removeItem('dy-go');var h=document.documentElement;if(!g||g.path!==location.pathname||Date.now()-g.t>15000||!h.classList.contains('intro'))return;window.dyGo=g}catch(e){}})()</script>
 <style>
 @font-face{font-family:"Timeless Sans";src:url(/fonts/TimelessSansVF.woff2) format("woff2");font-weight:300 800;font-style:normal;font-display:swap}
 
@@ -67,101 +70,25 @@ a{color:inherit;text-decoration:none}
 :root{--paper:#f4f3ec;--proof:#d8371c;--pencil:#ffce00;--rule:rgba(10,10,10,.18);--serif:"Timeless Serif",Georgia,serif}
 @media (prefers-color-scheme:dark){:root{--paper:#1c1c1a;--proof:#ff6a4d;--rule:rgba(241,241,236,.2)}}
 @media (max-width:760px){.top{padding-top:1.25rem;padding-bottom:1.25rem}}
-section{margin-top:clamp(6rem,13vw,12rem)}
-h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.25rem,5.6vw,5rem);line-height:1.02;letter-spacing:-.015em;text-wrap:balance}
+section{margin-top:clamp(5rem,10vw,9rem)}
+/* section labels are small, like the case studies */
+h2{font-family:var(--sans);font-weight:500;font-size:1.0625rem;line-height:1.3;margin-bottom:.875rem}
 
-/* hero */
-.hero{margin-top:0;padding-top:clamp(3.5rem,9vw,7.5rem)}
-.kicker{color:var(--mute);font-size:.9375rem;margin-bottom:1.5rem}
-h1{font-weight:500;font-size:clamp(1.875rem,4.6vw,4.25rem);line-height:1.08;letter-spacing:-.025em;max-width:18em;text-wrap:pretty}
-h1 button{font:inherit;letter-spacing:inherit;color:var(--proof);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline wavy;text-decoration-thickness:1px;text-underline-offset:.18em}
+/* hero: the same opening as the case studies (hero-glyphic.css sets the headline); the picture runs edge to edge */
+.hero{margin-top:0}
+.madeat{margin-top:clamp(1.25rem,2.4vw,2rem);color:var(--mute);font-size:1.0625rem}
+.madeat a{color:var(--ink);border-bottom:1px solid currentColor}
+.cover{margin:0 calc(-1 * var(--gut))}
+.cover .ph{overflow:hidden;background:var(--block);aspect-ratio:3/2}
+.cover img{display:block;width:100%;height:100%;object-fit:cover}
+.lede{font-weight:500;font-size:clamp(1.625rem,3vw,2.5rem);line-height:1.18;letter-spacing:-.02em;max-width:min(100%,36rem);margin:0 auto;text-wrap:pretty}
+main > section:not(.hero){max-width:var(--body);margin-left:auto;margin-right:auto}
+:root{--tw:82rem;--body:36rem;--r:clamp(.375rem,.7vw,.625rem)}
 
-/* proof sheet */
-.proof{margin-top:clamp(3rem,6vw,5rem);background:var(--paper);padding:clamp(1.25rem,4vw,4rem);position:relative}
-.proof::before,.proof::after{content:"";position:absolute;width:1.25rem;height:1.25rem;border:solid var(--ink);opacity:.5}
-.proof::before{top:.75rem;left:.75rem;border-width:1px 0 0 1px}
-.proof::after{bottom:.75rem;right:.75rem;border-width:0 1px 1px 0}
-.sheet{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(1.25rem,5vw,5rem);max-width:62rem;margin:0 auto;--lh:1.5}
-.col{container-type:inline-size;min-width:0;min-height:calc(9 * 1.5 * 1.9rem)}
-.col p{font-family:var(--serif);font-size:min(1.9rem,7.6cqw);line-height:var(--lh);white-space:nowrap;height:calc(var(--lh) * 1em);position:relative}
-.sheet.grid .col p{box-shadow:inset 0 -1px 0 rgba(0,150,200,.55)}
-.col p.flag{color:var(--proof)}
-.col p.flag::after{content:"";position:absolute;left:-.35em;right:-.1em;top:0;bottom:0;border:1.5px solid var(--proof);border-radius:50%;transform:rotate(-1.2deg)}
-.note{min-height:3em;max-width:62rem;margin:2rem auto 0;color:var(--proof);font-family:var(--serif);font-size:1.0625rem;line-height:1.4}
-.tools{display:flex;flex-wrap:wrap;gap:.625rem;align-items:center;max-width:62rem;margin:1rem auto 0}
-.tools button{font:inherit;font-size:.9375rem;color:var(--ink);background:none;border:1px solid var(--rule);border-radius:2rem;padding:.55rem 1.1rem;cursor:pointer}
-.tools button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.tools label{display:flex;align-items:center;gap:.625rem;font-size:.9375rem;color:var(--mute);margin-left:auto}
-.tools input{accent-color:var(--proof);width:9rem}
-@media (max-width:760px){.col{min-height:calc(9 * 1.5 * 7.6vw * .42)}.tools label{margin-left:0;width:100%}.tools input{flex:1}}
-
-/* story */
-.story{display:grid;grid-template-columns:repeat(12,1fr);column-gap:clamp(.75rem,2.6vw,2.5rem);row-gap:2.5rem;align-items:start}
-.story h2{grid-column:1 / span 5;position:sticky;top:2rem}
-.story .text{grid-column:6 / span 6;font-size:clamp(1.125rem,1.7vw,1.4375rem);line-height:1.45}
-.story .text p + p{margin-top:1.2em}
-.sign{grid-column:1 / -1;font-family:var(--serif);font-size:clamp(2.5rem,8vw,7.5rem);line-height:1;letter-spacing:-.02em;margin-top:clamp(2rem,6vw,5rem);text-wrap:balance}
-@media (max-width:900px){.story h2,.story .text{grid-column:1 / -1;position:static}}
-
-/* numbers */
-.nums{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule)}
-.nums li{padding:1.5rem 1rem 0 0}
-.nums li + li{border-left:1px solid var(--rule);padding-left:clamp(1rem,2vw,2rem)}
-.nums b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(3rem,8vw,7rem);line-height:1;letter-spacing:-.03em}
-.nums span{display:block;margin-top:.5rem;color:var(--mute);font-size:.9375rem}
-@media (max-width:760px){.nums{grid-template-columns:1fr 1fr;row-gap:2rem}.nums li:nth-child(3){border-left:0;padding-left:0}}
-
-/* what I do */
-.do{list-style:none;margin-top:3rem}
-.do li{display:grid;grid-template-columns:repeat(12,1fr);column-gap:clamp(.75rem,2.6vw,2.5rem);border-top:1px solid var(--rule);padding:clamp(1.5rem,3vw,2.75rem) 0;align-items:baseline}
-.do i{grid-column:1 / span 1;font-style:normal;color:var(--mute);font-size:.9375rem}
-.do h3{grid-column:2 / span 5;font-weight:500;font-size:clamp(1.5rem,3.4vw,3rem);letter-spacing:-.02em;line-height:1.1}
-.do p{grid-column:7 / span 6;font-size:1.0625rem;line-height:1.5;max-width:32rem}
-@media (max-width:760px){.do h3{grid-column:2 / -1}.do p{grid-column:2 / -1;margin-top:.75rem}}
-
-/* overlap timeline */
-.years{margin-top:3rem;position:relative}
-.axis{display:grid;grid-template-columns:repeat(9,1fr);color:var(--mute);font-size:.8125rem;border-bottom:1px solid var(--rule);padding-bottom:.5rem}
-.bars{list-style:none;padding:1.5rem 0 0;background:repeating-linear-gradient(90deg,var(--rule) 0 1px,transparent 1px calc(100% / 9))}
-.bars li + li{margin-top:1.75rem}
-.bar{margin-left:calc((var(--a) - 2018) / 9 * 100%);width:calc((var(--b) - var(--a)) / 9 * 100%);height:clamp(1.25rem,3vw,2.75rem);background:var(--ink);transform-origin:left}
-.bar.study{background:var(--pencil)}
-.bar.now{-webkit-mask:linear-gradient(90deg,#000 75%,transparent);mask:linear-gradient(90deg,#000 75%,transparent)}
-.cap{margin-left:min(calc((var(--a) - 2018) / 9 * 100%),calc(100% - 17rem));padding-top:.5rem;font-size:.9375rem;line-height:1.35}
-.cap b,.cap span{background:var(--bg);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:.1em 0}
-.cap b{font-weight:500}
-.cap span{color:var(--mute)}
-
-/* awards */
-.awards{background:var(--pencil);color:#0a0a0a;margin-left:calc(-1 * var(--gut));margin-right:calc(-1 * var(--gut));padding:clamp(3.5rem,8vw,7rem) var(--gut);display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
-.awards h2 small{display:block;font-family:var(--sans);font-size:1.0625rem;letter-spacing:0;margin-top:1rem}
-.awards ul{list-style:none;margin-top:3rem}
-.awards li{border-top:1px solid rgba(10,10,10,.35);padding:1rem 0;font-size:1.0625rem;line-height:1.35}
-.awards li b{display:block;font-weight:500}
-/* a pencil drawn in CSS, standing on its point */
-.pen{justify-self:center;width:clamp(3.5rem,7vw,6.5rem);height:clamp(20rem,44vw,36rem);transform:rotate(24deg);display:flex;flex-direction:column}
-.pen u{flex:none;height:9%;background:#0a0a0a;border-radius:.4rem .4rem 0 0}
-.pen s{flex:1;background:linear-gradient(90deg,transparent calc(33% - 1px),#0a0a0a 0 33%,transparent 0 calc(66% - 1px),#0a0a0a 0 66%,transparent 0);border:2px solid #0a0a0a;border-width:0 2px}
-.pen em{flex:none;height:20%;background:#f4f3ec;clip-path:polygon(0 0,100% 0,50% 100%);position:relative}
-.pen em::after{content:"";position:absolute;inset:0;background:#0a0a0a;clip-path:polygon(35% 70%,65% 70%,50% 100%)}
-@media (max-width:760px){.awards{grid-template-columns:1fr}.pen{height:18rem;margin:2rem 0}}
-
-/* off the clock */
-.off{display:grid;grid-template-columns:repeat(12,1fr);column-gap:clamp(.75rem,2.6vw,2.5rem);row-gap:2rem}
-.off h2{grid-column:1 / span 5}
-.off p{grid-column:6 / span 6;font-size:clamp(1.125rem,1.7vw,1.4375rem);line-height:1.45}
-@media (max-width:900px){.off h2,.off p{grid-column:1 / -1}}
-.shots{margin-top:3rem;margin-bottom:0}
-.shots{display:grid;gap:clamp(.75rem,2.6vw,2.5rem);align-items:start}
-.shots.n1{grid-template-columns:minmax(0,1fr)}
-.shots.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
-.shots.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.shots img{display:block;width:100%;height:auto}
-@media (max-width:760px){.shots.n2,.shots.n3{grid-template-columns:1fr}}
-
-.talk{display:block;border-top:1px solid var(--rule);padding-top:2rem;font-weight:500;font-size:clamp(2.5rem,9vw,8.5rem);line-height:1;letter-spacing:-.035em}
-.talk span{display:inline-block;transition:transform .25s}
-.talk:hover span{transform:translateX(.2em)}
+/* text block: the same as a case study (label on top, serif text, one centred column) */
+.txt{display:grid;grid-template-columns:minmax(0,var(--body));justify-content:center}
+.txt p{font-family:var(--serif);font-weight:400;font-size:clamp(1.125rem,1.7vw,1.375rem);line-height:1.5;letter-spacing:-.003em;word-spacing:-.015em}
+.txt p + p{margin-top:1em}
 
 .foot{
   margin-top:clamp(6rem,12vw,11rem);
@@ -179,21 +106,17 @@ h1 button{font:inherit;letter-spacing:inherit;color:var(--proof);background:none
 @media (prefers-reduced-motion:no-preference){
   .js .rv{opacity:0;transform:translateY(.875rem);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
   .js .rv.on{opacity:1;transform:none}
-  .js .years .bar{transform:scaleX(0);transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
-  .js .years.on .bar{transform:none}
-  .js .years li:nth-child(2) .bar{transition-delay:.15s}
-  .js .years li:nth-child(3) .bar{transition-delay:.3s}
-  .js .years li:nth-child(4) .bar{transition-delay:.45s}
-  .col p,.sheet{transition:line-height .1s,height .1s}
 }
 </style>
+<link rel="stylesheet" href="/assets/hero-glyphic.css?v=12">
 <link rel="stylesheet" href="/assets/nav.css?v=20261205g">
-<script src="/assets/nav.js?v=20261205f"></script>
+<script src="/assets/nav.js?v=20261215a"></script>
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg?v=1" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
 <body>
+<script>(function(g){if(!g)return;var i=new Image();i.id='go-seed';i.alt='';i.decoding='sync';i.src=g.src;i.style.cssText='position:fixed;z-index:40;object-fit:cover;pointer-events:none;left:'+g.x+'px;top:'+g.y+'px;width:'+g.w+'px;height:'+g.h+'px';document.body.appendChild(i)})(window.dyGo)</script>
 <div class="wrap">
 
   <header class="top mk-bar">
@@ -208,86 +131,29 @@ h1 button{font:inherit;letter-spacing:inherit;color:var(--proof);background:none
 
   <main>
   <section class="hero">
-    <p class="kicker">About Daniel Young &middot; Head of Design, DHD &middot; Northern Ireland</p>
-    <h1>I started as a graphic designer, and I still care about the details, right down to leading, orphans and widows. Now I design brands that come alive in the digital world, and keep developing through AI with my creative work at the core.</h1>
-
-    <figure class="proof" aria-label="An interactive proof sheet showing leading, orphans and widows">
-      <div class="sheet" id="sheet"><div class="col"></div><div class="col"></div></div>
-      <p class="note" id="note" aria-live="polite"></p>
-      <div class="tools">
-        <button type="button" data-fix="8" aria-pressed="true">Set right</button>
-        <button type="button" data-fix="6" aria-pressed="false">Orphan</button>
-        <button type="button" data-fix="9" aria-pressed="false">Widow</button>
-        <button type="button" id="gridbtn" aria-pressed="false">Baselines</button>
-        <label>Leading <input id="lead" type="range" min="1.05" max="1.9" step="0.01" value="1.5"></label>
-      </div>
-    </figure>
+    <h1>About</h1>
+    <p class="madeat">Head of Design at <a href="https://wearedhd.com" target="_blank" rel="noopener">DHD</a> &middot; Northern Ireland</p>
   </section>
 
-  <section class="story" aria-labelledby="h-story">
-    <h2 id="h-story" class="rv">How I got here</h2>
-    <div class="text rv">
+  <figure class="cover gal bleed">
+    <div class="ph"><picture>
+      <source type="image/webp" srcset="/assets/img/about/hero-800.webp 800w, /assets/img/about/hero-1280.webp 1280w, /assets/img/about/hero-2000.webp 2000w" sizes="100vw">
+      <img src="/assets/img/about/hero-1280.webp" width="2000" height="1336" fetchpriority="high" alt="Daniel Young laughing during a meeting, sitting at a table beside a laptop, with a white orchid in the foreground.">
+    </picture></div>
+  </figure>
+
+  <section class="intro" aria-label="Introduction">
+    <p class="lede rv">I started as a graphic designer, and I still care about the details, right down to leading, orphans and widows. Now I design brands that come alive in the digital world, and keep developing through AI with my creative work at the core.</p>
+  </section>
+
+  <section class="txt rv" aria-labelledby="h-story">
+    <h2 id="h-story">How I got here</h2>
+    <div>
       <p>I started where design gets physical. In 2019, partway through a Graphic Design and Illustration degree at Ulster, I was at Signs and Graphics making artwork for vehicles, signs and print, then working it through with the people who had to make and fit it.</p>
       <p>That autumn I moved to Azzura Digital: identities, packaging, print and websites, plus my own timelines and invoicing.</p>
       <p>In June 2020 I joined DHD. I brought in brand strategy as a service, so a project has a clear position before anyone picks a typeface. Today I'm Head of Design.</p>
       <p>I finished the degree in 2022 with First Class Honours, a Distinction in professional practice and a D&amp;AD Yellow Pencil.</p>
     </div>
-    <p class="sign rv">Strategy first.<br>Then the kerning.</p>
-  </section>
-
-  <section aria-label="In numbers">
-    <ul class="nums rv">
-      <li><b>2019</b><span>Designing since</span></li>
-      <li><b>2020</b><span>Joined DHD</span></li>
-      <li><b>5</b><span>Awards and certificates</span></li>
-      <li><b>1</b><span>D&amp;AD Yellow Pencil</span></li>
-    </ul>
-  </section>
-
-  <section aria-labelledby="h-do">
-    <h2 id="h-do" class="rv">What I do</h2>
-    <ol class="do">
-      <li class="rv"><i>01</i><h3>Brand strategy</h3><p>Positioning and a clear direction, agreed before the design starts.</p></li>
-      <li class="rv"><i>02</i><h3>Identity and guidelines</h3><p>Visual identities for clients in all sorts of industries, with guidelines detailed enough to keep them consistent.</p></li>
-      <li class="rv"><i>03</i><h3>Print and digital rollout</h3><p>I stay with clients after the brand project, rolling it out and updating it wherever people meet it.</p></li>
-      <li class="rv"><i>04</i><h3>Leading the work</h3><p>I look after the quality of the creative team's work, interview and mentor junior designers, and sit on the senior leadership team.</p></li>
-    </ol>
-  </section>
-
-  <section aria-labelledby="h-years">
-    <h2 id="h-years" class="rv">It all overlapped</h2>
-    <div class="years rv">
-      <div class="axis" aria-hidden="true"><span>2018</span><span>2019</span><span>2020</span><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div>
-      <ul class="bars">
-        <li style="--a:2018.7;--b:2022.5"><div class="bar study"></div><p class="cap"><b>Ulster University</b><br><span>BA (Hons) and Diploma in Professional Practice, 2018 to 2022</span></p></li>
-        <li style="--a:2019.42;--b:2019.83"><div class="bar"></div><p class="cap"><b>Signs and Graphics</b><br><span>Graphic Designer, 2019</span></p></li>
-        <li style="--a:2019.67;--b:2020.67"><div class="bar"></div><p class="cap"><b>Azzura Digital</b><br><span>Graphic Designer, 2019 to 2020</span></p></li>
-        <li style="--a:2020.42;--b:2027"><div class="bar now"></div><p class="cap"><b>DHD</b><br><span>Joined 2020, now Head of Design</span></p></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="awards" aria-labelledby="h-awards">
-    <div>
-      <h2 id="h-awards">Yellow Pencil<small>D&amp;AD New Blood Awards, 2022</small></h2>
-      <ul>
-        <li><b>Visual Communication: Brand Identity</b>Institute of Designers in Ireland, Graduate Awards, 2022</li>
-        <li><b>Design for Digital</b>Institute of Designers in Ireland, Graduate Awards, 2022</li>
-        <li><b>Dean's List Certificate</b>Ulster University, 2018/19 and 2019/20</li>
-      </ul>
-    </div>
-    <div class="pen" aria-hidden="true"><u></u><s></s><em></em></div>
-  </section>
-
-  <section aria-labelledby="h-off">
-    <div class="off rv">
-      <h2 id="h-off">Off the clock, camera out</h2>
-      <p>Photography is how I get out and explore new places. Now and then a picture ends up in a design project, or in a local publication that's asked for it.</p>
-    </div>
-  </section>
-
-  <section aria-label="Contact">
-    <a class="talk rv" href="/contact/">Say hello <span aria-hidden="true">&rarr;</span></a>
   </section>
   </main>
 
@@ -302,45 +168,6 @@ h1 button{font:inherit;letter-spacing:inherit;color:var(--proof);background:none
 </div>
 <script>
 (function(){
-  /* the three typesetting words in the headline drive the proof sheet */
-  var h=document.querySelector('h1'), sheet=document.getElementById('sheet'), note=document.getElementById('note'),
-      cols=sheet.children, fixes=document.querySelectorAll('[data-fix]'), lead=document.getElementById('lead'), grid=document.getElementById('gridbtn');
-  var lines=['Good type mostly goes','unnoticed. You read the','sentence and carry on,','which is the whole idea.','',
-    'The work is in the gaps:','how far apart lines sit,','where a column ends,','which word gets left','',
-    'Then the brand has to','move, on a screen,','and still hold up.'];
-  lines.splice(9,1,'behind on its own.','');
-  var notes={8:'Set right. Each column holds its share and nothing is stranded.',
-    6:'Orphan: the first line of a paragraph, stranded at the foot of a column.',
-    9:'Widow: the last line of a paragraph, stranded at the top of the next column.'};
-  function set(n){
-    [lines.slice(0,n),lines.slice(n)].forEach(function(set,c){
-      cols[c].textContent='';
-      set.forEach(function(s,i){
-        var p=document.createElement('p'); p.textContent=s;
-        if((n===6&&c===0&&i===n-1)||(n===9&&c===1&&i===0))p.className='flag';
-        cols[c].appendChild(p);
-      });
-    });
-    note.textContent=notes[n];
-    fixes.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.fix==n)});
-  }
-  function leading(v){lead.value=v;sheet.style.setProperty('--lh',v)}
-  function baselines(on){sheet.classList.toggle('grid',on);grid.setAttribute('aria-pressed',on)}
-  fixes.forEach(function(b){b.onclick=function(){set(+b.dataset.fix)}});
-  lead.oninput=function(){leading(lead.value);baselines(true);note.textContent='Leading: the space from one baseline to the next.'};
-  grid.onclick=function(){baselines(!sheet.classList.contains('grid'))};
-  set(8);
-  h.innerHTML=h.innerHTML.replace(/\b(leading|orphans|widows)\b/g,'<button type="button" data-word="$1">$1</button>');
-  h.addEventListener('click',function(e){
-    var w=e.target.dataset.word; if(!w)return;
-    if(w==='leading'){set(8);baselines(true);leading(1.85);note.textContent='Leading: the space from one baseline to the next.'}
-    else{leading(1.5);set(w==='orphans'?6:9)}
-    document.querySelector('.proof').scrollIntoView({block:'center',behavior:'smooth'});
-  });
-})();
-</script>
-<script>
-(function(){
   var els=document.querySelectorAll('.rv');
   if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   document.documentElement.classList.add('js');
@@ -350,5 +177,6 @@ h1 button{font:inherit;letter-spacing:inherit;color:var(--proof);background:none
   els.forEach(function(el){io.observe(el)});
 })();
 </script>
+<script src="/assets/hero-intro.js?v=12"></script>
 </body>
 </html>
