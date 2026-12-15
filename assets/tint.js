@@ -10,13 +10,15 @@
   var bars = [].slice.call(document.querySelectorAll('meta[name="theme-color"]'));
   var usual = bars.map(function (m) { return m.content; });
   var tint = body.style.getPropertyValue('--tint').trim();
-  var queued = false, was = null, timer, strip;
-  // once the fade has finished, swap in a new strip and theme-color tag so Safari reads the colour again
-  function refresh() {
+  var queued = false, was = null, strip;
+  // swap in a new strip, already in the new colour, and theme-color tags, so Safari reads it as the fade starts
+  function refresh(on) {
+    var dark = window.matchMedia('(prefers-color-scheme:dark)').matches;
     if (strip) strip.remove();
     strip = document.createElement('div');
     strip.className = 'tint-strip';
     strip.setAttribute('aria-hidden', 'true');
+    strip.style.backgroundColor = on ? tint : usual[dark && usual.length > 1 ? 1 : 0];
     body.appendChild(strip);
     bars.forEach(function (m) { document.head.appendChild(m); });
   }
@@ -28,8 +30,7 @@
     bars.forEach(function (m, i) { m.content = on ? tint : usual[i]; });
     if (on !== was) {
       was = on;
-      clearTimeout(timer);
-      timer = setTimeout(refresh, 750);
+      refresh(on);
     }
   }
   function queue() {
