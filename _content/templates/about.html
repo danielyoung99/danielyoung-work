@@ -90,6 +90,14 @@ main > section:not(.hero){max-width:var(--body);margin-left:auto;margin-right:au
 .txt p{font-family:var(--serif);font-weight:400;font-size:clamp(1.125rem,1.7vw,1.375rem);line-height:1.5;letter-spacing:-.003em;word-spacing:-.015em}
 .txt p + p{margin-top:1em}
 
+/* CV rows: dates on the left, the entry on the right, a thin rule between rows (like the facts rows in a case study) */
+.rows{list-style:none;border-top:1px solid var(--rule)}
+.rows li{display:grid;grid-template-columns:8rem minmax(0,1fr);column-gap:1.25rem;padding:1rem 0;border-bottom:1px solid var(--rule)}
+.rows .when{color:var(--mute);font-size:.9375rem;line-height:1.45;padding-top:.15em}
+.rows b{display:block;font-weight:500;font-size:1.0625rem;line-height:1.35}
+.rows .what{display:block;margin-top:.2em;color:var(--mute);font-size:.9375rem;line-height:1.4}
+@media (max-width:480px){.rows li{grid-template-columns:1fr;row-gap:.25rem}}
+
 .foot{
   margin-top:clamp(6rem,12vw,11rem);
   padding-bottom:2.5rem;
@@ -156,6 +164,26 @@ main > section:not(.hero){max-width:var(--body);margin-left:auto;margin-right:au
       <p>In June 2020 I joined DHD. I brought in brand strategy as a service, so a project has a clear position before anyone picks a typeface. Today I'm Head of Design.</p>
       <p>I finished the degree in 2022 with First Class Honours, a Distinction in professional practice and a D&amp;AD Yellow Pencil.</p>
     </div>
+  </section>
+
+  <section class="cv rv" aria-labelledby="h-exp">
+    <h2 id="h-exp">Experience</h2>
+    <ul class="rows">
+      <li><span class="when">2020 to now</span><div><b>DHD</b><span class="what">Head of Design</span></div></li>
+      <li><span class="when">2019 to 2020</span><div><b>Azzura Digital</b><span class="what">Graphic Designer</span></div></li>
+      <li><span class="when">2019</span><div><b>Signs and Graphics</b><span class="what">Graphic Designer</span></div></li>
+      <li><span class="when">2018 to 2022</span><div><b>Ulster University</b><span class="what">BA (Hons) Graphic Design and Illustration, First Class Honours, with a Diploma in Professional Practice (Distinction)</span></div></li>
+    </ul>
+  </section>
+
+  <section class="cv rv" aria-labelledby="h-awards">
+    <h2 id="h-awards">Awards</h2>
+    <ul class="rows">
+      <li><span class="when">2022</span><div><b>Yellow Pencil</b><span class="what">D&amp;AD New Blood Awards</span></div></li>
+      <li><span class="when">2022</span><div><b>Visual Communication: Brand Identity</b><span class="what">Institute of Designers in Ireland, Graduate Awards</span></div></li>
+      <li><span class="when">2022</span><div><b>Design for Digital</b><span class="what">Institute of Designers in Ireland, Graduate Awards</span></div></li>
+      <li><span class="when">2018/19 and 2019/20</span><div><b>Dean's List Certificate</b><span class="what">Ulster University</span></div></li>
+    </ul>
   </section>
   </main>
 
