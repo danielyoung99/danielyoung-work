@@ -138,7 +138,7 @@ def parse_study(slug, folder='studies'):
             if len(bits) != 3:
                 raise Problem('%s.txt: %s needs "link | small label | name".' % (slug, k))
             s[k] = bits
-        elif k in ('name', 'title', 'description', 'card', 'home', 'home-layout', 'image-folder', 'page-title', 'ai', 'navline', 'tint', 'hero'):
+        elif k in ('name', 'title', 'description', 'card', 'home', 'home-layout', 'image-folder', 'page-title', 'ai', 'navline', 'tint', 'tint-ink', 'hero'):
             s[k] = v
         else:
             raise Problem('%s.txt: unknown detail "%s".' % (slug, k))
@@ -411,8 +411,8 @@ def add_tint(s, out):
     """A study with "tint:" opens on that colour, fading to the usual background after the Overview."""
     if not s.get('tint'):
         return out
-    out = out.replace('</head>', '<link rel="stylesheet" href="/assets/tint.css?v=4">\n</head>', 1)
-    out = out.replace('<body>', '<body class="tint-on" style="--tint:%s">' % s['tint'], 1)
+    out = out.replace('</head>', '<link rel="stylesheet" href="/assets/tint.css?v=7">\n</head>', 1)
+    out = out.replace('<body>', '<body class="tint-on" style="--tint:%s;--tint-ink:%s">' % (s['tint'], s.get('tint-ink', '#f3efe3')), 1)
     return out.replace('</body>', '<script src="/assets/tint.js?v=4"></script>\n</body>', 1)
 
 

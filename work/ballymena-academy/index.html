@@ -25,8 +25,12 @@
 <script src="/assets/nav.js?v=20261205f"></script>
 <link rel="stylesheet" href="/assets/motion.css">
 <script src="/assets/motion.js?v=20261207b"></script>
+<link rel="stylesheet" href="/assets/tint.css?v=7">
+<link rel="preload" href="/fonts/FacultyGlyphic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/hero-glyphic.css?v=12">
+<script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!location.hash){var h=document.documentElement;h.classList.add('intro');setTimeout(function(){h.classList.remove('intro')},4000)}</script>
 </head>
-<body>
+<body class="tint-on" style="--tint:#503E3F;--tint-ink:#ffffff">
 <a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
   <header class="top mk-bar">
@@ -44,7 +48,7 @@
     <section class="hero">
       <a class="back" href="/#work">&larr; Work</a>
       <p class="client">Ballymena Academy</p>
-      <h1>Breathing new life into a centuries-old identity</h1>
+      <h1>Breathing new life into a centuries‑old identity</h1>
     <p class="madeat">Made at <a href="https://wearedhd.com" target="_blank" rel="noopener">DHD</a></p>
     </section>
 
@@ -90,5 +94,7 @@
   els.forEach(function(el){io.observe(el)});
 })();
 </script>
+<script src="/assets/tint.js?v=4"></script>
+<script src="/assets/hero-intro.js?v=1"></script>
 </body>
 </html>

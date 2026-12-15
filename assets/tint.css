@@ -7,8 +7,8 @@
 
 body.tint-on{
   --bg:var(--tint);
-  --ink:#f3efe3;
-  --mute:color-mix(in srgb,#f3efe3 76%,var(--tint));
+  --ink:var(--tint-ink,#f3efe3);
+  --mute:color-mix(in srgb,var(--tint-ink,#f3efe3) 76%,var(--tint));
   --block:color-mix(in srgb,#000 14%,var(--tint));
 }
 /* iPhone Safari takes its status bar colour from what sits at the top of the screen, and can hang on to the

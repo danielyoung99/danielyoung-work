@@ -1,5 +1,9 @@
 name: Belfast Healthy Cities
-title: Belfast Healthy Cities
+title: Built to spark change
+navline: Built to spark change
+tint: #404E4A
+tint-ink: #ffffff
+hero: glyphic
 description: Brand identity work for Belfast Healthy Cities: logo, colour and the identity in use.
 fact: Client | Belfast Healthy Cities
 fact: Through | DHD
@@ -50,8 +54,8 @@ images v-b:
   08-landscape.jpg | Belfast Healthy Cities brand identity in use, image 5.
   09-portrait.jpg | Belfast Healthy Cities brand identity in use, image 6.
 
-> “DHD understood something about us that we hadn't quite put into words ourselves — that our role is to spark change, not deliver it directly. That idea now shapes how we talk about our work, not just how we look.” | Belfast Healthy Cities
-
 images v-c:
   10-landscape.jpg | Belfast Healthy Cities brand identity in use, image 7.
   11-portrait.jpg | Belfast Healthy Cities brand identity in use, image 8.
+
+> “DHD understood something about us that we hadn't quite put into words ourselves — that our role is to spark change, not deliver it directly. That idea now shapes how we talk about our work, not just how we look.” | Belfast Healthy Cities
