@@ -32,7 +32,7 @@
 <style>html.from-explore body::before{content:"";position:fixed;z-index:40;left:var(--gx);top:var(--gy);width:var(--gw);height:var(--gh);background:var(--gi) center/cover no-repeat}</style>
 <script>(function(){try{var g=JSON.parse(sessionStorage.getItem('dy-go'));sessionStorage.removeItem('dy-go');var h=document.documentElement;if(!g||g.path!==location.pathname||Date.now()-g.t>15000||!h.classList.contains('intro'))return;window.dyGo=g;['x','y','w','h'].forEach(function(k){h.style.setProperty('--g'+k,g[k]+'px')});h.style.setProperty('--gi','url("'+g.src+'")');h.classList.add('from-explore')}catch(e){}})()</script>
 </head>
-<body class="tint-on" style="--tint:#01141D;--tint-ink:#ffffff">
+<body data-tint-top="off" style="--tint:#01141D;--tint-ink:#ffffff">
 <a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
   <header class="top mk-bar">

@@ -8,6 +8,7 @@ card: A school with a 200-year history. I led a new brand mark and guidelines, t
 navline: New life for a 200-year-old identity
 tint: #0B0F17
 tint-ink: #ffffff
+tint-top: off
 hero: glyphic
 home: 04-landscape.jpg + 05-portrait.jpg
 
