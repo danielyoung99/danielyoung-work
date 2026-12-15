@@ -20,7 +20,7 @@
 <link rel="icon" href="/favicon.svg?v=1" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/TimelessSansVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/case.css?v=20261214e">
+<link rel="stylesheet" href="/assets/case.css?v=20261215a">
 <link rel="stylesheet" href="/assets/nav.css?v=20261205g">
 <script src="/assets/nav.js?v=20261215a"></script>
 <link rel="stylesheet" href="/assets/motion.css">
@@ -85,6 +85,15 @@
     es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}});
   },{rootMargin:'0px 0px -8% 0px',threshold:.05});
   els.forEach(function(el){io.observe(el)});
+  // Pictures fade in once they have loaded and decoded, so Safari doesn't blink them into place
+  document.querySelectorAll('.ph img').forEach(function(im){
+    var show=function(){im.classList.add('ld')};
+    if(im.complete&&im.naturalWidth){show();return}
+    im.addEventListener('error',show);
+    im.addEventListener('load',function(){
+      if(im.decode)im.decode().then(show,show);else show();
+    });
+  });
 })();
 </script>
 </body>

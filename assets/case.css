@@ -200,6 +200,8 @@ h1 em{font-style:normal;color:var(--mute)}
 @media (prefers-reduced-motion:no-preference){
   .js .rv{opacity:0;transform:translateY(.875rem);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
   .js .rv.on{opacity:1;transform:none}
+  .js .ph img{transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+  .js .ph img:not(.ld){opacity:0}
 }
 
 /* text sits in a narrower centred column than the images, so on large screens the words don't stretch edge to edge */
