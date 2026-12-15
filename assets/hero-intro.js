@@ -37,63 +37,90 @@
     show();
   });
 
-  // The project's pictures are piled in the middle of the screen, the opening picture on top. Deal them down into
-  // their places in the case study's own order, opening picture first, then bring in the words.
+  // The project's pictures are piled in the middle of the screen, the clicked one on top and the opening picture at the
+  // bottom. Deal them down into their places in the case study, top of the pile first, then bring in the words.
+  // The pile is made of fixed copies moved by transform alone; the real pictures are shown once they have landed.
   function deal() {
+    var vw = root.clientWidth, vh = window.innerHeight;
     var cards = [].slice.call(document.querySelectorAll('main .gal .ph'));
-    var chosen = cards[0]; // the opening picture is on top of the pile
-    if (!chosen) return drop();
     var figures = [].slice.call(document.querySelectorAll('main .gal'));
-    figures.forEach(function (f, i) {
-      f.style.cssText += ';transition:none;opacity:1;transform:none;position:relative;z-index:' + (figures.length - i);
-      f.classList.add('on');
-    });
-    var waiting = cards.slice(0, 4).concat(chosen).map(function (c) {
+    var name = function (src) { return decodeURI((src || '').split('?')[0].split('/').pop()); };
+    var mediaOf = function (c) { return c.querySelector('video, img'); };
+    var srcOf = function (c) { var m = mediaOf(c); return m && (m.getAttribute('poster') || m.currentSrc || m.getAttribute('src')); };
+    var key = name(go.src);
+    var top = cards.filter(function (c) { return name(srcOf(c)) === key; })[0];
+    var set = cards.slice(0, 8);
+    if (!top) return drop();
+    if (set.indexOf(top) < 0) set.push(top);
+    // top of the pile first: the clicked picture, then the last of the set back to the opening picture
+    var order = [top].concat(set.filter(function (c) { return c !== top; }).reverse());
+
+    // hold the real pictures back (invisible, but still laid out) until the pile has been dealt
+    figures.forEach(function (f) { f.classList.add('on'); f.style.transition = 'none'; f.style.opacity = '0'; });
+    // pictures that will be on screen need to be loaded and decoded before anything moves
+    var visible = cards.filter(function (c) { return c.getBoundingClientRect().top < vh; });
+    var decoded = visible.map(function (c) {
       var img = c.querySelector('img');
       if (!img) return null;
       img.loading = 'eager';
       return img.decode ? img.decode().catch(function () {}) : null;
     });
-    cards.forEach(function (c) { var img = c.querySelector('img'); if (img) img.loading = 'eager'; });
-    var limit = new Promise(function (done) { setTimeout(done, 700); });
-    Promise.race([Promise.all(waiting), limit]).then(function () {
-      var vw = root.clientWidth, vh = window.innerHeight, total = 0;
+
+    var layers = order.map(function (c, k) {
+      var r = c.getBoundingClientRect(), m = mediaOf(c);
+      var pic = document.createElement('img');
+      pic.alt = '';
+      pic.src = srcOf(c);
+      pic.className = 'go-layer';
+      pic.style.cssText = 'position:fixed;object-fit:cover;max-width:none;pointer-events:none;will-change:transform;z-index:' + (60 - k) +
+        ';left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px';
+      return { c: c, r: r, pic: pic, k: k };
+    });
+
+    var limit = new Promise(function (done) { setTimeout(done, 800); });
+    var picsReady = layers.map(function (l) { return l.pic.decode ? l.pic.decode().catch(function () {}) : null; });
+    Promise.race([Promise.all(decoded.concat(picsReady)), limit]).then(function () {
       root.style.overflow = 'hidden'; // until the pictures have landed
-      cards.forEach(function (card, i) {
-        var r = card.getBoundingClientRect(), top = card === chosen;
-        // scale to the gathered size: the clicked one exactly, the others small enough to hide beneath it
-        var s = Math.min(go.w / r.width, go.h / r.height);
-        var sx = top ? go.w / r.width : s, sy = top ? go.h / r.height : s;
-        var dx = vw / 2 - (r.left + r.width / 2), dy = go.y + go.h / 2 - (r.top + r.height / 2);
+      var step = Math.min(110, 900 / layers.length), DUR = 950, DELAY = 250, total = 0;
+      layers.forEach(function (l) {
+        var r = l.r;
+        document.body.appendChild(l.pic);
+        // the pile: centred on the picture that was clicked, each fitted inside its box so none peeks out
+        var s = l.c === top ? go.w / r.width : Math.min(go.w / r.width, go.h / r.height);
+        var dx = go.x + go.w / 2 - (r.left + r.width / 2), dy = go.y + go.h / 2 - (r.top + r.height / 2);
         // pictures that live further down the page only need to travel out of the bottom of the screen
-        var end = r.top > vh * 1.15 ? vh * 1.15 - r.top : 0;
-        var delay = 250 + Math.min(i, 10) * 90;
-        total = Math.max(total, delay + 1100);
-        card.style.position = 'relative';
-        card.style.zIndex = cards.length - i;
-        card.animate([
-          { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + sx + ',' + sy + ')' },
-          { transform: 'translate(0px,' + end + 'px) scale(1)' }
-        ], { duration: 1100, delay: delay, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'backwards' });
+        var end = r.top > vh * 1.1 ? vh * 1.1 - r.top : 0;
+        var start = 'translate(' + dx + 'px,' + dy + 'px) scale(' + s + ')';
+        l.pic.style.transform = start;
+        var delay = DELAY + l.k * step;
+        total = Math.max(total, delay + DUR);
+        l.pic.animate([{ transform: start }, { transform: 'translate(0px,' + end + 'px)' }],
+          { duration: DUR, delay: delay, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' });
       });
-      function fade(selector, delay, rise) {
+      // the pile now covers the picture drawn from the very first frame, so that one can go
+      requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.remove('from-explore'); }); });
+
+      var words = function (selector, delay, rise) {
         [].forEach.call(document.querySelectorAll(selector), function (el) {
           el.animate([{ opacity: 0, transform: 'translateY(' + rise + 'px)' }, { opacity: 1, transform: 'none' }],
             { duration: 800, delay: delay, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
         });
-      }
-      fade('.hero h1', 1400, 60); // the headline arrives once the pictures have moved out of its way
-      fade('.hero .client', 1750, 14);
-      fade('.hero .madeat', 1850, 14);
-      fade('.top', 1950, 0);
-      fade('main .txt, main .quote', total - 500, 14);
+      };
+      // the headline comes in once the last picture has left the middle of the screen
+      var at = total - 350;
+      words('.hero h1', at, 60);
+      words('.hero .client', at + 350, 14);
+      words('.hero .madeat', at + 450, 14);
+      words('.top', at + 550, 0);
       root.classList.remove('intro');
-      root.classList.remove('from-explore');
+
       setTimeout(function () {
-        root.style.overflow = '';
-        figures.forEach(function (f) { f.style.position = ''; f.style.zIndex = ''; });
-        cards.forEach(function (c) { c.style.position = ''; c.style.zIndex = ''; });
-      }, total);
+        figures.forEach(function (f) { f.style.opacity = ''; f.style.transition = ''; });
+        requestAnimationFrame(function () {
+          layers.forEach(function (l) { l.pic.remove(); }); // same frame the real pictures appear
+          root.style.overflow = '';
+        });
+      }, total + 60);
     });
   }
 })();

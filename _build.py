@@ -421,7 +421,7 @@ def add_hero(s, out):
              "['x','y','w','h'].forEach(function(k){h.style.setProperty('--g'+k,g[k]+'px')});h.style.setProperty('--gi','url(\"'+g.src+'\")');"
              "h.classList.add('from-explore')}catch(e){}})()</script>\n")
     out = out.replace('</head>', links + '</head>', 1)
-    return out.replace('</body>', '<script src="/assets/hero-intro.js?v=7"></script>\n</body>', 1)
+    return out.replace('</body>', '<script src="/assets/hero-intro.js?v=8"></script>\n</body>', 1)
 
 
 def add_tint(s, out):

@@ -1,11 +1,13 @@
-/* Page transition from the Explore grid: the picture you click moves to the middle, then all of that project's
-   pictures are gathered into a pile there, in reverse order, so the opening picture lands on top. The case study then
-   opens and hero-intro.js deals the pile out, opening picture first, down into the case study's own order. */
+/* Page transition from the Explore grid. The picture you click moves to the middle; a pile of that project's opening
+   pictures is built under it, the opening picture at the bottom. The case study then opens on the same pile and
+   hero-intro.js deals it out, top picture first, down into the case study's own order.
+   Everything that moves is a fixed picture animated with transform only, and nothing starts until the pictures have
+   decoded, so there is nothing to repaint or load mid-move (this matters most on Safari). */
 (function () {
   var grid = document.querySelector('.mosaic');
   if (!grid || !window.fetch || !document.body.animate) return;
   var still = window.matchMedia('(prefers-reduced-motion:reduce)');
-  var MOVE = 600, GATHER = 450, running = null;
+  var MOVE = 600, GATHER = 450, PILE = 8, running = null;
 
   function srcOf(tile) {
     var v = tile.querySelector('video'), i = tile.querySelector('img');
@@ -13,6 +15,7 @@
   }
   function name(src) { return decodeURI((src || '').split('?')[0].split('/').pop()); }
   function wait(ms) { return new Promise(function (done) { setTimeout(done, ms); }); }
+  function ready(img) { return img.decode ? img.decode().catch(function () {}) : Promise.resolve(); }
 
   function clear() {
     if (running) running.cancelled = true;
@@ -31,16 +34,32 @@
     e.preventDefault();
     if (running) return;
     var run = running = { cancelled: false };
-    var href = tile.href, path = tile.pathname;
+    var href = tile.href, path = tile.pathname, key = name(first);
 
     var from = tile.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight;
     // the largest size, centred, that fits the middle of the screen without changing the picture's shape
-    function fit(ratio) {
-      var w = Math.min(vw * (vw < 700 ? 0.88 : 0.6), vh * 0.66 * ratio), h = w / ratio;
-      return { x: (vw - w) / 2, y: (vh - h) / 2, w: w, h: h };
+    var ratio = from.width / from.height;
+    var bw = Math.min(vw * (vw < 700 ? 0.88 : 0.6), vh * 0.66 * ratio), bh = bw / ratio;
+    var own = { x: (vw - bw) / 2, y: (vh - bh) / 2, w: bw, h: bh };
+
+    // a picture laid out at `box`, which can be flown in from `rect` by transform alone
+    function layer(src, box, z) {
+      var pic = document.createElement('img');
+      pic.className = 'go-layer';
+      pic.alt = '';
+      pic.src = src;
+      pic.style.cssText = 'position:fixed;object-fit:cover;max-width:none;pointer-events:none;will-change:transform;z-index:' + z +
+        ';left:' + box.x + 'px;top:' + box.y + 'px;width:' + box.w + 'px;height:' + box.h + 'px';
+      document.body.appendChild(pic);
+      return pic;
     }
-    function px(b) { return { left: b.x + 'px', top: b.y + 'px', width: b.w + 'px', height: b.h + 'px' }; }
-    function rectBox(r) { return { x: r.left, y: r.top, w: r.width, h: r.height }; }
+    function from_(rect, box) {
+      return 'translate(' + (rect.left + rect.width / 2 - box.x - box.w / 2) + 'px,' + (rect.top + rect.height / 2 - box.y - box.h / 2) + 'px) scale(' +
+        (rect.width / box.w) + ',' + (rect.height / box.h) + ')';
+    }
+    function fly(pic, rect, box, opts) {
+      return pic.animate([{ transform: from_(rect, box) }, { transform: 'none' }], Object.assign({ easing: 'cubic-bezier(.7,0,.2,1)', fill: 'backwards' }, opts));
+    }
 
     var back = document.createElement('div');
     back.className = 'go-layer';
@@ -49,20 +68,10 @@
     document.documentElement.style.overflow = 'hidden';
     back.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 350, easing: 'ease' });
 
-    function picture(src, z) {
-      var pic = document.createElement('img');
-      pic.className = 'go-layer';
-      pic.alt = '';
-      pic.src = src;
-      pic.style.cssText = 'position:fixed;object-fit:cover;max-width:none;z-index:' + z;
-      document.body.appendChild(pic);
-      return pic;
-    }
-
-    // the clicked picture moves to the middle straight away
-    var own = fit(from.width / from.height), mine = picture(first, 110);
-    Object.assign(mine.style, px(own));
-    var arrive = mine.animate([px(rectBox(from)), px(own)], { duration: MOVE, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'backwards' });
+    // the clicked picture moves to the middle straight away, and stays on top of the pile
+    var mine = layer(first, own, 120);
+    ready(mine);
+    fly(mine, from, own, { duration: MOVE });
 
     // read the case study page: its pictures in order, and its opening colour
     var page = fetch(href).then(function (r) { return r.text(); }).then(function (html) {
@@ -70,8 +79,7 @@
       if (!doc.querySelector('link[href*="hero-glyphic"]')) return null;
       var list = [].map.call(doc.querySelectorAll('main .gal .ph'), function (c) {
         var m = c.querySelector('video, img');
-        return m ? { src: new URL(m.getAttribute('poster') || m.getAttribute('src'), href).pathname,
-                     ratio: (+m.getAttribute('width') || 3) / (+m.getAttribute('height') || 2) } : null;
+        return m ? name(m.getAttribute('poster') || m.getAttribute('src')) : '';
       }).filter(Boolean);
       var tinted = doc.body.classList.contains('tint-on') && doc.body.style.getPropertyValue('--tint');
       return list.length ? { list: list, tint: tinted || '' } : null;
@@ -83,40 +91,32 @@
       if (!info) { window.location.href = href; return; }
       if (info.tint) back.style.backgroundColor = info.tint;
 
-      // the pile sits in the opening picture's shape; every picture is fitted inside it
-      var list = info.list, top = fit(list[0].ratio), tiles = {};
+      // the pile: the clicked picture on top, then the opening pictures from the last back to the first
+      var tiles = {};
       [].forEach.call(grid.querySelectorAll('.tile'), function (t) { if (t.pathname === path) tiles[name(srcOf(t))] = t; });
-      var fitted = function (w, h) { var s = Math.min(top.w / w, top.h / h); return { x: top.x + (top.w - w * s) / 2, y: top.y + (top.h - h * s) / 2, w: w * s, h: h * s }; };
-
-      // the clicked picture settles into its own place in the pile
-      var key = name(first), at = list.map(function (l) { return name(l.src); }).indexOf(key);
-      var rank = function (i) { return 100 - i; }; // the opening picture is highest
-      var seat = fitted(own.w, own.h);
-      mine.style.zIndex = rank(at < 0 ? list.length : at);
-      Object.assign(mine.style, px(seat));
-      mine.animate([px(own), px(seat)], { duration: GATHER, easing: 'cubic-bezier(.7,0,.2,1)' });
-
-      // gather the rest, last picture first, so the opening picture is the last to land
-      var step = Math.min(60, 900 / list.length), n = 0;
-      for (var i = list.length - 1; i >= 0; i--) {
-        if (i === at) continue;
-        var tl = tiles[name(list[i].src)], pic = picture(tl ? srcOf(tl) : list[i].src, rank(i));
-        var box = fitted(list[i].ratio * 1000, 1000), start;
-        if (tl) {
-          var rr = tl.getBoundingClientRect();
-          start = rr.bottom < 0 ? { x: rr.left, y: -rr.height, w: rr.width, h: rr.height }
-                : rr.top > vh ? { x: rr.left, y: vh, w: rr.width, h: rr.height } : rectBox(rr);
-        } else start = { x: box.x, y: vh, w: box.w, h: box.h };
-        Object.assign(pic.style, px(box));
-        pic.animate([px(start), px(box)], { duration: GATHER, delay: n++ * step, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'backwards' });
-      }
-
-      wait(n * step + GATHER + 200).then(function () {
+      var set = info.list.slice(0, PILE);
+      var others = set.filter(function (n) { return n !== key && tiles[n]; });
+      var loaded = others.map(function (n) {
+        var im = new Image();
+        im.src = srcOf(tiles[n]);
+        return ready(im);
+      });
+      Promise.race([Promise.all(loaded), wait(700)]).then(function () {
         if (run.cancelled) return;
+        // built bottom first: the opening picture goes down first, so it ends at the bottom of the pile
+        var step = 55, k = 0;
+        others.forEach(function (n) {
+          var t = tiles[n], rect = t.getBoundingClientRect();
+          var s = Math.min(own.w / rect.width, own.h / rect.height), w = rect.width * s, h = rect.height * s;
+          var box = { x: own.x + (own.w - w) / 2, y: own.y + (own.h - h) / 2, w: w, h: h };
+          if (rect.bottom < 0 || rect.top > vh) rect = { left: rect.left, top: rect.top < 0 ? -rect.height : vh, width: rect.width, height: rect.height };
+          var pic = layer(srcOf(t), box, 101 + set.indexOf(n));
+          fly(pic, rect, box, { duration: GATHER, delay: k++ * step });
+        });
         try {
-          sessionStorage.setItem('dy-go', JSON.stringify({ path: path, src: list[0].src, x: top.x, y: top.y, w: top.w, h: top.h, t: Date.now() }));
+          sessionStorage.setItem('dy-go', JSON.stringify({ path: path, src: first, x: own.x, y: own.y, w: own.w, h: own.h, t: Date.now() }));
         } catch (err) {}
-        window.location.href = href;
+        wait(k * step + GATHER + 150).then(function () { if (!run.cancelled) window.location.href = href; });
       });
     });
   });
