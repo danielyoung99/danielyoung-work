@@ -352,27 +352,3 @@ h1 em{font-style:normal;color:var(--mute)}
   .txt:not(.fact){margin-top:6rem;margin-bottom:6rem}
   .txt.fact.last{margin-bottom:6rem}
 }
-
-/* interactive videos: still until hovered or tapped, with a small pill to say so (see interactive.js) */
-.ph.ix{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;outline-offset:3px}
-.ix-pill{
-  position:absolute;top:clamp(.625rem,1.4vw,1rem);left:clamp(.625rem,1.4vw,1rem);z-index:2;
-  display:inline-flex;align-items:center;gap:.4rem;
-  padding:.4rem .75rem .4rem .55rem;border-radius:999px;
-  background:rgba(18,18,16,.58);color:#f4f2ea;
-  -webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2);
-  border:1px solid rgba(255,255,255,.18);
-  font-size:.8125rem;font-weight:500;line-height:1;letter-spacing:.01em;white-space:nowrap;
-  pointer-events:none;
-  transition:opacity .35s ease,transform .35s ease;
-}
-.ix-pill svg{flex:none;animation:ix-nudge 2.4s ease-in-out infinite}
-.ix-tap{display:inline}
-.ix-hover{display:none}
-@media (hover:hover) and (pointer:fine){
-  .ix-tap{display:none}
-  .ix-hover{display:inline}
-}
-.ph.ix.is-playing .ix-pill{opacity:0;transform:translateY(-4px)}
-@keyframes ix-nudge{0%,60%,100%{transform:scale(1)}30%{transform:scale(1.22)}}
-@media (prefers-reduced-motion:reduce){.ix-pill svg{animation:none}}

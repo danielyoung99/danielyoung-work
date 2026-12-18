@@ -46,7 +46,7 @@
         if (e.isIntersecting) play(e.target); else e.target.pause();
       });
     }, { threshold: 0.35 });
-    [].forEach.call(document.querySelectorAll('.ph:not(.ix) video, .tile video'), function (v) {
+    [].forEach.call(document.querySelectorAll('.ph video, .tile video'), function (v) {
       v.muted = true;
       // The home grid moves tiles between columns on resize, which pauses a video: start it again
       v.addEventListener('pause', function () { if (v.onScreen) play(v); });
