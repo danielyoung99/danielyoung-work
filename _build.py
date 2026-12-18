@@ -217,7 +217,10 @@ def parse_item(s, line):
     bits = [x.strip() for x in line.split(' | ')]
     i = resolve(s, bits[0])
     i['alt'] = bits[1] if len(bits) > 1 else ''
-    i['cap'] = bits[2] if len(bits) > 2 else ''
+    rest = bits[2:]
+    i['ix'] = 'interactive' in rest  # the word "interactive" after the description: plays on hover or tap (see interactive.js)
+    rest = [x for x in rest if x != 'interactive']
+    i['cap'] = rest[0] if rest else ''
     return i
 
 
@@ -243,7 +246,17 @@ def media_tag(i, eager=False):
         ''.join('<source src="%s" type="%s">' % s for s in srcs))
 
 
+IX_PILL = ('<span class="ix-pill" aria-hidden="true">'
+           '<svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M8 5.5v13a.9.9 0 0 0 1.4.75l10-6.5a.9.9 0 0 0 0-1.5l-10-6.5A.9.9 0 0 0 8 5.5z"/></svg>'
+           '<span class="ix-hover">Hover to play</span><span class="ix-tap">Tap to play</span></span>')
+
+
 def ph(i, cls, eager=False):
+    tag = media_tag(i, eager)
+    if i.get('ix') and tag.startswith('<video'):
+        # Interactive: load the clip up front so it starts the moment it is hovered or tapped
+        return ('<div class="ph ix %s" role="button" tabindex="0" aria-pressed="false" aria-label="Play animation: %s">%s%s</div>'
+                % (cls, esc(i['alt'], True), tag.replace('preload="none"', 'preload="auto"', 1), IX_PILL))
     return '<div class="ph %s">%s</div>' % (cls, media_tag(i, eager))
 
 

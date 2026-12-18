@@ -75,6 +75,8 @@ The word after `images` is the layout. You can leave it out and the script picks
 
 **Video:** to make a picture move, put an .mp4 with the same name beside it (`02-logo-mark.mp4` next to `02-logo-mark.jpg`). It plays silently on a loop while on screen, on case study pages and in the home page grid. The picture stays as the still. Keep it the same size as the picture.
 
+**Interactive video:** to make a video wait until the visitor asks, add `| interactive` after the description (`name.webp | Description. | interactive`). It stays still, with a small "Hover to play" pill on a computer or "Tap to play" on a phone. On a computer it plays while the cursor is over it and resets when the cursor leaves. On a phone, tap to play and tap again to stop. It only works on case study pages, and the home page grid is unchanged.
+
 The image order on the page is the order you list them. Move a block up or down to move it.
 
 ## Home page images
