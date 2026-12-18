@@ -40,7 +40,7 @@ images full:
 
 images pp:
   Bookmark Animation - Myrtlefield House - Daniel Young.webp | A close-up of a bookmark icon filling in on a content card painted with the tabernacle. | interactive
-  Content Pills - Myrtlefield House - Daniel Young.webp | A column of rounded navigation labels in different colours, such as Study Notes, Bookshop, Topics and Articles, lighting up one after another. | interactive
+  Content Pills - Myrtlefield House - Daniel Young.webp | A column of rounded navigation labels in different colours, such as Study Notes, Bookshop, Topics and Articles, lighting up one after another.
 
 images full:
   Thoughtflow Reveal - Myrtlefield House - Daniel Young.webp | The word Thoughtflow set in white over a painted landscape with a hilltop tower.
