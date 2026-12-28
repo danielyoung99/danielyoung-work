@@ -7,7 +7,7 @@
 Edit text in _content/, then run the build, then publish. _HOW-TO-EDIT.md has
 the details. Only the standard library is needed.
 """
-import html as htmllib, json, os, re, struct, sys
+import html as htmllib, json, os, re, shutil, struct, subprocess, sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CONTENT = os.path.join(ROOT, '_content')
@@ -230,6 +230,31 @@ def img_tag(i, eager=False):
     return '<img src="%s" width="%d" height="%d"%s alt="%s">' % (i['src'], i['w'], i['h'], lazy, esc(i['alt'], True))
 
 
+def low_power_copy(stem):
+    """Safari in Low Power Mode shows the .mp4 as a moving picture (see motion.js), and stalls unless the file is easy to step
+    through: half size, 15 frames a second, frequent keyframes, no B-frames (tested with a dozen playing at once). Makes that copy beside the .mp4 when it is missing or
+    out of date (needs ffmpeg). Returns its address, or '' if there isn't one."""
+    mp4 = os.path.join(ROOT, (stem + '.mp4').lstrip('/'))
+    low = os.path.join(ROOT, (stem + ' - Low Power.mp4').lstrip('/'))
+    if not os.path.exists(mp4):
+        return ''
+    if not os.path.exists(low) or os.path.getmtime(mp4) > os.path.getmtime(low) + 60:
+        tool = shutil.which('ffmpeg')
+        if tool:
+            tmp = low + '.part'
+            done = subprocess.run([tool, '-v', 'error', '-y', '-i', mp4, '-an',
+                                   '-vf', "fps=15,scale='if(gt(iw,ih),1080,720)':-2", '-c:v', 'libx264', '-crf', '26',
+                                   '-tune', 'fastdecode', '-bf', '0', '-refs', '1', '-g', '5', '-pix_fmt', 'yuv420p',
+                                   '-movflags', '+faststart', '-f', 'mp4', tmp])
+            if done.returncode == 0:
+                os.replace(tmp, low)
+            elif os.path.exists(tmp):
+                os.remove(tmp)
+        else:
+            print('Note: no up-to-date Low Power Mode copy of %s (install ffmpeg to make one).' % os.path.basename(mp4))
+    return stem + ' - Low Power.mp4' if os.path.exists(low) else ''
+
+
 def media_tag(i, eager=False):
     """The picture, or, if a video with the same name sits beside it, the video with the picture as its still (see motion.js).
     A .webm (small, modern) is offered first and an .mp4 after it for browsers that cannot play WebM."""
@@ -238,8 +263,9 @@ def media_tag(i, eager=False):
             if os.path.exists(os.path.join(ROOT, (stem + ext).lstrip('/')))]
     if not srcs:
         return img_tag(i, eager)
-    return '<video poster="%s" width="%d" height="%d" muted loop playsinline preload="none" aria-label="%s">%s</video>' % (
-        i['src'], i['w'], i['h'], esc(i['alt'], True),
+    low = low_power_copy(stem)
+    return '<video poster="%s" width="%d" height="%d" muted loop playsinline preload="none"%s aria-label="%s">%s</video>' % (
+        i['src'], i['w'], i['h'], ' data-low-power="%s"' % low if low else '', esc(i['alt'], True),
         ''.join('<source src="%s" type="%s">' % s for s in srcs))
 
 

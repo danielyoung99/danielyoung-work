@@ -73,7 +73,7 @@ The word after `images` is the layout. You can leave it out and the script picks
 | `v-a` to `v-e` | One landscape and one portrait, arranged five different ways. Try each. |
 | `scroll` | A tall page image in a scrolling frame. The third part is the caption. |
 
-**Video:** to make a picture move, put an .mp4 with the same name beside it (`02-logo-mark.mp4` next to `02-logo-mark.jpg`). It plays silently on a loop while on screen, on case study pages and in the home page grid. The picture stays as the still. Keep it the same size as the picture. Always include the .mp4, even if you add a .webm: iPhones in Low Power Mode refuse to start videos, so the site shows them the .mp4 as a moving picture instead.
+**Video:** to make a picture move, put an .mp4 with the same name beside it (`02-logo-mark.mp4` next to `02-logo-mark.jpg`). It plays silently on a loop while on screen, on case study pages and in the home page grid. The picture stays as the still. Keep it the same size as the picture. Always include the .mp4, even if you add a .webm: iPhones in Low Power Mode refuse to start videos, so the site shows them the .mp4 as a moving picture instead. The build makes a smaller copy for this, ending `- Low Power.mp4` (it needs ffmpeg, which is installed on your Mac). Leave those files alone: they are remade when you swap the .mp4.
 
 The image order on the page is the order you list them. Move a block up or down to move it.
 

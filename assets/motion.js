@@ -43,7 +43,8 @@
     if (v.stoodIn) return;
     v.stoodIn = true;
     var mp4 = v.querySelector('source[type="video/mp4"]');
-    if (!mp4) { refused.push(v); return; }
+    var src = v.getAttribute('data-low-power') || (mp4 && mp4.src); // a copy made to step through smoothly (see _build.py)
+    if (!src) { refused.push(v); return; }
     var pic = new Image();
     pic.alt = ''; // the video underneath has the description
     pic.className = 'ld'; // case study pictures are hidden until they have this (see case.html)
@@ -54,7 +55,7 @@
       v.parentNode.insertBefore(pic, v.nextSibling);
     };
     pic.onerror = function () { refused.push(v); };
-    pic.src = mp4.src;
+    pic.src = src;
   }
   function play(v) {
     var playing = v.play();
