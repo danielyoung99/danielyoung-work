@@ -32,12 +32,43 @@
   else start();
 })();
 
-/* Case study and home grid videos: play while on screen. With reduced motion on, the still image stays. */
+/* Case study and home grid videos: play while on screen. With reduced motion on, the still image stays.
+   In Low Power Mode, Safari refuses to start any video by itself, even a silent one. It does still animate pictures, and it
+   accepts an .mp4 as a picture, so a refused video gets its .mp4 laid over it as an <img>. The <video> stays underneath
+   because the page transitions read its still. Other browsers can't show an .mp4 that way: there, the first tap or key
+   press starts the videos. */
 (function () {
+  var refused = []; // videos waiting for a tap
+  function asPicture(v) {
+    if (v.stoodIn) return;
+    v.stoodIn = true;
+    var mp4 = v.querySelector('source[type="video/mp4"]');
+    if (!mp4) { refused.push(v); return; }
+    var pic = new Image();
+    pic.alt = ''; // the video underneath has the description
+    pic.className = 'ld'; // case study pictures are hidden until they have this (see case.html)
+    pic.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover';
+    pic.onload = function () {
+      if (!v.paused) return;
+      v.parentNode.style.position = 'relative';
+      v.parentNode.insertBefore(pic, v.nextSibling);
+    };
+    pic.onerror = function () { refused.push(v); };
+    pic.src = mp4.src;
+  }
   function play(v) {
     var playing = v.play();
-    if (playing) playing.catch(function () {});
+    if (playing) playing.catch(function (err) { if (err.name === 'NotAllowedError') asPicture(v); });
   }
+  function tapped() {
+    refused.splice(0).forEach(function (v) {
+      var playing = v.play(); // has to be called during the tap to be allowed
+      if (playing) playing.catch(function () {});
+      if (!v.onScreen) v.pause();
+    });
+  }
+  document.addEventListener('click', tapped);
+  document.addEventListener('keydown', tapped);
   function start() {
     if (!window.IntersectionObserver || window.matchMedia('(prefers-reduced-motion:reduce)').matches) return;
     var seen = new IntersectionObserver(function (entries) {
